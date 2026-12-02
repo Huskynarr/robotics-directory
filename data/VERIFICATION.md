@@ -5844,3 +5844,18 @@ Offline-Refresh und Quellenhashes bestanden. Der Build des ursprünglichen Batch
 Eigene Hilfsprozesse beendet und geprüft.
 
 Dauerhafter Beleg: `reports/competitor-batch-222-evidence.json`.
+
+## Batch 223 · Wisson Robotics und ZIONEER Robotics · 2026-12-02
+
+Zehn neue Modelle aus China. Wisson erhält Einträge für Orion C1, CF1, CS1,
+AP30-N1, AP3-P1, AP3-D1, AP3-P5 und AP30-P4. ZIONEER erhält Einträge für
+Zhijianjia und Xiaomu. Drei Katalogkategorien bilden Fassadenreinigung,
+Roboterarm und gewerbliche Systeme ab. Bei den Luftfahrt-Anbaugeräten
+beschreiben die Einträge die Funktion des Geräts und die vom Hersteller
+genannten kompatiblen Träger. Bei AP30-N1 sind 3 kg Nennlast und 15 kg
+Maximallast getrennt erfasst.
+
+Die versionierten [Herstellerbelege](../reports/competitor-batch-223-evidence.json)
+enthalten Beobachtungen zu den einzelnen Quellen und SHA-256-Hashes der
+geprüften Abrufdateien. Der Daten-Audit ergab 4.592 Produkte, 0 Fehler und
+1.610 Warnungen.
