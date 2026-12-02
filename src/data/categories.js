@@ -421,6 +421,12 @@ CATEGORIES.push({
       filter: { field: 'tagsArray', op: 'tags-include', value: 'passenger-transport' },
     },
     {
+      id: 'commercial-ev-charging',
+      i18nKey: 'sub.commercial.ev-charging',
+      detailKey: 'sub.commercial.ev-charging.detail',
+      filter: { field: 'tagsArray', op: 'tags-include', value: 'ev-charging' },
+    },
+    {
       id: 'commercial-logistics',
       i18nKey: 'sub.commercial.logistics',
       detailKey: 'sub.commercial.logistics.detail',

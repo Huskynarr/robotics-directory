@@ -5859,3 +5859,30 @@ Die versionierten [Herstellerbelege](../reports/competitor-batch-223-evidence.js
 enthalten Beobachtungen zu den einzelnen Quellen und SHA-256-Hashes der
 geprüften Abrufdateien. Der Daten-Audit ergab 4.592 Produkte, 0 Fehler und
 1.610 Warnungen.
+
+## Batch 224 · Asien, EMEA und USA · 2026-12-02
+
+14 neue Modelle ergänzen den Katalog. Japan und Indien sind mit ugo mini und
+Pro sowie Niqo RoboSpray, RoboWeeder F20 und F24 vertreten. EMEA umfasst
+Pixelfarming Robot One, Ullmanna NEWMAN, Arugga Polly+ und Louie sowie die
+südafrikanischen CSIR-Forschungsplattformen Voyager und Dassie. In den USA
+kamen Burro Verde, Burro Sprayito und der Stout Smart Cultivator hinzu.
+Sieben Markenprofile erhielten Hersteller-Websites und Quellen. Der neue
+Katalogfilter für Laderoboter führt Wisson CF1 und CS1.
+
+Verdant SharpShooter erhielt Produktbelege, Baugrößen und den aktuell
+angegebenen Flächendurchsatz. Für Burro Verde haben die Angaben aus der
+modellspezifischen Support-Tabelle Vorrang vor abweichenden Angaben auf
+der Marketingseite. Sprayito ist als Grande-Konfiguration dokumentiert.
+Die bisherige Sprayito-Leistungsangabe im Grande-44-Eintrag wurde entfernt.
+
+Der [Quellenbeleg](../reports/competitor-batch-224-evidence.json) hält
+Herkunft, Herstellerquellen, ausgewählte Daten und offene Fragen pro Modell
+fest. Der Abgleich erfasste 339 gespeicherte RoboticsDir-Einträge und 412
+BuyAndRentRobots-Firmenprofile. Jede gespeicherte Firmenbezeichnung ist
+im Markenverzeichnis vertreten. Der Abgleich bezieht sich auf diese
+Verzeichnisstände.
+
+Der Daten-Audit ergab 4.606 Produkte, 0 Fehler und 1.622 Warnungen.
+828 Unit-Tests, ESLint und die Formatprüfung der geänderten JS-Dateien
+bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
