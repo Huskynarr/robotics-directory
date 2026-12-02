@@ -5804,10 +5804,10 @@ Sechs neue Modelle: Estun Automation iER3-400-SR und iER3-500-SR (robotic-arm),
 Youibot OW12-300, OW8-350, OWC und OT12 (commercial). Neun historische KUKA-
 Einsights (LBR Med 7 R800, LBR Med 14 R820 und KMR iisy) wurden als
 verified-products-Einträge wiederhergestellt, mit originalen Quellendaten.
-Alle 4576 bestehenden Katalogzeilen bleiben unverändert; keine neuen CSV-Spalten.
+Drei bestehende Katalogzeilen erhielten KUKA-Tags. Die CSV-Spalten blieben gleich.
 
 Estun: Die Herstellertabelle nennt 13 kg bzw. 14 kg Roboterarmmasse, vier Achsen,
-3 kg Last, 400 bzw. 500 mm Reichweite, IP20 Armtyp, Bodemontage, AC-Servo-Antrieb
+3 kg Last, 400 bzw. 500 mm Reichweite, IP20 Armtyp, Bodenmontage, AC-Servo-Antrieb
 und Gelenkgeschwindigkeiten von 720 deg/s (J1/J2), 1280 mm/s (J3) und 3000 deg/s
 (J4). Die 440 × 330 × 102 mm Maße, 9,5 kg Masse, 1 kW Nennleistung und IP20-
 Schutzklasse gehören zur Controller-Schrank-Tabelle, nicht zum Roboterarm; die
@@ -5820,20 +5820,19 @@ Youibot: Die OW-Karten nennen 8 h Laufzeit und getrennte Lastnamen (12-Zoll-
 Wafer-Carrier, Wafer-Carrier, Open Cassette, Magazines) statt Kilogramm-Lasten.
 Die 1085 × 775 × 1510 mm bzw. 1070 × 665 × 1100 mm Maße sind Herstellerkarten-
 Werte ohne ausdrückliche Achsennamen; keine erfundene L×W×H-Zuordnung.
-Die 650 mm Narrow-Aisle-Angabe der OW8-350-Karte bleibt als Herstelleransage
-stehen, obwohl die Karte einen 665 mm Körperbreitenwert nennt; beide Werte
-werden nicht stillschweigend zusammengeführt. Die OWC-24/7-Angabe ist eine
-Betriebsansage, keine Einladungs-/Ladezeit. Die OT12-Karte nennt Class 100
+Youibot nennt für OW8-350 einen 650-mm-Gang. Die Maßreihe enthält 665 mm.
+Welche Achse oder Betriebsbedingungen zur Gangangabe gehören, bleibt offen.
+Für OWC nennt Youibot getrennt 24/7-Betrieb und 8 h Laufzeit. Die OT12-Karte nennt Class 100
 und 0.5 g als Halbleiter-Anforderungen und einen mobilen Roboter mit Cobot-Arm.
 
 Neun wiederhergestellte KUKA-Einsights wurden mit korrekten CSV-Zeilen und
 historischen Quellen belegt; die LBR-Med- und KMR-iisy-Einträge erhielten
-`research`- bzw. `warehouse`-Tags, da die offiziellen Seiten Forschern- bzw.
-Lagerlogistik-Anwendungen nennen. Die sechs neuen Youibot-Zeilen erhielten
+`research`- bzw. `warehouse`-Tags, da die offiziellen Seiten Forschungs- bzw.
+Lagerlogistik-Anwendungen nennen. Die vier neuen Youibot-Zeilen erhielten
 `manufacturing`-Tags, passend zur commercial-Unterkategorie.
 
-Drei Quellenversuche: alle drei HTTP-200-Inhalte; SHA256-Hashes und HTML-
-Kopien liegen dauerhaft unter `scratch/competitor-research/primary/batch-222/`.
+Drei Herstellerseiten waren erreichbar. Der versionierte Beleg enthält die
+Quellenadressen, Abrufdaten, SHA-256-Hashes und die geprüften Angaben.
 Keine früher gesperrten Wettbewerber-/Hersteller-Hosts erneut angefragt, keine
 Formulare oder Warenkorbaktionen. Ausgewählte Tabellenzellen und Kartenblöcke
 geprüft; keine visuelle Zeichnungsauswertung behauptet.
@@ -5841,8 +5840,7 @@ geprüft; keine visuelle Zeichnungsauswertung behauptet.
 Prüfung: 828 Unit-Tests in 67 Dateien bestanden. Datenprüfung: 0 Fehler,
 1603 Warnungen; sechs neue unbelegte Erscheinungsjahre erklären die sechs
 zusätzlichen Warnungen. Lint und Format bestanden. Import mit null Ergänzungen,
-Offline-Refresh und Quellenhashes bestanden. Nach den Estun-Korrekturen erneut
-auf dem endgültigen Datenstand gebaut; kein Anwendungsalgorithmus geändert.
+Offline-Refresh und Quellenhashes bestanden. Der Build des ursprünglichen Batches war erfolgreich.
 Eigene Hilfsprozesse beendet und geprüft.
 
-Dauerhafter Beleg: `scratch/competitor-research/primary/batch-222/sources.json`.
+Dauerhafter Beleg: `reports/competitor-batch-222-evidence.json`.
