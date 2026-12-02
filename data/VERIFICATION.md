@@ -5797,3 +5797,52 @@ links erneut auf dem endgültigen Datenstand gebaut; kein Anwendungsalgorithmus
 geändert. Eigene Testserver, Browser und Hilfsprozesse beendet und geprüft.
 
 Dauerhafter Beleg: `reports/competitor-batch-87-evidence.json`.
+
+## Ergänzung vom 2. Dezember 2026 – Estun SCARA und Youibot OW-Modelle (Batch 222)
+
+Sechs neue Modelle: Estun Automation iER3-400-SR und iER3-500-SR (robotic-arm),
+Youibot OW12-300, OW8-350, OWC und OT12 (commercial). Neun historische KUKA-
+Einsights (LBR Med 7 R800, LBR Med 14 R820 und KMR iisy) wurden als
+verified-products-Einträge wiederhergestellt, mit originalen Quellendaten.
+Alle 4576 bestehenden Katalogzeilen bleiben unverändert; keine neuen CSV-Spalten.
+
+Estun: Die Herstellertabelle nennt 13 kg bzw. 14 kg Roboterarmmasse, vier Achsen,
+3 kg Last, 400 bzw. 500 mm Reichweite, IP20 Armtyp, Bodemontage, AC-Servo-Antrieb
+und Gelenkgeschwindigkeiten von 720 deg/s (J1/J2), 1280 mm/s (J3) und 3000 deg/s
+(J4). Die 440 × 330 × 102 mm Maße, 9,5 kg Masse, 1 kW Nennleistung und IP20-
+Schutzklasse gehören zur Controller-Schrank-Tabelle, nicht zum Roboterarm; die
+optionalen Teach-Pendant-IP54-Angabe ist getrennt und bleibt nicht als Controller-
+oder Armangabe übernommen. Die iER3-500-SR-Produktbeschreibung ist auf der Seite
+leer; keine Schwesterseiten-Aussagen werden übernommen. Die CE-Zeile der 400-SR-
+Seite ist eine Herstellerangabe, keine unabhängige Zertifizierung.
+
+Youibot: Die OW-Karten nennen 8 h Laufzeit und getrennte Lastnamen (12-Zoll-
+Wafer-Carrier, Wafer-Carrier, Open Cassette, Magazines) statt Kilogramm-Lasten.
+Die 1085 × 775 × 1510 mm bzw. 1070 × 665 × 1100 mm Maße sind Herstellerkarten-
+Werte ohne ausdrückliche Achsennamen; keine erfundene L×W×H-Zuordnung.
+Die 650 mm Narrow-Aisle-Angabe der OW8-350-Karte bleibt als Herstelleransage
+stehen, obwohl die Karte einen 665 mm Körperbreitenwert nennt; beide Werte
+werden nicht stillschweigend zusammengeführt. Die OWC-24/7-Angabe ist eine
+Betriebsansage, keine Einladungs-/Ladezeit. Die OT12-Karte nennt Class 100
+und 0.5 g als Halbleiter-Anforderungen und einen mobilen Roboter mit Cobot-Arm.
+
+Neun wiederhergestellte KUKA-Einsights wurden mit korrekten CSV-Zeilen und
+historischen Quellen belegt; die LBR-Med- und KMR-iisy-Einträge erhielten
+`research`- bzw. `warehouse`-Tags, da die offiziellen Seiten Forschern- bzw.
+Lagerlogistik-Anwendungen nennen. Die sechs neuen Youibot-Zeilen erhielten
+`manufacturing`-Tags, passend zur commercial-Unterkategorie.
+
+Drei Quellenversuche: alle drei HTTP-200-Inhalte; SHA256-Hashes und HTML-
+Kopien liegen dauerhaft unter `scratch/competitor-research/primary/batch-222/`.
+Keine früher gesperrten Wettbewerber-/Hersteller-Hosts erneut angefragt, keine
+Formulare oder Warenkorbaktionen. Ausgewählte Tabellenzellen und Kartenblöcke
+geprüft; keine visuelle Zeichnungsauswertung behauptet.
+
+Prüfung: 828 Unit-Tests in 67 Dateien bestanden. Datenprüfung: 0 Fehler,
+1603 Warnungen; sechs neue unbelegte Erscheinungsjahre erklären die sechs
+zusätzlichen Warnungen. Lint und Format bestanden. Import mit null Ergänzungen,
+Offline-Refresh und Quellenhashes bestanden. Nach den Estun-Korrekturen erneut
+auf dem endgültigen Datenstand gebaut; kein Anwendungsalgorithmus geändert.
+Eigene Hilfsprozesse beendet und geprüft.
+
+Dauerhafter Beleg: `scratch/competitor-research/primary/batch-222/sources.json`.
