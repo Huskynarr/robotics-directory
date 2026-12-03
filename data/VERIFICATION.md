@@ -8280,3 +8280,22 @@ davon 3.067 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 3.050 Warnungen. Der Seitentest prüfte 33 Modellseiten, 16 Firmenprofile
 und 17 Mitgliedereinträge.
+
+## Batch 318 · JARA, SCARA und Antriebskomponenten · 2026-12-03
+
+Die JARA-Einträge 18 bis 34 wurden zugeordnet. Damit sind 34 der 51
+regulären Mitgliedseinträge abgeglichen. Der Katalog enthält jetzt auch
+Profile für DAIHEN Corporation und den Shibaura-Vertriebspartner
+TM Robotics. Die Quellen belegen Vertriebs- und Servicestandorte in
+Asien, Europa und den USA.
+
+14 Shibaura-SCARA-Modelle kamen mit Armlänge, Nennlast, Maximallast
+und XY-Wiederholgenauigkeit hinzu. Bei vier Nabtesco-RVW-Antriebseinheiten
+sind Raddurchmesser und Tragfähigkeit pro Rad belegt.
+[Quellenbelege](../reports/competitor-batch-318-evidence.json)
+
+Der Katalog enthält 2.779 Firmenprofile und 6.130 Modelle, Systeme und
+Komponenten, davon 3.085 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.068 Warnungen. Der Seitentest prüfte 18 Modellseiten,
+19 Firmenprofile und die 34 bisher abgeglichenen Mitgliedereinträge.
