@@ -7818,3 +7818,25 @@ davon 2.864 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.858 Warnungen. Vier Modellseiten und fünf Firmenprofile wurden
 auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 299 · Odense Robotics, Dänemark und Japan · 2026-12-03
+
+Seite 17 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 204 von 456 Einträgen. Sechs Firmenprofile und elf Modelle und
+Systeme kamen hinzu. Nordic Floor Robot nennt im Testprogramm bis
+zu 40 m²/h und ungefähr 50–80 kg. Die Serienverfügbarkeit bleibt
+offen. NGIN führt AutoPal Pro UR10e mit Hubsäule und AutoPal Pro
+UR20e mit optionaler Hubsäule. Die Familienwerte der Palettierzellen
+sind im Quellenbericht vermerkt.
+
+Nidec Drive Technology dokumentiert acht S-CART-Modelle im Katalog.
+Beim S-CART-Mini gelten 60 kg bis 120 m/min und 80 kg bis 60 m/min.
+Beim S-CART-V500 sind 30 m/min nominal und bis zu 50 m/min konfiguriert
+belegt. Die regionale Bestellbarkeit der einzelnen Modelle bleibt offen.
+[Quellenbelege](../reports/competitor-batch-299-evidence.json)
+
+Der Katalog enthält 2.601 Firmenprofile und 5.926 Modelle und Systeme,
+davon 2.875 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.869 Warnungen. Elf Modellseiten und zwölf Firmenprofile wurden
+auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
