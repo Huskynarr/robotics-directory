@@ -7977,3 +7977,34 @@ davon 2.923 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.912 Warnungen. Der Seitentest prüfte 22 Modellseiten, neun
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 305 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 23 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 276 von 456 Einträgen. Elf Firmenprofile und acht Modelle oder
+Systeme kamen hinzu.
+
+Inrotech führt Classic, MicroTwin, Crawler, Vertigo und Groovit.
+Beim MicroTwin sind die Schweißgeschwindigkeiten pro Roboter und
+für zwei gleichzeitig arbeitende Roboter dokumentiert. Groovit
+arbeitet mit einem umsetzbaren Magnetfuß. Der Hersteller nennt
+20 bis 80 mm Nutentiefe. Für Japan sind vier Classic-Systeme
+bei IWAKITEC und der lokale Vertreter Binzel Japan belegt. Für
+die USA ist eine frühere Bestellung von Classic, MicroTwin und
+Crawler dokumentiert. Die heutige Verfügbarkeit je Modell bleibt offen.
+
+Bei Inwatec sind THOR Robot Separator, THOR.Towel und die
+konfigurierbare Sortierlinie THOR.Garment dokumentiert. Der
+Separator erreicht laut Hersteller je nach Textilgröße 1.200 bis
+1.500 Teile pro Stunde. Der THOR.Towel bereitet bis zu 1.200
+Handtücher pro Stunde für die manuelle Zuführung zur Faltmaschine
+vor. Die genaue Zuordnung von THOR.Linen zur heutigen Produktreihe
+bleibt offen. Interroll führt das LCP AMR Top Module als
+Förderaufsatz mit dokumentierten OMRON- und MiR-Optionen.
+[Quellenbelege](../reports/competitor-batch-305-evidence.json)
+
+Der Katalog enthält 2.654 Firmenprofile und 5.977 Modelle und Systeme,
+davon 2.931 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.920 Warnungen. Der Seitentest prüfte acht Modellseiten, elf
+Firmenprofile und zwölf Mitgliedereinträge.
