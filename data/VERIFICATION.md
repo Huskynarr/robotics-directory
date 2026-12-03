@@ -7297,3 +7297,30 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.591 Warnungen. Die zusätzlichen sieben Warnungen betreffen
 unbelegte Einführungsjahre. Acht Modellseiten und sechs Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 278 · Odense Robotics, Dänemark · 2026-12-03
+
+Die öffentlichen Verzeichnisantworten von Odense Robotics enthalten
+456 eindeutige Einträge auf 38 Seiten. Darunter sind 407 als
+Privatunternehmen gekennzeichnete Einträge. Die erste Seite mit zwölf
+Einträgen ist abgeglichen. Der zweite Abschnitt beginnt bei Wicke
+Skandinavien. Sieben neue Profile decken Hersteller, Integratoren und
+Vertrieb ab. Der dänische Yaskawa-Vertrieb wurde dem bestehenden
+Motoman-Profil zugeordnet. Yodaway dokumentiert die Übergabe seines
+Robotikgeschäfts an Dansk Robot. Zetes belegt einen Einsatz von
+Robotize GoPal bei einem dänischen Verpackungshersteller.
+
+Drei neue Systeme sind belegt. Yuman Buddy transportiert Material in
+abschließbaren Schubladen und kann Türen und Aufzüge in seine Routen
+einbeziehen. XiniX dokumentiert den Softroboter Sprout und die zugehörige
+Analysesoftware Forge. Bei X-Drive steht AWV für die Fahrzeugfamilie.
+Die Masse von 650 kg bezieht sich auf das vom Danish Technological
+Institute beschriebene Fahrzeug ohne Anbaugerät.
+[Quellenbelege](../reports/competitor-batch-278-evidence.json)
+
+Der Katalog enthält 2.460 Firmenprofile und 5.636 Modelle, davon
+2.570 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.594 Warnungen. Die zusätzlichen drei Warnungen betreffen unbelegte
+Einführungsjahre. Drei Modellseiten und acht Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
