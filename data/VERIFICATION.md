@@ -5886,3 +5886,20 @@ Verzeichnisstände.
 Der Daten-Audit ergab 4.606 Produkte, 0 Fehler und 1.622 Warnungen.
 828 Unit-Tests, ESLint und die Formatprüfung der geänderten JS-Dateien
 bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 225 · Singapur · 2026-12-03
+
+Acht Modelle aus dem RoboNexus-Umfeld ergänzt. XSQUARE Technologies ist
+mit Bumblebee XV, Springer FX, Fortress RX und Sideswipe MX vertreten.
+KABAM Robotics erhält Co-Lab und Halo. QuikBot Technologies erhält
+QuikCat und QuikFox. Alle drei Firmen sind mit Herstellerquellen im
+Markenverzeichnis angelegt.
+
+Die Staplerdaten trennen Nennlast, Hubhöhe und Gangbreite. Bei KABAM
+dokumentiert der Beleg die Unterschiede zwischen Produktseiten und
+Broschüren. Die belegte Einsatzreichweite von QuikBots Lieferplattform
+wurde keinem einzelnen Fahrzeug zugeordnet.
+
+Der [Quellenbeleg](../reports/competitor-batch-225-evidence.json) hält
+Herstellerangaben und Abgrenzungen fest. Daten-Audit mit 4.614 Modellen,
+0 Fehlern und 1.630 Warnungen. Zehn Integrationstests bestanden.
