@@ -8392,3 +8392,30 @@ Komponenten, davon 3.113 mit Primärquellen. Der Import-Dry-Run ergab
 0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
 ergab 0 Fehler und 3.092 Warnungen. Der Seitentest prüfte fünf
 Produktseiten und elf Firmenprofile.
+
+## Batch 323 · ENOSAD Robotik und Mechatronik, Türkei · 2026-12-03
+
+Die ENOSAD-Kategorie nennt 24 Mitglieder und zeigt 23 verlinkte
+Firmenkarten. Elf Einträge sind mit Primärquellen abgeglichen. Der
+Bericht enthält die übrigen zwölf sichtbaren Einträge zur weiteren
+Prüfung. Die Identität des zusätzlichen gezählten Mitglieds ist offen.
+
+Sieben Firmenprofile kamen hinzu. Die vorhandenen Profile von ABB
+Robotics, Altınay Robot Technologies, FANUC und ifm electronic erhielten
+weitere Belege. ABB belegt zwei türkische Robotikzentren und FANUC
+lokale Schulungen, Reparatur und Anwendungstests. ifm dokumentiert
+seinen Vertrieb in Istanbul.
+
+Neu im Katalog sind der historische Sechsachsroboter Altınay ASR-60
+und der 3D-Sensor ifm O3D302. Beim ASR-60 bestätigt die Firmenchronik
+das Herstellungsjahr 1996. Die Nutzlast bleibt offen. Beim O3D302
+enthält der Beleg die Bedingungen für die angegebene Arbeitsdistanz.
+Die Zuordnung der GRASS-Bezeichnungen SR40 und SR80 zu konkreten
+Herstellerdaten bleibt offen.
+[Quellenbelege](../reports/competitor-batch-323-evidence.json)
+
+Der Katalog enthält 2.806 Firmenprofile und 6.156 Modelle, Systeme und
+Komponenten, davon 3.115 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.093 Warnungen. Der Seitentest prüfte zwei
+Produktseiten und elf Firmenprofile.
