@@ -6150,3 +6150,34 @@ Modelle, 1.760 Modelle mit Primärquellen, 0 Fehler und 1.829 Warnungen.
 Alle 828 Unit-Tests und die lokalen Prüfungen von 43 Modellseiten und elf
 Firmenprofilen bestanden. Der wiederholte Produktimport ergab keine neuen
 Zeilen.
+
+## Batch 237 · Japan, EMEA und USA · 2026-12-03
+
+59 Modelle und acht Firmenprofile kamen hinzu. Für Japan wurden vier
+JARA-Mitglieder zugeordnet. 13 BYNAS-Datensätze beschreiben komplette
+Roboter-Lernstationen. Simulator, Schutzzäune und andere Zubehörteile
+sind im Firmenbeleg berücksichtigt. Die Herstellertabellen von Musashi
+Engineering belegen 17 SHOTmini- und SHOTMASTER-Modellcodes mit drei
+oder vier Achsen. HyperΩX ist als angekündigte Familie erfasst. Cosmo
+Engineering und IDEC erhielten Quellen für Integration und Sicherheit.
+
+Alle zehn VDMA-Einträge auf Seite sieben wurden zugeordnet. Die
+Gesellschaften von KUKA und Lely verweisen auf die bestehenden
+Gruppenprofile. Für EMEA kamen fünf Lely-Modelle, drei LiSEC-Systeme,
+LI-CELL von LISSMAC, sechs Lorch-Schweißsysteme und acht MetraLabs-Roboter
+hinzu. Das Traglastfeld von LiSEC RHH-B bleibt wegen einer abweichenden
+Tabellenüberschrift offen. Bei Lorch beziehen sich die Lastangaben auf
+die Werkstückpositionierer. Für CUBE 04 weichen Übersicht und Detailseite
+voneinander ab.
+
+Für die USA sind fünf Zellen von Motion Controls Robotics belegt. Bei
+Case2Cube gibt der Anbieter zwei unterschiedliche Formulierungen zur
+Kartonmasse an. Der Datensatz führt die Taktangabe mit Quellenhinweis
+und lässt das Traglastfeld offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-237-evidence.json) führt
+die Zuordnungen und 75 Primärquellen. Der Daten-Audit ergab 4.893 Modelle,
+1.819 Modelle mit Primärquellen, 0 Fehler und 1.886 Warnungen. Die
+828 Unit-Tests und die lokalen Prüfungen von 59 Modellseiten sowie zwölf
+Firmenprofilen bestanden.
+Der wiederholte Produktimport ergab keine neuen Zeilen.
