@@ -6496,3 +6496,28 @@ und 1.840 Firmenprofile. Der Daten-Audit ergab 0 Fehler und
 2.235 Warnungen. Alle 828 Unit-Tests, zehn Modellseiten und acht
 Firmenprofile wurden erfolgreich geprüft. Der wiederholte
 Produktimport ergab keine neuen Zeilen.
+
+## Batch 249 · Japan, Südafrika und USA · 2026-12-03
+
+54 weitere Einträge aus dem japanischen JARSIA-Verzeichnis wurden
+geprüft. Von 342 Mitgliedern sind jetzt 83 einem Firmenprofil
+zugeordnet. Für sechs sind angrenzende Tätigkeiten dokumentiert.
+253 Rollen- und Identitätsprüfungen stehen aus. Vier davon sind
+mit einem konkreten Prüfhinweis im
+[Quellenbeleg](../reports/competitor-batch-249-evidence.json) erfasst.
+In Südafrika sind Dale Automation und IMS Southern Africa neu erfasst.
+In den USA kommen Factory Automation Systems und Creative Automation
+hinzu. Zwei bestehende US-Profile erhalten Verbandsbelege.
+
+Die acht neuen Modelle umfassen drei Anlagen von Nikko für die
+Lebensmittelverarbeitung, zwei historische LINEWORKS-Systeme, zwei
+Kyoto-Robotics-Systeme von Hitachi Automation und Acietas FastLOAD
+CR2000. Bei der mobilen Hitachi-Zelle nennt der Beleg die Bedingungen
+für die Durchsatzmessung. Die 1.040 kg beim FastLOAD CR2000 sind das
+Gewicht der Zelle.
+
+Der Katalog enthält 5.258 Modelle, davon 2.188 mit Primärquellen,
+und 1.888 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.243
+Warnungen. Alle 828 Unit-Tests, acht Modellseiten und 50 Firmenprofile
+wurden erfolgreich geprüft. Der wiederholte Produktimport ergab keine
+neuen Zeilen.
