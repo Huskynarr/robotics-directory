@@ -7212,3 +7212,34 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.549 Warnungen. Die zwei zusätzlichen Warnungen betreffen
 unbelegte Einführungsjahre. Die zwei Modellseiten und vier
 Firmenprofile wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 275 · AutomationSG, Singapur · 2026-12-03
+
+Die neun öffentlich abrufbaren Seiten des gespeicherten
+AutomationSG-Verzeichnisses umfassen 206 eindeutige Einträge.
+Die ersten 25 wurden abgeglichen. Fünf neue Profile dokumentieren
+A-Plus Automation, Aceninja, Aitech Mechatronics, Anewtech Systems
+und ASTech. Fünf Mitgliedseinträge wurden vorhandenen Profilen
+zugeordnet, darunter die lokalen Aktivitäten von ABB, Advantech
+und ASUS. 15 Mitglieder sind mit ihren angrenzenden Tätigkeiten
+dokumentiert. Die 181 ausstehenden Einträge beginnen bei Balluff
+Asia. Die Zuordnung von Astra Intelligence stützt sich zusätzlich
+auf das National Robotics Programme.
+
+Sieben neue Robotersysteme sind belegt. ASTech führt fünf
+Roboterzellenfamilien für Drehen, Fräsen, Entgraten und
+Koordinatenmessung. MRC20 ist als Konfiguration der MRC-Familie
+dokumentiert. AutoLife stellte den S2 in Guangzhou vor. Das
+vorhandene S3-Profil erhielt Herstellerbelege zu Mechanik,
+Sensorik und Nutzlast. Beim VisionNav VNP20(V)-07 nennt das
+Datenblatt 1.900 kg Nennlast. Aitech vertreibt das System in
+Singapur. Weitere Stapler und Hebe-AMRs bleiben zur
+Herstellerzuordnung erfasst.
+[Quellenbelege](../reports/competitor-batch-275-evidence.json)
+
+Der Katalog enthält 2.441 Firmenprofile und 5.595 Modelle, davon
+2.529 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.555 Warnungen. Die sechs zusätzlichen Warnungen betreffen
+unbelegte Einführungsjahre. Acht Modellseiten und elf Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
