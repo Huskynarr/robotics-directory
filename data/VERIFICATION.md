@@ -6018,3 +6018,24 @@ die geprüften Varianten und vier TAIROA-Mitgliedsnummern. Der Daten-Audit
 ergab 4.697 Modelle, 0 Fehler und 1.703 Warnungen. Alle 828 Unit-Tests
 und acht lokale Seitenprüfungen bestanden. Der wiederholte Produktimport
 ergab keine neuen Zeilen.
+
+## Batch 232 · Japan, EMEA und USA · 2026-12-03
+
+13 Modelle und fünf Firmenprofile ergänzt. Für Japan wurden drei SCARA-Arme
+von Shibaura Machine, fünf Palettierroboter von Okura Yusoki und drei
+Fuji-Ace-Modelle von Fuji Yusoki Kogyo anhand von Herstellerangaben erfasst.
+FUJI Corporation bleibt eine eigenständige Firma. Die Quellen unterscheiden
+Nennlast, Maximallast und konfigurationsabhängigen Durchsatz.
+
+Auf der zweiten VDMA-Robotikseite wurden zehn Mitglieder abgeglichen.
+Hinzu kamen Cognibotics mit dem HKM1800 und BlueBotics als Anbieter von
+Navigation und Flottenmanagement. Für den US-Aussteller Acieta wurde
+die im Herstellerhandbuch beschriebene FastARC 2HT+-Schweißzelle der
+bestehenden Firmen-ID zugeordnet. Ihre aktuelle Bestellbarkeit ist offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-232-evidence.json) führt
+alle 51 ordentlichen JARA-Mitglieder. 28 sind einem Profil zugeordnet,
+22 bleiben zur weiteren Prüfung offen, ein Eintrag belegt die Mitgliedschaft.
+Der Daten-Audit ergab 4.710 Modelle, 0 Fehler und 1.716 Warnungen.
+Alle 828 Unit-Tests bestanden. Der wiederholte Produktimport ergab keine
+neuen Zeilen.
