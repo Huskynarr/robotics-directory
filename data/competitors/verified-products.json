@@ -17030,11 +17030,12 @@
       },
       "highlights": [
         "450 kg lifting capacity with plate height 108-308 mm; derived lifting travel is 200 mm. Maximum plate height is not 308 mm travel or a forklift reach specification.",
-        "The webpage says 1.2 mm/s, while the shared model datasheet gives 1200 mm/s forward/lateral and 300 mm/s reverse. The unit mismatch remains a visible conflict.",
+        "The shared datasheet lists 1.2 m/s forward/lateral and 0.3 m/s reverse. OMRON’s Danish ordering table confirms a 1.2 m/s maximum. The US product-page summary still displays 1.2 mm/s.",
         "Approximately 11 h no-load and 7 h full-load runtime. Wireless-primary charging is 25 minutes from 20% to 80%; battery temperature/state of charge can change elapsed time.",
         "Family includes OL-450S2 with 771 mm plate and OL-450S3 with 851 mm plate. Their mass differences are retained on separate variant cards; no single family weight is selected.",
         "IP20 robot for flat dry indoor floors; no step traversal. A 10 mm gap cannot be crossed above 750 mm/s. Optional mast/scanner configurations do not establish outdoor protection.",
-        "750 mm turn radius and 685 mm swing radius are different quantities. FLOW Core coordinates traffic and jobs; no controller software or mast option is counted as another robot."
+        "750 mm turn radius and 685 mm swing radius are different quantities. FLOW Core coordinates traffic and jobs; no controller software or mast option is counted as another robot.",
+        "The May 2026 European announcement describes no-mast, short-mast and tall-mast options plus a separate tower-mast accessory."
       ],
       "sources": [
         {
@@ -17048,13 +17049,25 @@
           "url": "https://robotics.omron.com/wp-content/uploads/2026/05/M113-E-03_AMR_Autonomous_Mobile_Robot_OL450S_Series_Datasheet_RevC.pdf",
           "type": "manufacturer",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "OMRON Denmark — OL-series",
+          "url": "https://industrial.omron.dk/da/products/ol-series",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "OMRON Denmark — OL-450S mast options",
+          "url": "https://industrial.omron.dk/da/news-discover/news/omron-introduces-new-mast-configuration-options-for-ol-450s-amr",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-70/robotics.omron.com-products-mobile-robots-ol-series-ol-450s.json",
       "discoveredIn": [
         "https://buyandrentrobots.com/robot/2fc70042-730d-49cf-b7e3-4d662f01a11d"
       ],
-      "reviewNotes": "Exact named robot models and ESD/plate variants retain manufacturer scope. Mass, charge intervals, theoretical area rates, station versus robot dimensions, source unit conflicts and dated regional prices are qualified. No independent certification, exclusive USP or complete current portfolio inferred."
+      "reviewNotes": "Exact named robot models and ESD/plate variants retain manufacturer scope. Mass, charge intervals, theoretical area rates, station versus robot dimensions, source unit conflicts and dated regional prices are qualified. No independent certification, exclusive USP or complete current portfolio inferred. The Danish regional ordering table and shared datasheet agree on 1.2 m/s maximum speed. The US product-page unit discrepancy remains documented. Mast and battery choices are ordering configurations."
     },
     {
       "row": {
@@ -48185,11 +48198,13 @@
       },
       "highlights": [
         "450 kg lifting capacity with plate height 108-308 mm; derived lifting travel is 200 mm. Maximum plate height is not 308 mm travel or a forklift reach specification.",
-        "The webpage says 1.2 mm/s, while the shared model datasheet gives 1200 mm/s forward/lateral and 300 mm/s reverse. The unit mismatch remains a visible conflict.",
+        "The shared datasheet lists 1.2 m/s forward/lateral and 0.3 m/s reverse. OMRON’s Danish ordering table confirms a 1.2 m/s maximum. The US product-page summary still displays 1.2 mm/s.",
         "Approximately 11 h no-load and 7 h full-load runtime. Wireless-primary charging is 25 minutes from 20% to 80%; battery temperature/state of charge can change elapsed time.",
         "771 mm plate; 188 kg without mast or 201 kg with mast. These robot masses include the battery, which is ordered separately.",
         "IP20 robot for flat dry indoor floors; no step traversal. A 10 mm gap cannot be crossed above 750 mm/s. Optional mast/scanner configurations do not establish outdoor protection.",
-        "750 mm turn radius and 685 mm swing radius are different quantities. FLOW Core coordinates traffic and jobs; no controller software or mast option is counted as another robot."
+        "750 mm turn radius and 685 mm swing radius are different quantities. FLOW Core coordinates traffic and jobs; no controller software or mast option is counted as another robot.",
+        "The May 2026 European announcement describes no-mast, short-mast and tall-mast options plus a separate tower-mast accessory.",
+        "The Danish ordering table lists a 750 mm lifting plate. The shared datasheet lists 771 mm for this variant. Check the regional order configuration for plate dimensions."
       ],
       "sources": [
         {
@@ -48203,11 +48218,23 @@
           "url": "https://robotics.omron.com/wp-content/uploads/2026/05/M113-E-03_AMR_Autonomous_Mobile_Robot_OL450S_Series_Datasheet_RevC.pdf",
           "type": "manufacturer",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "OMRON Denmark — OL-series",
+          "url": "https://industrial.omron.dk/da/products/ol-series",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "OMRON Denmark — OL-450S mast options",
+          "url": "https://industrial.omron.dk/da/news-discover/news/omron-introduces-new-mast-configuration-options-for-ol-450s-amr",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-70/robotics.omron.com-products-mobile-robots-ol-series-ol-450s.json",
       "discoveredIn": [],
-      "reviewNotes": "Exact named robot models and ESD/plate variants retain manufacturer scope. Mass, charge intervals, theoretical area rates, station versus robot dimensions, source unit conflicts and dated regional prices are qualified. No independent certification, exclusive USP or complete current portfolio inferred."
+      "reviewNotes": "Exact named robot models and ESD/plate variants retain manufacturer scope. Mass, charge intervals, theoretical area rates, station versus robot dimensions, source unit conflicts and dated regional prices are qualified. No independent certification, exclusive USP or complete current portfolio inferred. The Danish regional ordering table and shared datasheet agree on 1.2 m/s maximum speed. The US product-page unit discrepancy remains documented. Mast and battery choices are ordering configurations. The regional listing and shared datasheet differ on plate length (750 mm and 771 mm respectively)."
     },
     {
       "row": {
@@ -48258,11 +48285,13 @@
       },
       "highlights": [
         "450 kg lifting capacity with plate height 108-308 mm; derived lifting travel is 200 mm. Maximum plate height is not 308 mm travel or a forklift reach specification.",
-        "The webpage says 1.2 mm/s, while the shared model datasheet gives 1200 mm/s forward/lateral and 300 mm/s reverse. The unit mismatch remains a visible conflict.",
+        "The shared datasheet lists 1.2 m/s forward/lateral and 0.3 m/s reverse. OMRON’s Danish ordering table confirms a 1.2 m/s maximum. The US product-page summary still displays 1.2 mm/s.",
         "Approximately 11 h no-load and 7 h full-load runtime. Wireless-primary charging is 25 minutes from 20% to 80%; battery temperature/state of charge can change elapsed time.",
         "851 mm plate; 192 kg without mast or 205 kg with mast. These robot masses include the battery, which is ordered separately.",
         "IP20 robot for flat dry indoor floors; no step traversal. A 10 mm gap cannot be crossed above 750 mm/s. Optional mast/scanner configurations do not establish outdoor protection.",
-        "750 mm turn radius and 685 mm swing radius are different quantities. FLOW Core coordinates traffic and jobs; no controller software or mast option is counted as another robot."
+        "750 mm turn radius and 685 mm swing radius are different quantities. FLOW Core coordinates traffic and jobs; no controller software or mast option is counted as another robot.",
+        "The May 2026 European announcement describes no-mast, short-mast and tall-mast options plus a separate tower-mast accessory.",
+        "The Danish ordering table lists a 830 mm lifting plate. The shared datasheet lists 851 mm for this variant. Check the regional order configuration for plate dimensions."
       ],
       "sources": [
         {
@@ -48276,11 +48305,23 @@
           "url": "https://robotics.omron.com/wp-content/uploads/2026/05/M113-E-03_AMR_Autonomous_Mobile_Robot_OL450S_Series_Datasheet_RevC.pdf",
           "type": "manufacturer",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "OMRON Denmark — OL-series",
+          "url": "https://industrial.omron.dk/da/products/ol-series",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "OMRON Denmark — OL-450S mast options",
+          "url": "https://industrial.omron.dk/da/news-discover/news/omron-introduces-new-mast-configuration-options-for-ol-450s-amr",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-70/robotics.omron.com-products-mobile-robots-ol-series-ol-450s.json",
       "discoveredIn": [],
-      "reviewNotes": "Exact named robot models and ESD/plate variants retain manufacturer scope. Mass, charge intervals, theoretical area rates, station versus robot dimensions, source unit conflicts and dated regional prices are qualified. No independent certification, exclusive USP or complete current portfolio inferred."
+      "reviewNotes": "Exact named robot models and ESD/plate variants retain manufacturer scope. Mass, charge intervals, theoretical area rates, station versus robot dimensions, source unit conflicts and dated regional prices are qualified. No independent certification, exclusive USP or complete current portfolio inferred. The Danish regional ordering table and shared datasheet agree on 1.2 m/s maximum speed. The US product-page unit discrepancy remains documented. Mast and battery choices are ordering configurations. The regional listing and shared datasheet differ on plate length (830 mm and 851 mm respectively)."
     },
     {
       "row": {
@@ -135427,6 +135468,409 @@
       "reviewedFrom": "reports/competitor-batch-296-evidence.json",
       "reviewScope": "selected-fields-and-product-highlights",
       "reviewNotes": "Capacity and footprint refer to the Folienwelt installation. The integrated system is configured for the site and stored materials."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "OnRobot",
+        "model": "PalletEZ",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cobot;palletizing;box-handling",
+        "website": "https://onrobot.com/en/off-the-shelf-solutions/palletez",
+        "description": "US-market turnkey palletizing package built around a Doosan H2017 arm, OnRobot vacuum tooling and a DOIG base.",
+        "payload": "15 kg per box",
+        "throughput": "Up to 10 boxes/min",
+        "stackingHeight": "1.6 m"
+      },
+      "highlights": [
+        "The listed package combines the OnRobot VGP20 gripper with D:PLOY palletizing software.",
+        "OnRobot specifies a maximum box load of 15 kg, up to 10 boxes per minute and a maximum pallet height of 1.6 m. Actual throughput depends on setup.",
+        "DOIG publishes separate maxima for its configurable Pallet EZ range. The figures here apply to the fixed-pedestal H2017 package documented by OnRobot."
+      ],
+      "sources": [
+        {
+          "name": "OnRobot — PalletEZ",
+          "url": "https://onrobot.com/en/off-the-shelf-solutions/palletez",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "OnRobot — PalletEZ technical sheet",
+          "url": "https://onrobot.com/storage/products/otss/doig_v1.pdf#page=1",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "DOIG — Pallet EZ range",
+          "url": "https://www.doigcorp.com/palletizing-system",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "This is one system offered through the Danish vendor for the US market with a US integrator. DOIG also describes larger and lift-equipped configurations without distinct model IDs."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Xcelerate X10",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/xcelerate-2/",
+        "description": "Cellro Xcelerate robot cell for automated loading and unloading of CNC machines.",
+        "payload": "Up to 12 kg handling weight"
+      },
+      "highlights": [
+        "Cellro lists a handling weight of up to 12 kg. The installed arm and tooling determine the supported workpiece load.",
+        "The product page lists a 1.6 m² floor footprint."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Xcelerate",
+          "url": "https://cellro.com/en/products/xcelerate-2/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Xcelerate X10, X20 and X60 details",
+          "url": "https://cellro.com/en/knowledgebase/xcelerate-models/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The 1.6 m² number describes floor space."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Xcelerate X15",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/xcelerate-2/",
+        "description": "Cellro Xcelerate robot cell for automated loading and unloading of CNC machines.",
+        "payload": "Up to 12 kg handling weight"
+      },
+      "highlights": [
+        "Cellro lists a handling weight of up to 12 kg. The installed arm and tooling determine the supported workpiece load.",
+        "The X15 is designed for continuous runs with small workpieces and integrated storage."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Xcelerate",
+          "url": "https://cellro.com/en/products/xcelerate-2/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Cellro lists 2.5 m² alongside this model without defining the area there."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Xcelerate X20",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/xcelerate-2/",
+        "description": "Cellro Xcelerate robot cell for automated loading and unloading of CNC machines.",
+        "payload": "Up to 35 kg handling weight"
+      },
+      "highlights": [
+        "Cellro lists a handling weight of up to 35 kg. The installed arm and tooling determine the supported workpiece load.",
+        "Drawer storage offers up to 2.9 m² while the cell leaves the CNC machine accessible."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Xcelerate",
+          "url": "https://cellro.com/en/products/xcelerate-2/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Xcelerate X10, X20 and X60 details",
+          "url": "https://cellro.com/en/knowledgebase/xcelerate-models/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Legacy documentation lists 20 kg and 35 kg arm options."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Xcelerate X35",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/xcelerate-2/",
+        "description": "Cellro Xcelerate robot cell for automated loading and unloading of CNC machines.",
+        "payload": "Up to 70 kg handling weight"
+      },
+      "highlights": [
+        "Cellro lists a handling weight of up to 70 kg. The installed arm and tooling determine the supported workpiece load.",
+        "The cell supports workpiece and pallet handling in configurations serving up to two machines."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Xcelerate",
+          "url": "https://cellro.com/en/products/xcelerate-2/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Cellro lists 4.3 m² as storage and a separate 7 m² figure without identifying its basis in the adjacent card."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Xcelerate X60",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/xcelerate-2/",
+        "description": "Cellro Xcelerate robot cell for automated loading and unloading of CNC machines.",
+        "payload": "Up to 70 kg handling weight"
+      },
+      "highlights": [
+        "Cellro lists a handling weight of up to 70 kg. The installed arm and tooling determine the supported workpiece load.",
+        "An integrated lift supports high-capacity workpiece and pallet storage."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Xcelerate",
+          "url": "https://cellro.com/en/products/xcelerate-2/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Xcelerate X10, X20 and X60 details",
+          "url": "https://cellro.com/en/knowledgebase/xcelerate-models/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Cellro lists up to 12.5 m² as storage and a separate 8 m² figure without identifying its basis in the adjacent card."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "C-Mate C8",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://content.cellro.com/en/brochures",
+        "description": "Compact collaborative robot cell for tending a CNC machine.",
+        "payload": "Up to 8 kg handling weight"
+      },
+      "highlights": [
+        "Cellro identifies the C8 as the C-Mate configuration and publishes an 8 kg handling rating.",
+        "An adaptable base, work table and configurable grippers accommodate different part layouts."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — C-Mate page",
+          "url": "https://cellro.com/en/products/c-mate-3/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — CNC automation portfolio",
+          "url": "https://cellro.com/en/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Cellro’s brochure hub verifies the C8 model name. The product page may redirect to Cellro’s CNC automation overview."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Elevate E80",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://content.cellro.com/en/brochures",
+        "description": "Vertical-storage robot cell for CNC machine tending."
+      },
+      "highlights": [
+        "Cellro identifies E80 in the Elevate range.",
+        "The Elevate design uses adaptive tray storage and can be configured to feed two CNC machines."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Elevate",
+          "url": "https://cellro.com/en/products/elevate/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The product page gives conflicting family-level handling figures. The exact rating for this configuration remains open."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Elevate E110",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://content.cellro.com/en/brochures",
+        "description": "Vertical-storage robot cell for CNC machine tending."
+      },
+      "highlights": [
+        "Cellro identifies E110 in the Elevate range.",
+        "The Elevate design uses adaptive tray storage and can be configured to feed two CNC machines."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Product brochures",
+          "url": "https://content.cellro.com/en/brochures",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — Elevate",
+          "url": "https://cellro.com/en/products/elevate/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The product page gives conflicting family-level handling figures. The exact rating for this configuration remains open."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "Ultimate",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/ultimate-2/",
+        "description": "Configurable flexible manufacturing cell for tending several CNC machines."
+      },
+      "highlights": [
+        "One robot can serve multiple machines and switch between direct workpiece, pallet and tray handling.",
+        "The detailed product page lists 150 kg for workpieces and 500 kg each for pallet and tray handling."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — Ultimate",
+          "url": "https://cellro.com/en/products/ultimate-2/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — CNC automation portfolio",
+          "url": "https://cellro.com/en/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Cellro’s catalog overview separately lists a 360 kg figure without the detailed page’s load breakdown. The configured limits should be confirmed for each handling mode."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Cellro",
+        "model": "EURO-MATE",
+        "price": "Not disclosed",
+        "tags": "industrial;commercial;cnc;machine-tending;robot-cell",
+        "website": "https://cellro.com/en/products/euro-mate/",
+        "description": "Robotic CNC tending cell that transfers workpieces from Euro pallets."
+      },
+      "highlights": [
+        "The system can start with one Euro pallet and scale to two or four.",
+        "Optional drawer modules allow the same cell to handle smaller workpieces."
+      ],
+      "sources": [
+        {
+          "name": "Cellro — EURO-MATE",
+          "url": "https://cellro.com/en/products/euro-mate/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        },
+        {
+          "name": "Cellro — CNC automation portfolio",
+          "url": "https://cellro.com/en/",
+          "checkedAt": "2026-12-03",
+          "type": "integrator"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-297-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The detailed product page publishes conflicting maximum workpiece weights. No single capacity is carried into the specification field."
     }
   ]
 }

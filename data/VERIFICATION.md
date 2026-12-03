@@ -7770,3 +7770,28 @@ davon 2.850 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.846 Warnungen. Eine Modellseite und neun Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 297 · Odense Robotics, Dänemark, Niederlande, Japan und USA · 2026-12-03
+
+Seite 15 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 180 von 456 Einträgen. Vier Firmenprofile und elf Modelle und
+Systeme kamen hinzu. OnRobots US-Paket PalletEZ ist mit dem Doosan
+H2017, dem VGP20-Greifer und der Basis von DOIG erfasst. Die Werte
+von 15 kg pro Karton, bis zu zehn Kartons pro Minute und 1,6 m
+Palettenhöhe gelten für dieses Paket. DOIG bietet weitere
+Konfigurationen mit eigenen Leistungsangaben an.
+
+Zehn Cellro-Systeme sind mit Herstellerquellen dokumentiert. Bei
+Elevate und EURO-MATE bleiben einzelne Lastgrenzen offen. OMRONs
+dänische Bestellliste bestätigt 1,2 m/s als Höchstgeschwindigkeit der
+OL-450S. Die abweichende Einheit auf der US-Seite und die Unterschiede
+bei den Hubplattenmaßen bleiben in den drei bestehenden Modellprofilen
+sichtbar. Bei Parcell bleiben Firmenidentität und Modellverfügbarkeit
+offen.
+[Quellenbelege](../reports/competitor-batch-297-evidence.json)
+
+Der Katalog enthält 2.592 Firmenprofile und 5.914 Modelle und Systeme,
+davon 2.861 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.857 Warnungen. 14 Modellseiten und zehn Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
