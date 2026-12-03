@@ -8111,3 +8111,24 @@ davon 2.974 mit Primärquellen. Der Import meldete bei erneuter Ausführung
 ergab 0 Fehler und 2.961 Warnungen.
 Der Seitentest prüfte 13 Modellseiten, neun Firmenprofile und zwölf
 Mitgliedereinträge.
+
+## Batch 310 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 28 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 336 von 456 Einträgen. Sieben Firmenprofile und zwölf Festo-Modelle
+kamen hinzu. Robotino 4 ist mit Tiefenkamera und bis zu zehn Stunden
+Hersteller-Laufzeit als Lehrplattform erfasst. Elf weitere Festo-Systeme
+sind als Forschungsdemonstratoren gekennzeichnet.
+
+Fastsewn belegt seine US-Fertigungs- und Serviceniederlassung in
+Milwaukee. Für Faulhaber und Etteplan sind Standorte in Dänemark,
+China und den USA dokumentiert. Essential Robotics beschreibt den
+Transport von Klinikbetten samt Tür- und Aufzugsintegration. Eine
+eindeutige Modellbezeichnung und eine unabhängige Einsatzreferenz
+sind noch offen. [Quellenbelege](../reports/competitor-batch-310-evidence.json)
+
+Der Katalog enthält 2.695 Firmenprofile und 6.031 Modelle und Systeme,
+davon 2.986 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.973 Warnungen. Der Seitentest prüfte zwölf Modellseiten, neun
+Firmenprofile und zwölf Mitgliedereinträge.
