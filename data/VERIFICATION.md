@@ -7350,3 +7350,27 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.599 Warnungen. Fünf weitere Warnungen betreffen unbelegte
 Einführungsjahre. Sieben Modellseiten und acht Firmenprofile wurden
 auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 280 · Odense Robotics, Dänemark und US-Markt · 2026-12-03
+
+Die zweite Seite umfasste zwölf Mitgliedseinträge. Insgesamt sind 24
+von 456 abgeglichen. Die verbleibenden 432 beginnen beim Videnscenter
+for Automation og Robotteknologi. wheel.me, WEZEO, WeFly, Vixos Aviation
+und Viscendia erhielten eigene Profile. WEZEO benennt den Unitree Go2 als
+Basis seines Gebäudeprojekts. WeFly nennt den DJI M300 RTK für die
+Inspektion der Öresundbrücke.
+
+Das norwegische Genius 2 rüstet Transportwagen und Gestelle für den
+autonomen Betrieb nach. wheel.me nennt 250 kg Nutzlast pro Satz mit vier
+Rädern und dokumentiert seine Nordamerika-Zentrale in Detroit. Der
+US-Integrator Chang Robotics erhielt ein eigenes Profil. Seine
+Ankündigung vom Juni 2026 belegt die erweiterte Zusammenarbeit mit
+wheel.me.
+[Quellenbelege](../reports/competitor-batch-280-evidence.json)
+
+Der Katalog enthält 2.469 Firmenprofile und 5.643 Modelle, davon
+2.577 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.600 Warnungen. Die zusätzliche Warnung betrifft das unbelegte
+Einführungsjahr des Genius 2. Eine Modellseite und sechs Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
