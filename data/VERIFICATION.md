@@ -7795,3 +7795,26 @@ davon 2.861 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.857 Warnungen. 14 Modellseiten und zehn Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 298 · Odense Robotics, Dänemark und Kanada · 2026-12-03
+
+Seite 16 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 192 von 456 Einträgen. Drei Firmenprofile und der AMR-Sweeper
+kamen hinzu. O-Robotics nennt 25 kg, vier bis sechs Stunden Betrieb
+und drei Stunden Ladezeit. Der Hersteller bietet Vorbestellungen in
+Dänemark an. Liefertermin, Geschwindigkeitseinheit und Bezugszeitraum
+der Flächenangabe bleiben offen.
+
+Mecademics bestehende Modelle Meca500 und MCS500 haben jetzt
+datierte Primärquellen. Für den Meca500 sind 330 mm Reichweite
+am Flansch und 260 mm am Handgelenk belegt. NTO dokumentiert
+den dänischen Vertrieb und die Integration des Meca500. Odense
+Universitetshospital belegt die gemeinsame Entwicklung des
+ARTHUR-Systems mit der University of Southern Denmark.
+[Quellenbelege](../reports/competitor-batch-298-evidence.json)
+
+Der Katalog enthält 2.595 Firmenprofile und 5.915 Modelle und Systeme,
+davon 2.864 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.858 Warnungen. Vier Modellseiten und fünf Firmenprofile wurden
+auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
