@@ -6335,3 +6335,32 @@ ergab 5.075 Modelle, davon 2.001 mit Primärquellen, 0 Fehler und
 Zeilen.
 Alle 828 Unit-Tests sowie die lokalen Prüfungen von 32 Modellseiten
 und elf Firmenprofilen bestanden.
+
+## Batch 243 · Japan, EMEA und USA · 2026-12-03
+
+75 Modelle und zehn zusätzliche Firmenprofile sind erfasst. Alle zehn
+VDMA-Einträge auf Seite 13 wurden zugeordnet. Die beiden TRUMPF-Einträge
+verweisen auf das gemeinsame Produktprofil. Bei den sieben belegten
+TruBend-5000-Konfigurationen sind BendMaster-Tragfähigkeit, maximale
+Bauteilmasse und Presskraft einzeln ausgewiesen.
+
+Bei United Robotics Group dokumentieren Primärquellen die Produktrechte
+für uLab und uLog sowie die Lastgrenzen der jeweils angebotenen
+Konfigurationen. Zwei WEBER-Entladezellen sind mit Traglast und
+Arbeitsbreite belegt. Bei Wemo unterscheiden die Tabellen für xLine und
+Tandem die Traglasten der pneumatischen und der fünfachsigen Ausführung.
+Bei Tandem gelten die Werte pro Roboter.
+
+Die neun Yushin-FRA-Ausführungen unterscheiden Haupt- und Nebenarme.
+Die Nennlast schließt das Greifwerkzeug ein. ShinMaywa ist mit der in
+Vakuumanlagen eingesetzten Transferrobotik erfasst. Der Hersteller gibt
+auf der Produktseite keine Modellbezeichnung an. Sechs Systeme von
+Midwest Engineered Systems ergänzen die US-Recherche. Bei den beiden
+Laserzellen sind Traglast des Roboterarms und Tragfähigkeit des
+Werkstückpositionierers einzeln dokumentiert.
+
+Der [Quellenbeleg](../reports/competitor-batch-243-evidence.json)
+enthält 13 Firmenzuordnungen und 90 Primärquellen. Der Daten-Audit ergab
+5.150 Modelle, davon 2.076 mit Primärquellen, 0 Fehler und 2.135
+Warnungen. Alle 828 Unit-Tests bestanden. Der wiederholte Produktimport
+ergab keine neuen Zeilen.
