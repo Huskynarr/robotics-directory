@@ -7475,3 +7475,27 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.656 Warnungen, davon 22 neue für unbelegte Einführungsjahre. 23
 Modellseiten und 13 Firmenprofile wurden auf Canonicals, Quellenlinks
 und Indexierungsregeln geprüft.
+
+## Batch 285 · Odense Robotics, Dänemark und USA · 2026-12-03
+
+Die vierte Seite umfasste zwölf Mitgliedseinträge. Insgesamt sind 48 von
+456 abgeglichen. Der Abgleich ergänzte Turf Tank, TriVision und TripleA
+Robotics und verknüpfte Universal Robots mit der Mitgliederliste und
+seiner Unternehmenshistorie. TriVision und TripleA sind als Anbieter
+von Bildverarbeitung beziehungsweise Roboterwerkzeugen erfasst.
+
+Turf Tank One, Two und Lite sind mit Markiergeschwindigkeit, Abmessungen,
+Farbkapazität und RTK-GNSS dokumentiert. Bei der Bezeichnung One Plus sind
+die verfügbaren Belege für eine separate Modellzuordnung unklar. In den USA
+kamen Sewbo und Dexai Robotics hinzu. Das Profil von Dexai verweist auf
+Drapers Ausgründungsmitteilung, da die historische Firmenwebsite nicht
+abrufbar war. Alfreds Einsatz in der Lebensmittelzubereitung ist belegt.
+Aktuelle Bestell- und Serviceverfügbarkeit bleiben offen.
+[Quellenbelege](../reports/competitor-batch-285-evidence.json)
+
+Der Katalog enthält 2.499 Firmenprofile und 5.707 Modelle und Systeme,
+davon 2.641 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.660 Warnungen, davon vier neue für unbelegte Einführungsjahre. Vier
+Modellseiten und sechs Firmenprofile wurden auf Canonicals, Quellenlinks
+und Indexierungsregeln geprüft.
