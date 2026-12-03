@@ -6181,3 +6181,32 @@ die Zuordnungen und 75 Primärquellen. Der Daten-Audit ergab 4.893 Modelle,
 828 Unit-Tests und die lokalen Prüfungen von 59 Modellseiten sowie zwölf
 Firmenprofilen bestanden.
 Der wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 238 · Japan, EMEA und USA · 2026-12-03
+
+65 Modelle und neun zusätzliche Firmenprofile sind erfasst. In Japan
+wurden 23 NACHI- und zehn Mitsubishi-Electric-Modelle anhand der
+Herstellerunterlagen aufgenommen. Bei den NACHI-SCARA-Robotern
+unterscheiden die Belege Nennlast, Maximallast und vertikalen Hub.
+LINKWIZ und Sanmei Mechanical wurden als Software- beziehungsweise
+Systemanbieter aufgenommen.
+
+Alle zehn VDMA-Einträge auf Seite acht sind zugeordnet. Die europäischen
+Gesellschaften von Mitsubishi Electric, NACHI und Omron sind mit den
+jeweiligen Herstellerprofilen verknüpft. Für EMEA kamen 13 mROB.SYSTEMS-
+Transportplattformen, drei MULTIVAC-Handlingmodule, drei Mühlbauer-
+Plattformen und zwei NODE-Palettenfahrzeuge hinzu. Für mROB.SYSTEMS
+verwenden die Datensätze die vermarktete Marke. Der Upstream-OEM ist
+offen.
+
+Für die USA sind elf Plattformen und Konfigurationen von Quest Industrial
+belegt. Die Vorstellung von QB333 und QP200-AV2 auf der PACK EXPO 2022
+ist dokumentiert. Die heutige Bestellbarkeit der gezeigten Konfigurationen
+bleibt offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-238-evidence.json) führt
+15 Firmenzuordnungen und 80 Primärquellen. Der Daten-Audit ergab 4.958
+Modelle, 1.884 Modelle mit Primärquellen, 0 Fehler und 1.951 Warnungen.
+Alle 828 Unit-Tests und die lokalen Prüfungen von 65 Modellseiten und
+13 Firmenprofilen bestanden. Der wiederholte Produktimport ergab keine
+neuen Zeilen.
