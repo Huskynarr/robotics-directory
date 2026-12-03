@@ -6443,3 +6443,28 @@ Der Katalog enthält 5.223 Modelle, davon 2.151 mit Primärquellen, und
 Alle 828 Unit-Tests, zwei Modellseiten und 40 Firmenprofile wurden
 erfolgreich geprüft. Der wiederholte Produktimport ergab keine neuen
 Zeilen.
+
+## Batch 247 · JARSIA, Equans und APT · 2026-12-03
+
+Alle 342 JARSIA-Einzelprofile wurden abgerufen. Der
+[Quellenbeleg](../reports/competitor-batch-247-evidence.json) enthält
+332 dort veröffentlichte Firmenlinks. 39 Einträge sind einem
+Katalogprofil zugeordnet. Die Rollen- und Identitätsprüfung der übrigen
+303 Einträge steht aus. HAKKO und Aizrobo haben neue Firmenprofile.
+Für Indus4Tech, Psycle, Within Robotics und die Robotiksparte von
+Equans Digital sind eigene offizielle Websites belegt.
+
+19 Systeme sind neu erfasst. Das technische Datenblatt für Oriental
+Motor OVR6048K1-V gibt 569 mm horizontale Reichweite und 480 mm bei
+nach unten gerichteter Konfiguration an. Der HTML-Titel nennt für
+den ersten Wert 568 mm. Bei SEAPAL M und D ist der Durchsatz in
+Bewegungsbahnen pro Minute je Roboter angegeben. Beim MOD-PAL 25
+verweist der Katalog jetzt auf das bei FANUC abrufbare APT-Datenblatt
+von Dezember 2024. Die heutige APT-Produktseite beschreibt den
+eigenständig erfassten MOD-PAL 30PRO.
+
+Der Katalog enthält 5.242 Modelle, davon 2.170 mit Primärquellen, und
+1.835 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.227 Warnungen.
+Alle 828 Unit-Tests, 20 Modellseiten und 20 Firmenprofile wurden
+erfolgreich geprüft. Der wiederholte Produktimport ergab keine neuen
+Zeilen.
