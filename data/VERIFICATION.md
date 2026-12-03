@@ -7054,3 +7054,31 @@ Zeilen. Der Daten-Audit ergab 0 Fehler und 2.456 Warnungen. Die
 Alle 828 Unit-Tests waren erfolgreich. Die 25 neuen Modellseiten
 und 32 Firmenprofile wurden auf Canonicals, Quellenlinks und
 Indexierungsregeln geprüft.
+
+## Batch 269 · TAIROA, Taiwan · 2026-12-03
+
+Die 42 Gruppenmitglieder von G2002 bis G4046 wurden mit dem Katalog
+abgeglichen. 17 Mitglieder erhielten neue Profile, fünf wurden
+bestehenden Profilen zugeordnet, und 20 weitere sind mit ihrer
+angrenzenden Tätigkeit dokumentiert. NexCOBOT und Coretronic
+Intelligent Robotics kamen als separat belegte Anbieter hinzu.
+Grenzebach erhielt Herstellerbelege für das bereits von Symtek
+gelistete L1200S. Insgesamt sind 93 der 234 TAIROA-Einträge geprüft.
+Die 141 ausstehenden Einträge beginnen bei G5004.
+
+Zwölf Systeme erhielten Produktprofile mit Primärquellen. Darunter
+sind zwei Aurotek-AMMR-Konfigurationen, NexCOBOTs MiniBOT-6R und
+MiniBOT-7R, Orisols Klebezelle ARCS und mobile Systeme von Symtek,
+iAmech, Grenzebach und Coretronic Intelligent Robotics. Auroteks
+Quellseite nennt für die Standard-Plattform zwei Lastwerte. Der
+Bericht enthält beide Angaben. Das Lastfeld der Plattform bleibt
+offen. CIRC und Coretronic MEMS sind getrennte Firmen. Die Zuordnung
+der EverMira-Modelle zu ihren Herstellern bleibt in der Prüfliste.
+[Quellenbelege](../reports/competitor-batch-269-evidence.json)
+
+Der Katalog enthält 2.382 Firmenprofile und 5.504 Modelle, davon
+2.437 mit Primärquellen. Der Wiederholungsimport ergänzte keine
+Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab
+0 Fehler und 2.468 Warnungen. Die zwölf zusätzlichen Warnungen
+betreffen Einführungsjahre. Die zwölf Modellseiten und 25 Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
