@@ -8198,3 +8198,26 @@ davon 3.006 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.993 Warnungen. Der Seitentest prüfte sechs Modellseiten, 17
 Firmenprofile und 24 Mitgliedereinträge.
+
+## Batch 314 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Die Seiten 33 und 34 des Odense-Verzeichnisses sind abgeglichen.
+Der Stand liegt bei 408 von 456 Einträgen. 14 Firmenprofile und neun
+Systeme kamen hinzu. COBOD dokumentiert BOD2, BOD3 und BOD XL.
+CESTEK belegt MOMA und den Palettierer CoPal Enterprise. Weitere
+Einträge decken Caljans AutoLoader und AutoUnloader, Bosch Rexroths
+ActiveShuttle und den Inspektionsroboter Sentinus ab.
+
+COBOD nennt Standorte in Miami und Kuala Lumpur sowie BOD3-Einsätze
+in Indonesien, Angola und Bahrain. Blue Ocean Robotics nennt PSC
+Biotech für den Vertrieb des UVD Robot Pharma in den USA und
+Singapur. Die bestehenden UVD-Modellseiten sind der Marke UVD Robots
+zugeordnet. Die genaue Zuordnung von Capra Hircus und die aktuelle
+Verfügbarkeit von Buildcodes Sitemotion bleiben offen.
+[Quellenbelege](../reports/competitor-batch-314-evidence.json)
+
+Der Katalog enthält 2.737 Firmenprofile und 6.060 Modelle und Systeme,
+davon 3.015 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 3.002 Warnungen. Der Seitentest prüfte neun Modellseiten, 17
+Firmenprofile und 24 Mitgliedereinträge.
