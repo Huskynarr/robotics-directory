@@ -6039,3 +6039,28 @@ alle 51 ordentlichen JARA-Mitglieder. 28 sind einem Profil zugeordnet,
 Der Daten-Audit ergab 4.710 Modelle, 0 Fehler und 1.716 Warnungen.
 Alle 828 Unit-Tests bestanden. Der wiederholte Produktimport ergab keine
 neuen Zeilen.
+
+## Batch 233 · Japan, EMEA und USA · 2026-12-03
+
+18 Modelle und sieben Firmenprofile ergänzt. Bei Hirata wurden drei
+AR-F-SCARA-Arme und vier AR-V-Gelenkarme anhand der Spezifikationstabellen
+erfasst. Für die AR-V-Arme unterscheiden die Belege Nennlast, Maximallast
+und Arbeitsradius. Die Reinraumklasse ISO 3 des AR-V1000H30 setzt die
+im Herstellerdokument genannte Konfiguration voraus.
+
+Die zehn Einträge auf der dritten Seite der VDMA-Robotikliste und drei
+Einträge auf Seite vier wurden abgeglichen. Der Beleg ordnet regionale
+Niederlassungen den bestehenden Herstellerprofilen zu. Für EMEA kamen
+EFS ratioBOT One, EGS SUMO Ecoplex2, zwei ENGEL-viper-Konfigurationen,
+Fastems RFC und fruitcore HORST800 G2 hinzu. Die vorhandenen URLs von
+F&P Robotics und fruitcore erhielten Firmenbelege.
+
+Für den US-Markt wurden fünf Palettierzellen von Pearson Packaging Systems
+erfasst. Beim RPC-C dokumentieren die Quellen unterschiedliche
+Konfigurationen. Takt und Abmessungen blieben daher im Datenblattfeld offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-233-evidence.json) führt
+die Firmenzuordnungen und Modellquellen. Der Daten-Audit ergab 4.728
+Modelle, 0 Fehler und 1.734 Warnungen. Alle 828 Unit-Tests und die lokalen
+Prüfungen von 18 Modellseiten und neun Firmenprofilen bestanden. Der
+wiederholte Produktimport ergab keine neuen Zeilen.
