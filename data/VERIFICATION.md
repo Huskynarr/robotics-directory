@@ -6090,3 +6090,34 @@ Modellquellen und Firmenzuordnungen. Der Daten-Audit ergab 4.752 Modelle,
 Unit-Tests und die lokalen Prüfungen von 24 Modellseiten und elf
 Firmenprofilen bestanden. Der wiederholte Produktimport ergab keine neuen
 Zeilen.
+
+## Batch 235 · Japan, EMEA und USA · 2026-12-03
+
+39 Modelle und acht Firmenprofile kamen hinzu. Star Seiki ist dem
+JARA-Mitglied zugeordnet. 14 technische Datenblätter belegen 28
+GX- und IX-Entnahmeroboter mit eigenen Modellcodes. Die Traglast
+schließt den Greifer ein. Die SVIP- und SRVIP-Versionen führen
+separate Achshübe für den Angussarm.
+
+Alle zehn VDMA-Mitglieder auf Seite fünf wurden abgeglichen. Die
+deutsche und die niederländische igus-Gesellschaft sind dem
+bestehenden Profil zugeordnet. Die vorhandene ReBeL-Modellseite
+erhielt die Daten der sechsachsigen Ausführung. Die vierachsige
+Ausführung hat ein eigenes Modell mit belegter Traglast und
+Reichweite. Hinzu kamen zwei HEITEC-Prüfsysteme, das
+BlankSideRobot-System von Heye und die IBG-Montagezelle iPROCELL.
+Für Flex Raptor und XL-RoboCT verwendet HEITEC dieselben
+technischen Angaben in unterschiedlichen Broschüren. Die
+Ausstattung der Montagezelle iPROCELL ist projektabhängig.
+
+Für den US-Markt wurden drei dynaPAL- und drei miniPAL-Systeme
+dem Joint Venture Columbia/Okura zugeordnet. Beim miniPAL 10
+weichen die Traglastangaben auf der Produktseite und im
+Datenblatt voneinander ab. Das Traglastfeld bleibt offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-235-evidence.json)
+enthält alle Zuordnungen. Der Daten-Audit ergab 4.791 Modelle,
+1.717 Modelle mit Primärquellen, 0 Fehler und 1.797 Warnungen.
+Alle 828 Unit-Tests und die lokalen Prüfungen von 40 Modellseiten
+und zehn Firmenprofilen bestanden. Der wiederholte Produktimport
+ergab keine neuen Zeilen.
