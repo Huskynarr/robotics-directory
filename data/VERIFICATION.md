@@ -7271,3 +7271,29 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.584 Warnungen. Die zusätzlichen 29 Warnungen betreffen unbelegte
 Einführungsjahre. Die 30 Modellseiten und zehn Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 277 · AutomationSG, Singapur · 2026-12-03
+
+Die dritte Seite umfasste 25 Mitgliedseinträge. Insgesamt sind 75 von
+206 abgeglichen. Die noch offenen 131 beginnen bei Huawei International.
+Eeloong Engineering, Hivebotics, HOPE Technik und HoST erhielten
+eigene Profile. Chef Roboto ist als Produktmarke belegt. Geek+ ist
+bereits im Katalog vertreten und erhielt einen Beleg für seine
+ASEAN-Niederlassung. HoST dokumentiert Vertrieb und Integration in
+Singapur anhand eines KUKA-Vertrags und des MiR250-Einsatzes im
+Sengkang General Hospital.
+
+Acht neue Modell- und Systemeinträge sind belegt. Hivebotics unterscheidet
+zwei Generationen des Abluo. Das Datenblatt des Mark 2 nennt drei
+Stunden pro Ladung, sechs Armachsen und 13 Liter Frischwasser. HOPE
+Technik dokumentiert fünf Integrationsprojekte, darunter die
+Triebwerksinspektion auf einem SESTO Magnus und das Abholsystem in der
+Funan Mall. Das Fryer-Bot-System ist Chef Roboto zugeordnet.
+[Quellenbelege](../reports/competitor-batch-277-evidence.json)
+
+Der Katalog enthält 2.453 Firmenprofile und 5.633 Modelle, davon
+2.567 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.591 Warnungen. Die zusätzlichen sieben Warnungen betreffen
+unbelegte Einführungsjahre. Acht Modellseiten und sechs Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
