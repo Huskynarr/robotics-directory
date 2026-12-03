@@ -12,15 +12,22 @@ const review = (id) => getSpecificationReview(`richtech-robotics-${id}`);
 const text = (id) => getProductInsights(`richtech-robotics-${id}`).highlights.join(' ');
 
 describe('Richtech model, platform and measurement scope', () => {
-  it('keeps eight exact identities without inventing unnamed platforms or event variants', () => {
+  it('includes the eleven named Titan configurations and the eight existing entries', () => {
     const models = all.filter((r) => r.manufacturer === 'Richtech Robotics');
-    expect(models).toHaveLength(8);
+    expect(models).toHaveLength(19);
     for (const id of ['adam', 'scorpion', 'titan']) {
       expect(robot(id).category).toBe('commercial');
       expect(robot(id).image).toBe(`images/smarthome/richtech-robotics-${id}.webp`);
     }
     expect(robot('dex-mobile')).toBeUndefined();
     expect(robot('scorpion-cybertruck')).toBeUndefined();
+  });
+  it('keeps lifting, delivery and chassis payloads scoped to the named Titan configurations', () => {
+    expect(robot('titan-l1300').payload).toBe('1,320 lb');
+    expect(robot('titan-t440').payload).toBe('440 lb');
+    expect(robot('titan-t440').batteryLife).toBe('10 hours');
+    expect(robot('titan-s300').payload).toBe('330 lb');
+    expect(robot('titan-s300').weight).toBe('159 lb empty chassis');
   });
   it('finds beverage and transport models in their actual commercial filters', () => {
     const subs = CATEGORIES.find((c) => c.id === 'commercial').subcategories;

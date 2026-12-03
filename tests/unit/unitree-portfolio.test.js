@@ -12,7 +12,7 @@ const highlights = (model) => getProductInsights(robot(model).id).highlights.joi
 
 describe('Unitree portfolio model and package boundaries', () => {
   it('represents the named platform/arm/kit configurations without creating a boxing robot', () => {
-    expect(getAllBrands().find((b) => b.id === 'unitree-robotics').modelCount).toBe(65);
+    expect(getAllBrands().find((b) => b.id === 'unitree-robotics').modelCount).toBe(66);
     for (const model of [
       'A2-W PRO',
       'H2-X EDU',
@@ -29,9 +29,16 @@ describe('Unitree portfolio model and package boundaries', () => {
       'D1-T Full Edition',
       'Z1 PRO',
       'D2',
+      'Dex5-1P',
     ])
       expect(robot(model), model).toBeDefined();
     expect(robot('G1-Boxing')).toBeUndefined();
+  });
+  it('keeps pressure sensing on the Dex5-1P and catalogs both hands as components', () => {
+    expect(robot('Dex5-1').category).toBe('commercial');
+    expect(robot('Dex5-1P').category).toBe('commercial');
+    expect(highlights('Dex5-1')).toContain('no pressure-sensor array');
+    expect(highlights('Dex5-1P')).toContain('94 pressure sensing elements');
   });
   it('does not inherit A2-W PRO sensors or whole-robot IP67 into the standard model', () => {
     expect(highlights('A2-W')).toContain('one LiDAR');

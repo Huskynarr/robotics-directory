@@ -8583,3 +8583,32 @@ und Komponenten, davon 3.186 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.154 Warnungen. Der Seitentest prüfte 13
 Produktseiten und acht Firmenprofile einschließlich Quellenlinks,
 Canonicals und der Herstellerzuordnung.
+
+## Batch 330 · Automate 2026 Humanoid Robot Pavilion · 2026-12-03
+
+AgiBot, Faraday Future, Galbot, RealMan, Richtech Robotics, ROKAE und
+Unitree sind den bestehenden Firmenprofilen zugeordnet. Damit sind alle
+26 Organisationen der veröffentlichten A3-Pavillonliste über die Batches
+327 bis 330 abgeglichen. Der Messe-Infostand ist separat ausgewiesen.
+
+Neu im Katalog sind elf Titan-Varianten von Richtech, drei AGILINK-
+Endeffektorkonfigurationen, zwei RML63-Arme, der Helios II-10 und
+Unitrees Dex5-1P. Die Drucksensoren gehören zur P-Variante. Für die
+bestehende Standardhand wurde die Kategorie korrigiert, ihre Produkt-URL
+bleibt dieselbe. Das Galbot-S1-Handbuch belegt 15 kg pro Arm und 30 kg
+Gesamtlast. Die aktualisierten G1-Angaben beziehen sich auf die
+Handbuchrevision 2.2.4. Ältere G1-Einträge und widersprüchliche
+Helios-II-5-Gewichte sind zur weiteren Prüfung dokumentiert.
+
+Der Faber-Messelaunch im Juni ist für die Baureihe belegt. Faraday
+Futures spätere Konfigurationen und der angekündigte Unternehmenstransfer
+sind im Bericht mit ihrem jeweiligen Quellenstand erfasst. Die
+Regionalbelege unterscheiden Messepräsenz, Standorte und Einsatzfälle.
+[Quellenbelege](../reports/competitor-batch-330-evidence.json)
+
+Der Katalog enthält 2.827 Firmenprofile sowie 6.238 Modelle, Systeme
+und Komponenten, davon 3.210 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 830 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.172 Warnungen.
+Der Seitentest prüfte 24 Produktseiten und sieben Firmenprofile auf
+Quellenlinks, Canonicals, Herstellerzuordnung und strukturierte Daten.
