@@ -6553,3 +6553,38 @@ und 1.897 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.260
 Warnungen. Alle 828 Unit-Tests, 17 Modellseiten und elf Firmenprofile
 wurden erfolgreich geprüft. Der wiederholte Produktimport ergab keine
 neuen Zeilen.
+
+## Batch 251 · Japan, Südafrika und USA · 2026-12-03
+
+48 weitere JARSIA-Mitglieder sind zugeordnet. Von 342 Einträgen
+sind jetzt 135 mit Katalogprofilen verknüpft. Sechs angrenzende
+Tätigkeiten sind dokumentiert, 201 Einträge stehen zur Prüfung aus.
+Nabeya Bi-tech Kaisha ist als Robotikzubehöranbieter erfasst. Der
+veröffentlichte HRC-Greiferkatalog identifiziert Zimmer Group als
+Hersteller. Für UNO Corporation belegt JARSIA die Robotiksparte.
+Eine Firmenwebsite konnte für dieses Profil noch nicht bestätigt werden.
+
+Die bestehende ugo-Profil-URL bleibt gültig. Mira Robotics ist der
+belegte frühere Firmenname. Der Ex-Eintrag erhält Herstellerdaten
+für Fahrbetrieb, Standby und Ladezeit. Nova ist als im September
+2026 angekündigtes System mit Produktdaten aufgenommen. Der Stand
+zu Preis und Bestellbarkeit ist offen.
+
+Zu den 14 neuen Modellen gehören fünf Sanwa-Systeme, vier Smart
+Terrace-Varianten, die Mitsubishi Electric System Service-Zelle
+BLOCK CONNECT CELL, zwei historische ANEST-IWATA-Lackierroboter,
+ugo Nova und CoPal von Robotic Innovations. Die Traglasten der
+NEXSRT-Zellen unterscheiden transportiertes Werkstück samt Aufnahme
+von der Nennlast des verbauten Arms. Die 20 Kartons pro Minute für
+CoPal stammen aus einer Anwendungsdemonstration.
+
+SunDynamics, AB Robotics und Design For Making sind neu erfasst.
+Für SunDynamics ist die Humanoidentwicklung belegt. Ein benanntes
+Modell ist noch offen. APT und DEVELOP erhalten A3-Belege. Die
+Quellen stehen im [Quellenbeleg](../reports/competitor-batch-251-evidence.json).
+
+Der Katalog enthält 5.289 Modelle, davon 2.220 mit Primärquellen,
+und 1.947 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.269
+Warnungen. Alle 828 Unit-Tests, 15 Modellseiten und 54 Firmenprofile
+wurden erfolgreich geprüft. Der wiederholte Import ergab keine neuen
+Zeilen.
