@@ -7499,3 +7499,28 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.660 Warnungen, davon vier neue für unbelegte Einführungsjahre. Vier
 Modellseiten und sechs Firmenprofile wurden auf Canonicals, Quellenlinks
 und Indexierungsregeln geprüft.
+
+## Batch 286 · AutomationSG, Singapur, China und USA · 2026-12-03
+
+Die achte und neunte Seite umfassten 33 Mitgliedseinträge. Alle 206
+Einträge des öffentlichen AutomationSG-Snapshots vom 3. Dezember 2026
+sind abgeglichen. Die Quellenberichte enthalten 206 eindeutige
+Mitgliederlinks in der Reihenfolge des Verzeichnisses.
+
+Syspex, TAG Industrial, TechnoDigm Innovation, Winsys Technology und
+Xnergy erhielten Firmenprofile. Zehn TechnoDigm-Modelle dokumentieren
+Desktop- und Portalroboter für die Flüssigkeitsdosierung. RockyDual
+bleibt XYZ Robotics zugeordnet, während die Quellen Syspex als
+südostasiatischen Vertriebspartner belegen. XSQUAREs vier Staplermodelle
+waren bereits erfasst. Der Firmenbeleg ergänzt eine Installation in
+Singapur und eine Absichtserklärung für Saudi-Arabien. Zebras Bericht
+belegt den Ausstieg aus dem Robotikgeschäft. Modellbezogene Servicefristen
+für Fetch bleiben offen.
+[Quellenbelege](../reports/competitor-batch-286-evidence.json)
+
+Der Katalog enthält 2.504 Firmenprofile und 5.718 Modelle und Systeme,
+davon 2.652 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.670 Warnungen, davon zehn neue für unbelegte Einführungsjahre. Elf
+Modellseiten und acht Firmenprofile wurden auf Canonicals, Quellenlinks
+und Indexierungsregeln geprüft.
