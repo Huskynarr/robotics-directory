@@ -8472,3 +8472,33 @@ Komponenten, davon 3.144 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.122 Warnungen. Geprüft wurden alle 22 neuen
 Produktseiten sowie das Firmenprofil mit Canonicals, Quellenlinks,
 strukturierten technischen Daten und gegenseitiger Verlinkung.
+
+## Batch 326 · Robotikanbieter der Automation Taipei · 2026-12-03
+
+Sechs ausgewählte Namen aus dem Ausstellerverzeichnis sind geprüft.
+Chieftek Precision, Dexmart Technology und Otobro erhielten neue
+Firmenprofile. Chieftek belegt den Hauptsitz in Tainan und Standorte in
+Kunshan, Gottmadingen und Ontario, Kalifornien. Die europäische Seite
+führt DB0 und S0 in ihrem Robotikportfolio. Die regionale Verfügbarkeit
+des S1 bleibt offen.
+
+Neu im Katalog sind die drei Chieftek-Arme DB0, S0 und S1 sowie die
+Dexmart-Antriebselektroniken RMS1, OMS1 und OMS2. Die S0-Angabe zur
+maximalen Nutzlast enthält die Einschränkung auf 80 Prozent des
+Bewegungsbereichs. Beim S1 kennzeichnet der Hersteller Schutzart und
+Zertifizierungsangaben als vorläufig.
+
+Otobros Taiwan-Start von HaiPick Climb ist bei Otobro und beim
+Entwickler Hai Robotics belegt. SOARTECN INC ist als Ausstellername
+bei PlayRobot zugeordnet. Das Aeolus-Profil und die bestehende Aeo-Seite
+erhielten neue Quellen. Die Messebezeichnung AeoBot AC3110 ist auf
+Familienebene zugeordnet, die genaue Revision bleibt offen. Bei Formosa
+Servo System & Robot steht die Prüfung der Robotikrolle aus.
+[Quellenbelege](../reports/competitor-batch-326-evidence.json)
+
+Der Katalog enthält 2.815 Firmenprofile und 6.191 Modelle, Systeme und
+Komponenten, davon 3.151 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.126 Warnungen. Der Seitentest prüfte sieben
+Produktseiten und sechs Firmenprofile einschließlich Quellenlinks,
+Canonicals und der Zuordnung zu den Firmenprofilen.
