@@ -6807,3 +6807,30 @@ Der Katalog enthält 2.248 Firmenprofile und 5.377 Modelle, davon
 Der Daten-Audit ergab 0 Fehler und 2.354 Warnungen. Für alle neun
 neuen Firmenprofile wurden Abrufbarkeit, Canonicals, Quellenlinks
 und Indexierungsregeln geprüft.
+
+## Batch 260 · AER-Abgleich, Taiwan und USA · 2026-12-03
+
+16 weitere AER-Mitglieder wurden geprüft. 13 erhielten ein neues
+Firmenprofil, Murrelektronik wurde dem bestehenden Profil zugeordnet
+und zwei Anbieter sind anhand ihrer jeweiligen Portfolios als
+angrenzend dokumentiert. Vacupres ist als spanischer Vertriebspartner
+für die deutsche Marke Mannesmann DEMAG erfasst. SafeLoc Systems
+liefert UWB-Ortung und Näherungswarnungen für den Einsatz mit AGVs.
+Im erfassten Stand sind 132 der 186 AER-Einträge zugeordnet, 31
+angrenzend und 23 offen.
+
+Außerhalb des AER-Verzeichnisses kamen Adaptive Vision & Robotics aus
+Texas und YLM Group aus Taiwan hinzu. Die zehn neuen YLM-Modelle
+umfassen vier Direktlastfahrzeuge, drei Unterfahrroboter mit Hubmodul,
+zwei Niederhubfahrzeuge und einen Hochhubstapler. Geschwindigkeiten
+gelten jeweils unter Last. Beim TM-1500-FS ist die Hubhöhe belegt.
+Die Traglast bleibt mangels Tabellenangabe frei. [Quellenbelege](../reports/competitor-batch-260-evidence.json)
+
+Der Katalog enthält 2.263 Firmenprofile und 5.387 Modelle, davon
+2.318 mit Primärquellen. Der Daten-Audit ergab 0 Fehler und 2.364
+Warnungen. Bei den zehn neuen Modellen ist das Einführungsjahr im
+verwendeten Quellenstand unbelegt. Der Wiederholungsimport erzeugte
+keine neuen Zeilen. Alle 828 Unit-Tests waren erfolgreich. Für zehn
+Modellseiten und 16 Firmenprofile wurden Abrufbarkeit, Canonicals,
+Quellenlinks und Indexierungsregeln geprüft. Die neuen Modelle und
+ihr Firmenprofil sind wechselseitig verlinkt.
