@@ -7599,3 +7599,27 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.694 Warnungen, davon acht neue für unbelegte Einführungsjahre.
 Neun Modellseiten und zwölf Firmenprofile wurden auf Canonicals,
 Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 290 · Odense Robotics, Dänemark und USA · 2026-12-03
+
+Die neunte und zehnte Seite des dänischen Verbandsverzeichnisses umfassen
+24 Einträge. Insgesamt sind 120 von 456 abgeglichen. Neun Firmenprofile
+und sechs Systeme kamen hinzu. Signode ist als US-Anbieter mit
+dänischer Niederlassung und dem StorFast-Palettenlagersystem erfasst.
+SenseBOAT ist mit 10 kg Nutzlast und 100 km vom Hersteller angegebener
+Reichweite dokumentiert.
+
+Das Watney-System von Seasony ist als historisch gekennzeichnet.
+SCAPE Solutions ist der aktuelle Kontakt für das SCAPE-Portfolio.
+Die beiden Odense-Einträge für Scape Technologies und Scape Solutions
+sind mit Quellen zur jeweiligen Unternehmensidentität hinterlegt.
+Die drei SCAPE-Systeme dokumentieren Paket- und Teilehandhabung mit
+3D-Bildverarbeitung. Scanlox ist als Vertriebspartner für AGILOX und
+WEWO erfasst.
+[Quellenbelege](../reports/competitor-batch-290-evidence.json)
+
+Der Katalog enthält 2.533 Firmenprofile und 5.751 Modelle und Systeme,
+davon 2.686 mit Primärquellen. Ein weiterer Import ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.700 Warnungen. Sechs Modellseiten und zwölf Firmenprofile wurden
+auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
