@@ -21,6 +21,7 @@ const redirects = {
   '/brands/catalog-gobe-robots-d1e43fc49501': '/brands/gobe-robots/',
   '/brands/catalog-kubo-education-15053e87331f': '/brands/kubo-education/',
   '/brands/catalog-mecademic-1849f4f96590': '/brands/mecademic/',
+  '/brands/catalog-indigo-europe-8301e774037a': '/brands/clevon/',
 };
 
 export default defineConfig({

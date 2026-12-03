@@ -6,13 +6,14 @@ const ids = [
   'xyz-robotics-rockylight',
   'xyz-robotics-rockyone-se',
   'xyz-robotics-rockylight-se',
+  'xyz-robotics-rockydual',
 ];
 
 test('XYZ official products turn the source profile into a useful indexed brand without resolving generic labels', async ({
   page,
 }) => {
   await page.goto('/brands/xyz-robotics/');
-  await expect(page.locator('main .robot-card')).toHaveCount(4);
+  await expect(page.locator('main .robot-card')).toHaveCount(5);
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   const focus = page.locator('section[aria-labelledby="company-focus"]');
   await expect(focus).toContainText(
@@ -23,7 +24,7 @@ test('XYZ official products turn the source profile into a useful indexed brand 
   for (const id of ids)
     await expect(page.locator(`main .robot-card a[href="/robot/${id}/"]`)).toHaveCount(1);
   await page.goto('/?category=commercial&q=XYZ%20Robotics');
-  await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(4);
+  await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(5);
   for (const id of ids)
     await expect(page.locator(`#robotsGrid a[href="/robot/${id}/"]`)).toHaveCount(1);
 });

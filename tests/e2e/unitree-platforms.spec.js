@@ -24,7 +24,7 @@ test('brand exposes six additional named configurations and dated manufacturer f
   page,
 }) => {
   await page.goto(brand);
-  await expect(page.locator('main .robot-card')).toHaveCount(65);
+  await expect(page.locator('main .robot-card')).toHaveCount(66);
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText(
     'separate developer configurations',
   );

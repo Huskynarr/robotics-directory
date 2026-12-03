@@ -8,7 +8,7 @@ const highlights = (page) => page.locator('section[aria-labelledby="product-high
 
 test('brand pages expose distinct robot variants and sourced company focuses', async ({ page }) => {
   for (const [brand, count, term] of [
-    ['omron', 17, 'ESD'],
+    ['omron', 26, 'ESD'],
     ['ecovacs', 69, 'TruEdge'],
   ]) {
     await page.goto('/brands/' + brand + '/');

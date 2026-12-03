@@ -685,16 +685,20 @@ test('brand search finds aliases and Unicode names, with an empty state', async 
   await page.goto('/brands/');
   const search = page.getByRole('searchbox', { name: 'Search brands' });
   await search.fill('staubli');
-  await expect(page.locator('[data-brand-entry]:visible')).toHaveCount(1);
-  await expect(page.locator('[data-brand-entry]:visible')).toContainText('Stäubli');
+  // Marubeni Ele-Next lists Stäubli as a represented maker, so it matches as well.
+  await expect(page.locator('[data-brand-entry]:visible')).toHaveCount(2);
+  await expect(page.locator('[data-brand-entry]:visible h2 a[href="/brands/staubli/"]')).toHaveText(
+    'Stäubli',
+  );
   await search.fill('this-brand-does-not-exist-xyz');
   await expect(page.locator('#brand-empty')).toBeVisible();
   await expect(page.locator('[data-brand-entry]:visible')).toHaveCount(0);
 });
 
 test('source-only companies have no invented model cards', async ({ page }) => {
-  await page.goto('/brands/cognex/');
-  await expect(page.locator('h1')).toHaveText('Cognex');
+  // Cognex gained a reviewed company website and is now an indexed profile.
+  await page.goto('/brands/80-acres-farms/');
+  await expect(page.locator('h1')).toHaveText('80 Acres Farms');
   await expect(page.locator('main')).toContainText('Company entry only');
   await expect(page.locator('main .robot-card')).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
@@ -763,8 +767,12 @@ test('industry search finds a heavy AMR with its manufacturer specification sour
   await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(1);
   await page.locator('#robotsGrid a[href="/robot/otto-motors-otto-1500/"]').first().click();
   await expect(page.locator('h1')).toHaveText('OTTO 1500');
-  await expect(page.locator('[data-spec-key="payload"]')).toHaveText('1900 kg total including fitted attachment');
-  await expect(page.getByRole('link', { name: 'OTTO 1500 — August 2026 specification sheet' })).toBeVisible();
+  await expect(page.locator('[data-spec-key="payload"]')).toHaveText(
+    '1900 kg total including fitted attachment',
+  );
+  await expect(
+    page.getByRole('link', { name: 'OTTO 1500 — August 2026 specification sheet' }),
+  ).toBeVisible();
 });
 
 test('mobile manipulators use Enabled Robotics attribution rather than the MiR base supplier', async ({
@@ -775,7 +783,9 @@ test('mobile manipulators use Enabled Robotics attribution rather than the MiR b
   await expect(page.locator('a[href="/brands/enabled-robotics/"]').first()).toHaveText(
     'Enabled Robotics',
   );
-  await expect(page.locator('[data-spec-key="payload"]')).toHaveText('25 kg arm payload in current integration sheet');
+  await expect(page.locator('[data-spec-key="payload"]')).toHaveText(
+    '25 kg arm payload in current integration sheet',
+  );
   await page.goto('/brands/mobile-industrial-robots-mir/');
   await expect(page.locator('main a[href="/robot/mir-mir100/"]')).toBeVisible();
   await expect(

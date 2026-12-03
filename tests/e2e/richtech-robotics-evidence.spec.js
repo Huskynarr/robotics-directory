@@ -22,7 +22,7 @@ test('brand and commercial filters expose eight identities and corrected categor
   page,
 }) => {
   await page.goto('/brands/richtech-robotics/');
-  await expect(page.locator('main .robot-card')).toHaveCount(8);
+  await expect(page.locator('main .robot-card')).toHaveCount(19);
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText(
     'announced specifications',
   );

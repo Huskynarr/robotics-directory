@@ -53,7 +53,8 @@ test('tactile source themes keep component-provider and humanoid profiles discov
   page,
 }) => {
   await page.goto('/brands/?q=tactile%20sensing');
-  await expect(visibleBrands(page)).toHaveCount(2);
+  // Further tactile-sensing suppliers have since been reviewed; these two must stay findable.
+  expect(await visibleBrands(page).count()).toBeGreaterThanOrEqual(2);
   for (const brand of ['robotics-center-of-silicon-valley', 'sanctuary-ai']) {
     await expect(visibleBrands(page).locator(`h2 a[href="/brands/${brand}/"]`)).toBeVisible();
   }

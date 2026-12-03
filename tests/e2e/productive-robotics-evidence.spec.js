@@ -28,7 +28,7 @@ test('company page lists fifteen named configurations and qualifies the Duo refe
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText(
     'Duo identity, layout and warranty scope are unresolved',
   );
-  await page.goto('/?category=commercial&sub=commercial-manufacturing');
+  await page.goto('/?category=commercial&sub=commercial-manufacturing&mfr=Productive%20Robotics');
   for (const id of ['blaze-lf', 'blaze-mig-cell', 'blaze-laser-cell', 'assemble-weld-cell'])
     await expect(
       page.locator(`#robotsGrid .robot-card[data-robot-id="productive-robotics-${id}"]`),
