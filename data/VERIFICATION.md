@@ -7548,3 +7548,29 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.674 Warnungen, davon vier neue für unbelegte Einführungsjahre.
 Sechs Modellseiten und neun Firmenprofile wurden auf Canonicals,
 Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 288 · Lagerrobotik in den USA und Lexium Cobots · 2026-12-03
+
+Anantak und Atlas Robotics and Automation erhielten Firmenprofile. Das
+Atlas-Profil in Pennsylvania belegt LeVO als eingesetztes Modell und Mantis,
+LeVO3D und LeVO Double Fork als angekündigte Fahrzeuge. Der gleichnamige
+Veranstaltungsvermieter bleibt mit seinem eigenen Verzeichniseintrag
+verknüpft. Bei Anantak sind APJ, VGV und MX340 dokumentiert. Die Zuordnung
+der BOA-X-Ai-Bezeichnung bleibt wegen widersprüchlicher Herstellerseiten
+offen.
+
+Der bestehende Vecna CPJ enthält nun Abmessungen sowie Quellen für manuelle
+Aufnahme und autonome Ablage. Vecnas Produktseite nennt 2,5 Stunden
+Akkulaufzeit und das MODEX-Datenblatt 4 Stunden typische Laufzeit. Beide
+Angaben sind mit ihrer jeweiligen Quelle erfasst. Fünf Lexium Cobots
+ergänzen Schneider Electric mit eigenen Artikelnummern, Traglasten und
+Arbeitsradien. Ein EU-Herstellerbeleg ordnet die Familie der deutschen
+Konzerngesellschaft zu.
+[Quellenbelege](../reports/competitor-batch-288-evidence.json)
+
+Der Katalog enthält 2.515 Firmenprofile und 5.736 Modelle und Systeme,
+davon 2.671 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.686 Warnungen, davon zwölf neue für unbelegte Einführungsjahre.
+13 Modellseiten und fünf Firmenprofile wurden auf Canonicals, Quellenlinks
+und Indexierungsregeln geprüft.
