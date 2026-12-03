@@ -8176,3 +8176,25 @@ davon 3.000 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.987 Warnungen. Der Seitentest prüfte drei Modellseiten, sechs
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 313 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Die Seiten 31 und 32 des Odense-Verzeichnisses sind abgeglichen.
+Der Stand liegt bei 384 von 456 Einträgen. 15 Firmenprofile und sechs
+Systeme kamen hinzu. Für Danrobotics sind CompactWelder, CompactWelder+,
+WR-2 und WR-5 mit ihren unterschiedlichen Arbeitsstationen und
+Handhabungsgrenzen belegt. Die Unterlagen von Cobot Lift dokumentieren
+zwei vakuumunterstützte Hebesysteme. Ihre aktuelle Verfügbarkeit bleibt
+offen. COBRO ist als aktuelles Angebot zur Gepäckabfertigung erfasst.
+
+DIS/CREADIS nennt Niederlassungen in Orlando und Chennai. Danfoss Drives
+belegt Entwicklungsstandorte in den USA, Indien und China sowie die
+Antriebsfertigung in Haiyan. Cognex dokumentiert seinen US-Hauptsitz
+und Standorte in China und Südkorea.
+[Quellenbelege](../reports/competitor-batch-313-evidence.json)
+
+Der Katalog enthält 2.723 Firmenprofile und 6.051 Modelle und Systeme,
+davon 3.006 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.993 Warnungen. Der Seitentest prüfte sechs Modellseiten, 17
+Firmenprofile und 24 Mitgliedereinträge.
