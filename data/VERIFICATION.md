@@ -8008,3 +8008,29 @@ davon 2.931 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.920 Warnungen. Der Seitentest prüfte acht Modellseiten, elf
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 306 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 24 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 288 von 456 Einträgen. Acht Firmenprofile und sechs Modelle oder
+Systeme kamen hinzu.
+
+InCite Robotics führt die versetzbare Palettierzelle PTZ-One und
+die MIG/MAG-Schweißzellen WDM-One und WDM-Flex. Das Datenblatt
+ordnet Serena der Marke Coalescent Mobile Robotics zu. Es nennt
+250 kg Nutzlast und mit Standardakku bis zu zwei Stunden Laufzeit bei
+maximaler Last oder bis zu drei Stunden ohne Last.
+
+SEERs AMB-1000JS trägt bis zu 1.000 kg. Der SFL-CDD14 hat 1.400 kg
+Nennlast und erreicht je nach Konfiguration bis zu 3.000 mm Hubhöhe.
+IA Technology listet beide Modelle für Dänemark. Ein japanischer
+Vertriebskatalog führt den SFL-CDD14. Die US-Verfügbarkeit der beiden
+Modelle bleibt offen. Bei ifm belegen lokale Quellen das O3R-Angebot
+in den USA und den O3D-Kontakt in Japan.
+[Quellenbelege](../reports/competitor-batch-306-evidence.json)
+
+Der Katalog enthält 2.662 Firmenprofile und 5.983 Modelle und Systeme,
+davon 2.937 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.926 Warnungen. Der Seitentest prüfte sechs Modellseiten, zehn
+Firmenprofile und zwölf Mitgliedereinträge.
