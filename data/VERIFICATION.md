@@ -8221,3 +8221,26 @@ davon 3.015 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 3.002 Warnungen. Der Seitentest prüfte neun Modellseiten, 17
 Firmenprofile und 24 Mitgliedereinträge.
+
+## Batch 315 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Die Seiten 35 und 36 des Odense-Verzeichnisses sind abgeglichen.
+Der Stand liegt bei 432 von 456 Einträgen. Der Katalog erhielt 22
+Firmenprofile und 13 Modelle und Systeme. Dazu gehören die Palettierer
+von BILA und BEUMER, vier Angebote von Global AGV, die B&R-Transportsysteme
+ACOPOS 6D und ACOPOStrak, der BioX-Sensor AAL-Band 2.0 und der
+Sortierassistent Waste Detective.
+
+BEUMER und Balluff belegen Niederlassungen in den USA und Asien.
+Analog Devices dokumentiert Tochtergesellschaften in Dänemark, China,
+Indien und Japan. Nordic Aviation Systems belegt den Erwerb der
+BBHS-Produktlinie. DMD4000 ist historisch dokumentiert. Die zugängliche
+Ausstellerseite stammt vom Hersteller. Das ältere Datenblatt lässt sich
+wegen eines abgelaufenen TLS-Zertifikats derzeit nicht direkt laden.
+[Quellenbelege](../reports/competitor-batch-315-evidence.json)
+
+Der Katalog enthält 2.759 Firmenprofile und 6.073 Modelle und Systeme,
+davon 3.028 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 3.015 Warnungen. Der Seitentest prüfte 13 Modellseiten, 23
+Firmenprofile und 24 Mitgliedereinträge.
