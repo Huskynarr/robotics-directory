@@ -7675,3 +7675,29 @@ davon 2.779 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.778 Warnungen. 47 Modellseiten und 19 Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 293 · All India Robotics Association, Indien · 2026-12-03
+
+Mit den letzten 19 Einträgen sind alle 59 als Unternehmen
+geführten Datensätze des AIRA-Snapshots abgeglichen. Der Snapshot
+umfasst insgesamt 128 Organisationen. 13 Firmenprofile kamen hinzu.
+Bei 18 der 19 Einträge dieses Batches sind die zugehörigen
+Firmenprofile auf der Website geprüft. Vyorius ist im Bericht
+als Anbieter von Flottensoftware dokumentiert.
+
+38 Modelle und Systeme kamen hinzu, zwei bestehende erhielten
+zusätzliche Primärquellen. Perceptyne dokumentiert für PR-OMNI
+10 kg kombinierte Traglast. Sakar weist für SakarBot die
+Traglast der mobilen Basis und des Arms separat aus. Unbox
+benennt drei SR-Sortierroboter für sein UnboxSort-System.
+Modellspezifische Leistungswerte bleiben für die drei Varianten
+offen. Svayas fünf SR-L-Arme sind anhand der datierten
+Herstellerbroschüre dokumentiert. Die aktuelle Verfügbarkeit
+der SR-L-Modelle bleibt offen.
+[Quellenbelege](../reports/competitor-batch-293-evidence.json)
+
+Der Katalog enthält 2.571 Firmenprofile und 5.873 Modelle und Systeme,
+davon 2.819 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.816 Warnungen. 40 Modellseiten und 18 Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
