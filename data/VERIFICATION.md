@@ -6678,3 +6678,30 @@ und 50 Firmenprofile wurden Abrufbarkeit, Canonicals, Quellenlinks
 und Indexierungsregeln geprüft. Die neuen Modelle und Firmen sind
 wechselseitig verlinkt. Der wiederholte Produktimport ergab keine
 neuen Zeilen.
+
+## Batch 255 · Abschluss des JARSIA-Abgleichs · 2026-12-03
+
+Die letzten 52 Mitglieder des erfassten Verbandsstands wurden geprüft.
+43 erhielten ein neues Firmenprofil. Panasonic Connect wurde dem
+bestehenden Profil Panasonic Welding zugeordnet. Acht weitere Einträge
+sind als angrenzend dokumentiert. Die Prüfung umfasst jetzt alle 342
+Einträge des Snapshots. 315 sind Katalogprofilen zugeordnet, 27 sind
+als angrenzend dokumentiert.
+
+Der Arbeitgeber beschreibt bei PIS die Arbeit mit Industrierobotern
+in einem öffentlichen Stellenprofil. Bei Sankyo Shoji belegt das
+JARSIA-Handbuch den Robotervertrieb und die Konfiguration von
+Transportrobotern. Makino und seine Engineering-Tochter Makino J
+sind separat belegt. Die Produktdaten ordnen iAssist dem Hersteller
+Makino zu. Neu sind die drei iAssist-Konfigurationen, das
+SPEEDIO-Ladesystem Brother BV7-870Ad und der Smart Robot Palletizer
+von A&C Service. [Quellenbelege](../reports/competitor-batch-255-evidence.json)
+
+Der Katalog enthält 5.332 Modelle, davon 2.263 mit Primärquellen,
+und 2.146 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.309
+Warnungen. Bei vier der fünf neuen Modelle ist das Einführungsjahr
+der jeweiligen Konfiguration unbelegt. Alle 828 Unit-Tests waren
+erfolgreich. Für fünf Modellseiten und 45 Firmenprofile wurden
+Abrufbarkeit, Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+Die neuen Modelle und Firmen sind wechselseitig verlinkt. Der
+wiederholte Produktimport ergab keine neuen Zeilen.
