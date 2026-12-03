@@ -6521,3 +6521,35 @@ und 1.888 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.243
 Warnungen. Alle 828 Unit-Tests, acht Modellseiten und 50 Firmenprofile
 wurden erfolgreich geprüft. Der wiederholte Produktimport ergab keine
 neuen Zeilen.
+
+## Batch 250 · Japan, Südafrika und USA · 2026-12-03
+
+Vier offene JARSIA-Einträge sind jetzt Firmenprofilen zugeordnet.
+Accenture Japan, Kawasaki Trading, Sunarrow und Hitachi Systems Field
+Services haben Belege für ihre Rollen in der Robotik. Das separat
+registrierte Joint Venture Accenture Alpha Automation ist durch eine
+Gesellschaftermitteilung und das japanische Firmenregister belegt.
+Eine eigene Website ist noch offen. Von 342 JARSIA-Mitgliedern sind
+87 zugeordnet und sechs mit angrenzender Tätigkeit dokumentiert.
+249 bleiben zur Prüfung offen.
+
+Die sieben DANBOT-Konfigurationen sind dem Entwickler Kawasaki
+zugeordnet. Die Spezifikationen stammen aus dem Portfolio von
+Kawasaki Trading. Für F-84 nennt die Tabelle 300/400 Blatt pro Minute.
+Beim DANBOT-X gelten die Blattzahlen für die jeweils genannten
+Wellpappen- und Bündelkonfigurationen. In Südafrika sind acht
+Systeme von Robotic Handling Systems und Robotic Innovations ergänzt.
+Die PackBot- und Integrated-Zellen behalten die vom Anbieter
+veröffentlichten Einheiten für Picks, Packstücke und Lagen.
+
+In den USA sind Dyco und Edgewater Automation neu erfasst. Der
+A3-Beleg für Lincoln Electric Automation gilt für den Betrieb in
+Chattanooga. Für Dyco sind der Robotic Bagged Bottle Palletizer und der
+Robotic Unscrambler dokumentiert. Die Quellen stehen im
+[Quellenbeleg](../reports/competitor-batch-250-evidence.json).
+
+Der Katalog enthält 5.275 Modelle, davon 2.205 mit Primärquellen,
+und 1.897 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.260
+Warnungen. Alle 828 Unit-Tests, 17 Modellseiten und elf Firmenprofile
+wurden erfolgreich geprüft. Der wiederholte Produktimport ergab keine
+neuen Zeilen.
