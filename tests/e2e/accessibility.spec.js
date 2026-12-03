@@ -5,6 +5,8 @@ const pages = [
   '/',
   '/finder/',
   '/stats/',
+  '/category/outdoor/',
+  '/category/outdoor/robotic-lawn-mowers/',
   '/robot/westwood-robotics-themis-v2/',
   '/brands/hebi-robotics/',
   '/brands/zhigu-tianchu/',

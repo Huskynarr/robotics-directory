@@ -1,0 +1,66 @@
+import { getAllRobots } from '../data/robots.js';
+import { CATEGORIES, CATEGORY_LABELS } from '../data/categories.js';
+import { getAllBrands, isBrandIndexable } from '../data/brands.js';
+import { getSubcategoryRobots } from '../data/category-counts.js';
+import { getSubcategoryLandingPages } from '../data/subcategory-seo.js';
+import { translations } from '../data/translations.js';
+import { SITE_URL, SITE_NAME } from '../config/site.js';
+
+const plural = (label) => (label.endsWith('s') ? label : `${label}s`);
+
+/** llms.txt, generated at build time so the counts and links stay current. */
+export function buildLlmsTxt() {
+  const { allRobots } = getAllRobots();
+  const brands = getAllBrands().filter(isBrandIndexable);
+  const languages = Object.keys(translations).length;
+  const count = (predicate) => allRobots.filter(predicate).length;
+
+  const categoryLines = CATEGORIES.map((cat) => {
+    const label = plural(CATEGORY_LABELS[cat.id] || cat.id);
+    const n = count((r) => r.category === cat.id);
+    return `- [${label}](${SITE_URL}/category/${cat.id}/): ${n} models.`;
+  });
+
+  const subcategoryLines = getSubcategoryLandingPages().map(({ cat, sub, slug, name }) => {
+    const n = getSubcategoryRobots(cat.id, sub.id).length;
+    return `- [${name}](${SITE_URL}/category/${cat.id}/${slug}/): ${n} models.`;
+  });
+
+  return `# ${SITE_NAME}
+
+> Free, open-source directory of ${allRobots.length.toLocaleString('en-US')} robots from ${brands.length.toLocaleString('en-US')} manufacturers across ${CATEGORIES.length} categories: humanoids, robot dogs, cleaning and lawn robots, robotic arms, commercial and educational robots. Every model has a specification page that links its official source where one exists, and the site offers search, filters, side-by-side comparison and a guided finder in ${languages} languages.
+
+## Main Pages
+
+- [Homepage](${SITE_URL}/): Searchable, filterable catalog of all robots.
+- [Robot Finder](${SITE_URL}/finder/): Guided recommendation by purpose, budget and specs.
+- [Brands & Companies](${SITE_URL}/brands/): Manufacturer profiles with their product lines.
+- [Directory Statistics](${SITE_URL}/stats/): Category, price and manufacturer statistics.
+
+## Categories
+
+${categoryLines.join('\n')}
+
+## Subcategories
+
+${subcategoryLines.join('\n')}
+
+## Robot Pages
+
+Each robot has a page at ${SITE_URL}/robot/<id>/ with manufacturer, price (with currency and qualifiers such as "starting at" or "estimated"), weight, size, battery life, runtime, degrees of freedom, payload, speed, IP rating, terrain, release date, official source link, images and video where available.
+
+## Feeds & Data
+
+- [RSS: latest robots](${SITE_URL}/rss.xml)
+- [RSS per category](${SITE_URL}/feed/humanoid.xml): replace the category slug for others.
+- [Sitemap index](${SITE_URL}/sitemap-index.xml)
+- [Image sitemap](${SITE_URL}/sitemap-images.xml)
+- [GitHub repository](https://github.com/Huskynarr/robotics-directory): source code and CSV data.
+`;
+}
+
+export function GET() {
+  return new Response(buildLlmsTxt(), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

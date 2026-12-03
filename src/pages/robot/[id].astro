@@ -22,6 +22,9 @@ import {
 import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS } from '../../data/categories.js';
 import { translations } from '../../data/translations.js';
 import { SITE_URL, SITE_NAME } from '../../config/site.js';
+import { buildRobotPageTitle, buildRobotPageDescription } from '../../utils/seo.js';
+import { getSubcategoryLandingPages } from '../../data/subcategory-seo.js';
+import { matchesSubcategoryFilter } from '../../data/subcategory-filters.js';
 import '../../styles/global.css';
 
 export function getStaticPaths() {
@@ -47,11 +50,8 @@ const videoId = extractYouTubeId(robot.video);
 const gallery = parseGallery(robot.gallery);
 const allImages = [{ src: imagePath, label: 'Main' }, ...gallery];
 const pageUrl = `${SITE_URL}/robot/${robot.id}/`;
-const pageTitle = `${robot.manufacturer} ${robot.model} - ${catLabel} | ${SITE_NAME}`;
-const pageDesc =
-  robot.description && robot.description.trim() && robot.description !== 'N/A'
-    ? robot.description
-    : `${robot.manufacturer} ${robot.model} - ${catLabel}. View specifications, images and compare with other robots.`;
+const pageTitle = buildRobotPageTitle(robot, catLabel);
+const pageDesc = buildRobotPageDescription(robot, catLabel);
 const catColor = CATEGORY_COLORS[robot.category] || '#2563eb';
 const ogImage =
   robot.image && !robot.image.includes('image-not-found')
@@ -71,6 +71,12 @@ const others = sameCategory
     return da - db;
   });
 const related = [...sameManufacturer, ...others].slice(0, 4);
+// Landing pages of the subcategories this robot belongs to, for "browse more like this".
+const robotTypeLinks = getSubcategoryLandingPages()
+  .filter(
+    ({ cat, sub }) => cat.id === robot.category && matchesSubcategoryFilter(robot, sub.filter),
+  )
+  .map(({ cat, slug, name }) => ({ href: `/category/${cat.id}/${slug}/`, name }));
 const quickSpecs = [
   { label: 'Weight', value: robot.weight, icon: 'fa-weight-hanging' },
   { label: 'Size', value: robot.size, icon: 'fa-ruler-combined' },
@@ -79,7 +85,14 @@ const quickSpecs = [
 ].filter((spec) => spec.value && spec.value.trim() && spec.value !== 'N/A');
 ---
 
-<Base title={pageTitle} description={pageDesc} canonical={pageUrl} ogImage={ogImage}>
+<Base
+  title={pageTitle}
+  description={pageDesc}
+  canonical={pageUrl}
+  ogImage={ogImage}
+  ogType="product"
+  preloadImage={ogImage ? imagePath : undefined}
+>
   <SEOHead robot={robot} />
   <Header />
 
@@ -226,6 +239,7 @@ const quickSpecs = [
               alt={`${robot.model} by ${robot.manufacturer}`}
               class="max-w-full max-h-full object-contain transition-all duration-300 hover:scale-[1.015]"
               id="mainImage"
+              fetchpriority="high"
               width="800"
               height="600"
             />
@@ -500,6 +514,28 @@ const quickSpecs = [
               ))}
             </div>
           </div>
+        )
+      }
+
+      {
+        robotTypeLinks.length > 0 && (
+          <nav class="mb-8" aria-labelledby="browse-similar">
+            <h2 id="browse-similar" class="font-heading text-lg font-semibold mb-3">
+              Browse similar robots
+            </h2>
+            <ul class="flex flex-wrap gap-2">
+              {robotTypeLinks.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border hover:border-primary hover:text-primary transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )
       }
 

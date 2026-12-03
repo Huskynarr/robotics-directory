@@ -222,7 +222,10 @@ function setupMobileAccordion() {
 function setupSubcategoryClicks() {
   document.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-subcategory]');
-    if (btn) {
+    // Subcategories are real links to their landing pages: let modified clicks
+    // (new tab, new window) through and filter in place otherwise.
+    const modified = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+    if (btn && !modified) {
       e.preventDefault();
       const subcatId = btn.dataset.subcategory;
       const catId = btn.dataset.subcategoryCategory;

@@ -24,14 +24,66 @@ if (insights.primary?.website) {
   description = `${brand.name}: ${insights.primary.role}. Explore the company profile and reviewed sources.`;
 }
 if (brand.modelCount > 0) {
-  description = `Browse ${brand.modelCount} catalog models from ${brand.name}, manufacturer website details and directory sources.`;
+  const sampleModels = (brand.robots || [])
+    .slice(0, 3)
+    .map((robot) => robot.model)
+    .join(', ');
+  description = `${brand.name} robots: compare ${brand.modelCount} model${brand.modelCount === 1 ? '' : 's'}${sampleModels ? ` such as ${sampleModels}` : ''} with specs, prices and photos, plus company profile and sources.`;
 }
+const pageUrl = `${SITE_URL}/brands/${brand.id}/`;
+const pageTitle =
+  brand.modelCount > 0
+    ? `${brand.name} Robots: ${brand.modelCount} Model${brand.modelCount === 1 ? '' : 's'} & Specs | ${SITE_NAME}`
+    : `${brand.name} – Company Profile | ${SITE_NAME}`;
+const toOrigin = (url?: string) => {
+  try {
+    return url ? new URL(url).origin : null;
+  } catch {
+    return null;
+  }
+};
+const sameAs = [...new Set([brand.website, insights.primary?.website].map(toOrigin))].filter(
+  (url): url is string => Boolean(url),
+);
+const brandRobots = brand.robots || [];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: brand.name,
+    url: pageUrl,
+    ...(brand.aliases?.length ? { alternateName: brand.aliases } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(brandRobots.length
+      ? {
+          makesOffer: brandRobots.slice(0, 50).map((robot) => ({
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Product',
+              name: `${robot.manufacturer} ${robot.model}`,
+              url: `${SITE_URL}/robot/${robot.id}/`,
+            },
+          })),
+        }
+      : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Brands', item: `${SITE_URL}/brands/` },
+      { '@type': 'ListItem', position: 3, name: brand.name, item: pageUrl },
+    ],
+  },
+];
 ---
 
 <Base
-  title={`${brand.name} – Brand Profile | ${SITE_NAME}`}
+  title={pageTitle}
   description={description}
-  canonical={`${SITE_URL}/brands/${brand.id}/`}
+  canonical={pageUrl}
+  jsonLd={jsonLd}
   noindex={!isBrandIndexable(brand)}
 >
   <Header />

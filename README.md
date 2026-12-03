@@ -12,6 +12,9 @@ and [Tailwind CSS](https://tailwindcss.com/).
 
 - **Nine categories** - humanoids, quadrupeds, companions, cleaning, outdoor,
   educational, smart-home robots, robotic arms and commercial robots, each with subcategory filters.
+- **Search-friendly landing pages** for every subcategory (e.g. `/category/outdoor/robotic-lawn-mowers/`),
+  with names and slugs in `src/data/subcategory-seo.js`, structured data, sitemaps, a generated
+  `llms.txt` and IndexNow pings for new pages on deploy.
 - **Brand and company directory** with alias search, model links and source references.
 - **Sourced product highlights** for reviewed additions, with primary-source links, source roles and check dates.
 - **Search & advanced filters** - by name, manufacturer, price, weight, battery

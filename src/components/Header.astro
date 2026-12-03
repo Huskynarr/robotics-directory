@@ -1,12 +1,10 @@
 ---
 import { CATEGORIES } from '../data/categories.js';
 import { translations } from '../data/translations.js';
-import { getAllRobots } from '../data/robots.js';
-import { matchesSubcategoryFilter } from '../data/subcategory-filters.js';
+import { getNavigationCategories } from '../data/category-counts.js';
 import MegaMenu from './MegaMenu.astro';
 
 const t = translations.en;
-const { allRobots } = getAllRobots();
 const availableLanguages = Object.keys(translations);
 const LANG_NAMES = {
   en: 'English',
@@ -39,15 +37,8 @@ const LANG_NAMES = {
   he: 'עברית',
 };
 
-// Build mobile accordion data at build time
-const mobileData = CATEGORIES.map((cat) => {
-  const catRobots = allRobots.filter((r) => r.category === cat.id);
-  const subcategories = (cat.subcategories || []).map((sub) => {
-    const count = catRobots.filter((r) => matchesSubcategoryFilter(r, sub.filter)).length;
-    return { ...sub, count };
-  });
-  return { ...cat, totalCount: catRobots.length, subcategories };
-});
+// Counts are computed once per build and shared by every page.
+const mobileData = getNavigationCategories();
 ---
 
 <header
@@ -260,14 +251,15 @@ const mobileData = CATEGORIES.map((cat) => {
                 <span class="text-xs text-text-muted">{cat.totalCount}</span>
               </button>
               {cat.subcategories.map((sub) => (
-                <button
-                  class="flex items-center justify-between w-full text-left px-3 py-2 rounded-md text-sm transition-colors text-text-secondary hover:bg-bg hover:text-text-base cursor-pointer bg-transparent border-none"
+                <a
+                  href={sub.href}
+                  class="flex items-center justify-between w-full text-left px-3 py-2 rounded-md text-sm transition-colors text-text-secondary hover:bg-bg hover:text-text-base cursor-pointer bg-transparent border-none no-underline"
                   data-subcategory={sub.id}
                   data-subcategory-category={cat.id}
                 >
                   <span data-i18n={sub.i18nKey}>{t[sub.i18nKey] || sub.id}</span>
                   <span class="text-xs text-text-muted">{sub.count}</span>
-                </button>
+                </a>
               ))}
             </div>
           </div>

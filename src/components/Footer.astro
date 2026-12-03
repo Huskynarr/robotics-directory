@@ -2,7 +2,30 @@
 import { translations } from '../data/translations.js';
 import { formatDeployTimestamp } from '../utils/format.js';
 import { CATEGORIES, CATEGORY_LABELS } from '../data/categories.js';
+import { getSubcategoryLandingPages } from '../data/subcategory-seo.js';
 const t = translations.en;
+// Most-searched robot types, linked from every page so search engines find their landing pages.
+const POPULAR_SUBCATEGORIES = [
+  'humanoid-industrial',
+  'humanoid-research',
+  'quadruped-pet',
+  'quadruped-industrial',
+  'cleaning-vacuummop',
+  'cleaning-window',
+  'cleaning-commercial',
+  'outdoor-lawn',
+  'outdoor-pool',
+  'arm-industrial',
+  'arm-dev',
+  'educational-coding',
+  'commercial-logistics',
+  'commercial-agriculture',
+  'commercial-healthcare',
+  'commercial-aerial',
+];
+const popularGuides = getSubcategoryLandingPages()
+  .filter(({ sub }) => POPULAR_SUBCATEGORIES.includes(sub.id))
+  .map(({ cat, slug, name }) => ({ href: `/category/${cat.id}/${slug}/`, name }));
 // Captured at static build time — the deploy timestamp shown in the footer.
 const buildTimestamp = new Date().toISOString();
 ---
@@ -153,6 +176,26 @@ const buildTimestamp = new Date().toISOString();
         </ul>
       </div>
     </div>
+
+    <nav aria-labelledby="footer-popular" class="mb-8">
+      <h3 id="footer-popular" class="font-semibold text-sm text-text-base mb-3">
+        Popular robot types
+      </h3>
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        {
+          popularGuides.map((guide) => (
+            <li>
+              <a
+                href={guide.href}
+                class="text-sm text-text-secondary hover:text-primary transition-colors"
+              >
+                {guide.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
     <hr class="border-border mb-6" />
 

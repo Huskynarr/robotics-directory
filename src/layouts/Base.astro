@@ -12,6 +12,7 @@ interface Props {
   description?: string;
   canonical?: string;
   ogImage?: string;
+  ogType?: string;
   jsonLd?: object;
   preloadImage?: string;
   noindex?: boolean;
@@ -22,6 +23,7 @@ const {
   description = `Browse ${allRobots.length}+ robots across ${CATEGORIES.length} categories. Compare humanoids, robot dogs, household robots and more with specs, images and filters. Free open-source robot database.`,
   canonical = `${SITE_URL}/`,
   ogImage,
+  ogType = 'website',
   jsonLd,
   preloadImage,
   noindex = false,
@@ -73,7 +75,7 @@ const globalJsonLd = [
     <link rel="canonical" href={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage || `${SITE_URL}/images/og-default.png`} />
     <meta property="og:site_name" content={SITE_NAME} />

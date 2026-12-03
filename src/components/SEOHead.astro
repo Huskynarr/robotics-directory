@@ -2,6 +2,7 @@
 import { CATEGORY_LABELS } from '../data/categories.js';
 import { SITE_URL } from '../config/site.js';
 import { extractYouTubeId, getStructuredOffer } from '../utils/format.js';
+import { getRobotDisplayName } from '../utils/seo.js';
 
 interface Props {
   robot: Record<string, string>;
@@ -9,7 +10,7 @@ interface Props {
 
 const { robot } = Astro.props;
 
-const name = `${robot.manufacturer} ${robot.model}`;
+const name = getRobotDisplayName(robot);
 const catLabel = CATEGORY_LABELS[robot.category] || robot.category;
 const description =
   robot.description && robot.description.trim() && robot.description !== 'N/A'

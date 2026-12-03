@@ -1,0 +1,58 @@
+import { SITE_NAME } from '../config/site.js';
+import { getPriceValue } from './format.js';
+
+const MAX_TITLE_LENGTH = 70;
+const MAX_DESCRIPTION_LENGTH = 160;
+
+const hasText = (value) => Boolean(value && value.trim() && value.trim() !== 'N/A');
+
+/**
+ * Product name as people search for it: "Unitree G1", but "Figure 02" rather than
+ * "Figure Figure 02" when the model already carries the maker's name.
+ */
+export function getRobotDisplayName(robot) {
+  const manufacturer = (robot.manufacturer || '').trim();
+  const model = (robot.model || '').trim();
+  if (!manufacturer) return model;
+  if (model.toLowerCase().startsWith(`${manufacturer.toLowerCase()} `)) return model;
+  return `${manufacturer} ${model}`.trim();
+}
+
+/** Cut text to a snippet-sized length on a word boundary. */
+export function truncateForSnippet(text, maxLength = MAX_DESCRIPTION_LENGTH) {
+  const clean = String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const base = lastSpace > maxLength * 0.6 ? cut.slice(0, lastSpace) : cut;
+  return `${base.replace(/[\s,;:.–-]+$/, '')}…`;
+}
+
+/**
+ * Search title for a robot page, matching "<model> specs" / "<model> price" queries.
+ * Falls back to shorter forms so long model names stay inside the visible title width.
+ */
+export function buildRobotPageTitle(robot, categoryLabel) {
+  const name = getRobotDisplayName(robot);
+  const hasPrice = Number.isFinite(getPriceValue(robot.price));
+  const specs = hasPrice ? 'Specs & Price' : 'Specs & Comparison';
+  const candidates = [
+    `${name}: ${categoryLabel} ${specs} | ${SITE_NAME}`,
+    `${name} ${specs} | ${SITE_NAME}`,
+    `${name} – ${categoryLabel} | ${SITE_NAME}`,
+    `${name} | ${SITE_NAME}`,
+    `${name} Specs`,
+  ];
+  return candidates.find((title) => title.length <= MAX_TITLE_LENGTH) || candidates.at(-1);
+}
+
+/** Meta description for a robot page, kept within the snippet length. */
+export function buildRobotPageDescription(robot, categoryLabel) {
+  const name = getRobotDisplayName(robot);
+  if (hasText(robot.description)) return truncateForSnippet(robot.description);
+  return truncateForSnippet(
+    `${name} ${categoryLabel.toLowerCase()} by ${robot.manufacturer}: price, weight, battery life and full specifications. Compare it with similar robots.`,
+  );
+}

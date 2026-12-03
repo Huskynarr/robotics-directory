@@ -1,21 +1,11 @@
 ---
-import { CATEGORIES, CATEGORY_COLORS } from '../data/categories.js';
-import { getAllRobots } from '../data/robots.js';
-import { matchesSubcategoryFilter } from '../data/subcategory-filters.js';
+import { CATEGORY_COLORS } from '../data/categories.js';
+import { getNavigationCategories } from '../data/category-counts.js';
 import { translations } from '../data/translations.js';
 
 const t = translations.en;
-const { allRobots } = getAllRobots();
-
-// Compute subcategory counts at build time
-const panelData = CATEGORIES.map((cat) => {
-  const catRobots = allRobots.filter((r) => r.category === cat.id);
-  const subcategories = (cat.subcategories || []).map((sub) => {
-    const count = catRobots.filter((r) => matchesSubcategoryFilter(r, sub.filter)).length;
-    return { ...sub, count };
-  });
-  return { ...cat, totalCount: catRobots.length, subcategories };
-});
+// Counts and landing-page links are computed once per build and shared by every page.
+const panelData = getNavigationCategories();
 ---
 
 <div
@@ -68,8 +58,9 @@ const panelData = CATEGORIES.map((cat) => {
         {/* Subcategory grid */}
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
           {cat.subcategories.map((sub) => (
-            <button
-              class="mega-subcategory group relative flex flex-col items-start px-4 py-3.5 rounded-xl text-left transition-all cursor-pointer border"
+            <a
+              href={sub.href}
+              class="mega-subcategory group relative flex flex-col items-start px-4 py-3.5 rounded-xl text-left transition-all cursor-pointer border no-underline"
               data-subcategory={sub.id}
               data-subcategory-category={cat.id}
             >
@@ -90,7 +81,7 @@ const panelData = CATEGORIES.map((cat) => {
               </span>
               {/* Hover glow */}
               <div class="mega-subcategory-glow absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
-            </button>
+            </a>
           ))}
         </div>
       </div>
