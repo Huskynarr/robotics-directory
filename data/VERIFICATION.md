@@ -8560,3 +8560,26 @@ und Komponenten, davon 3.173 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.144 Warnungen. Der Seitentest prüfte 14
 Produktseiten und sechs Firmenprofile einschließlich Quellenlinks,
 Canonicals und der Herstellerzuordnung.
+
+## Batch 329 · Automate 2026 Humanoid Robot Pavilion · 2026-12-03
+
+Acht weitere Aussteller sind abgeglichen. Novanta und TÜV Rheinland
+erhielten neue Firmenprofile. Weitere Belege ergänzen die Profile von
+Dexmate, Collaborative Robotics, Robot.com, Synapticon, Kollmorgen und
+NVIDIA (Isaac). Bei Robot.com sind der Messealias, die regionalen Teams
+und die fünf Einsatzpakete des R-noid dokumentiert.
+
+Elf Produkte sind neu erfasst, darunter Vega 1 U, DexGripper S und D,
+Proxie Gen 2, SOMANET Circulo 7 und 9, CVC700, AC7, DC7 sowie Varo55
+und Varo62. Die bestehende Vega-Seite übernimmt die aktuellen Shop-Daten
+zum Vega 1 Pro mit 23 Freiheitsgraden. Die ältere Herstellerangabe mit
+24 Freiheitsgraden bleibt im Quellenbeleg dokumentiert. Bei Proxie sind
+die ursprüngliche Plattform und die Gen-2-Konfiguration einzeln belegt.
+[Quellenbelege](../reports/competitor-batch-329-evidence.json)
+
+Der Katalog enthält 2.827 Firmenprofile sowie 6.220 Modelle, Systeme
+und Komponenten, davon 3.186 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.154 Warnungen. Der Seitentest prüfte 13
+Produktseiten und acht Firmenprofile einschließlich Quellenlinks,
+Canonicals und der Herstellerzuordnung.

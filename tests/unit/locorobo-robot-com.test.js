@@ -132,7 +132,16 @@ describe('LocoRobo educational hardware and programme scopes', () => {
     ]) {
       const brand = getAllBrands().find((v) => v.id === id);
       expect(brand.robots).toHaveLength(count);
-      expect(getCompanyInsights(brand).primary.highlights).toHaveLength(5);
+      const { highlights } = getCompanyInsights(brand).primary;
+      expect(highlights.length).toBeGreaterThanOrEqual(5);
+      if (id === 'robot-com') {
+        expect(highlights).toEqual(
+          expect.arrayContaining([
+            expect.stringContaining('San Francisco headquarters and teams in Colombia and Taiwan'),
+            expect.stringContaining('R-noid for five service roles'),
+          ]),
+        );
+      }
       for (const robot of brand.robots) expect(getStructuredOffer(robot.price)).toBeNull();
     }
   });
