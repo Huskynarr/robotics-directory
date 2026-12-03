@@ -11,7 +11,8 @@ test('Universal Robots controller offers are searchable without duplicate unveri
   await expect(focus).toContainText('do not establish their controller or hardware difference');
   await expect(page.locator('main a[href="/robot/universal-robots-ur20-1750/"]')).toHaveCount(0);
   await page.goto('/?category=robotic-arm&q=UR3e');
-  await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(2);
+  // Highlight search may add arms that only mention UR3e; the UR3e cards themselves stay two.
+  await expect(page.locator('#robotsGrid .robot-card[data-robot-id*="ur3e"]')).toHaveCount(2);
   await expect(
     page.locator('#robotsGrid a[href="/robot/universal-robots-ur3e-cb5/"]').first(),
   ).toBeVisible();
