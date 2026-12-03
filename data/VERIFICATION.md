@@ -5942,3 +5942,22 @@ Produktquellen, Hersteller- und Integratorenrollen sowie offene Angaben.
 Der Daten-Audit ergab 4.644 Modelle, 0 Fehler und 1.653 Warnungen. Alle
 828 Unit-Tests und neun lokale Seitenprüfungen bestanden. Der wiederholte
 Produktimport ergab keine neuen Zeilen.
+
+## Batch 228 · Asien, EMEA und USA · 2026-12-03
+
+17 Modelle und neun zusätzliche Firmenprofile. Für Taiwan kamen sieben
+MSI-Systeme sowie Mobisnet Nuta und NUWA Kebbi 3 hinzu. Die sechs Firmen
+des TAIROA-Gemeinschaftsstands Q1028 wurden abgeglichen. Der Beleg
+unterscheidet Roboterhersteller, Vertrieb und Gebäudeintegration sowie
+die Armnutzlast von der Last der mobilen Plattform.
+
+In EMEA kamen drei CNC-Beladesysteme von LANG Technik hinzu. In den USA
+wurden vier Zellen von Metalcraft Automation Group und Matrix Designs
+M-Tend erfasst. RoboTrex USA ist als Vertriebspartnerschaft dokumentiert.
+Zwei QSS-Vertriebsmodelle wurden ihren bestehenden Originalmodellen
+zugeordnet. Die genaue Zuordnung von Wizo bleibt offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-228-evidence.json) führt
+die geprüften Produkte, Firmen und Modellzuordnungen. Der Daten-Audit
+ergab 4.661 Modelle, 0 Fehler und 1.669 Warnungen. Alle 828 Unit-Tests
+bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
