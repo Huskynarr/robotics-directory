@@ -8034,3 +8034,30 @@ davon 2.937 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.926 Warnungen. Der Seitentest prüfte sechs Modellseiten, zehn
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 307 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 25 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 300 von 456 Einträgen. Acht Firmenprofile und 22 Modelle oder
+Systeme kamen hinzu.
+
+Für HIWIN sind 21 zusätzliche Konfigurationen belegt. Darunter sind
+RA605-Varianten mit 710 oder 909 mm Reichweite, fünf RA610-GC-Varianten
+mit 7 bis 30 kg Nennlast und zehn SCARA-Konfigurationen mit 200 oder
+400 mm vertikalem Hub. Drei historische Modelle sind über
+Herstellerunterlagen belegt. Die Produktfamilien sind in Taiwan und
+den USA dokumentiert. Dänemark ist als Markt mit eigener Präsenz
+belegt. Die lokale Verfügbarkeit einzelner Konfigurationen bleibt offen.
+
+HydroDroid setzt sein solarbetriebenes Oberflächenfahrzeug für
+Gewässermonitoring ein. HIVE Robots dokumentiert die Fernsteuerung
+Heimdall und das Auffüllen von Regalen im Pilotbetrieb bei føtex.
+Holo dokumentiert einen abgeschlossenen Toyota-Proace-Pilot und ein
+2026 gestartetes ID.-Buzz-Projekt mit Mobileye und Ruter in Norwegen.
+[Quellenbelege](../reports/competitor-batch-307-evidence.json)
+
+Der Katalog enthält 2.670 Firmenprofile und 6.005 Modelle und Systeme,
+davon 2.959 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.947 Warnungen. Der Seitentest prüfte 22 Modellseiten, zehn
+Firmenprofile und zwölf Mitgliedereinträge.
