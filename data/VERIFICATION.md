@@ -6619,3 +6619,34 @@ und 51 Firmenprofile wurden Status, Canonicals, Quellenlinks und
 Indexierungsregeln geprüft. Die neuen Modelle und Firmen sind
 wechselseitig verlinkt. Der wiederholte Produktimport ergab keine
 neuen Zeilen.
+
+## Batch 253 · Japan, Nordafrika, Golfregion und USA · 2026-12-03
+
+50 offene JARSIA-Profile wurden geprüft und 49 neuen Firmenprofilen
+zugeordnet. Die Zuordnung von Toyo Kiki Kogyo stützt sich auf das
+Verbandsprofil und einen Bericht der Osaka Industrial Association.
+Für die gleichnamigen Suntec-Unternehmen in Hyōgo und Shizuoka
+belegen Standort und Portfolio zwei eigenständige Firmen. PAL in
+Osaka ist als Lagerrobotik-Integrator erfasst. Bei KSS bleibt der
+Umfang der Robotikintegration offen. Insgesamt sind 230 von 342
+JARSIA-Einträgen zugeordnet, sieben als angrenzend eingeordnet und
+105 offen.
+
+In EMEA wurden XPERT-MECA (Tunesien), MEMCO (Saudi-Arabien) sowie
+Acme Intralog und IQ Robotics (VAE) aufgenommen. In den USA kamen
+Odecopack USA, CalWest Robotics, Robot Palletizer LLC und TRF Industrial
+Automation hinzu. TRF ist der US-Betrieb der Torfresma Group.
+
+Die zehn neuen Systeme umfassen drei MEMCO-Palettierer mit maximal
+180 bis 300 Lagen pro Stunde, den kartesischen T-BOT von Odecopack,
+zwei SANMATSU-Palettierzellen, eine Sun-Tec-Klebezelle, zwei Varianten
+des Seibu Face Picker und das AGV-System Core GX. Leistungsdaten sind
+der jeweils dokumentierten Konfiguration zugeordnet.
+[Quellenbelege](../reports/competitor-batch-253-evidence.json)
+
+Der Katalog enthält 5.313 Modelle, davon 2.244 mit Primärquellen,
+und 2.054 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.291
+Warnungen. Der wiederholte Produktimport ergab keine neuen Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Für zehn Modellseiten und
+57 Firmenprofile wurden Canonicals, Quellenlinks und Indexierungsregeln
+geprüft. Die neuen Modelle und Firmen sind wechselseitig verlinkt.
