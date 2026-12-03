@@ -7188,3 +7188,27 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.547 Warnungen. Die drei zusätzlichen Warnungen betreffen
 unbelegte Einführungsjahre. Die drei Modellseiten und fünf
 Firmenprofile wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 274 · Finnland, Schweiz und USA · 2026-12-03
+
+Rollyy erhielt ein Firmenprofil und einen Eintrag für den autonomen
+Laderoboter. Im beschriebenen finnischen Pilotbetrieb fährt das
+System zum geparkten Fahrzeug. Der Fahrer schließt ein Typ-2-Kabel an.
+Probot verantwortet die mobile Basis, Rollyy die Ladetechnik.
+Ladeleistung und breiter Vertriebsstart bleiben offen. Marflow
+bestätigte den eigenen Entwicklungsbereich für chirurgische Robotik.
+Ein Modellname und der Zulassungsstand bleiben offen.
+
+Das Umweltvermessungssystem von Robotics 88 wurde als Forschungsprojekt
+erfasst. Die Förderunterlagen unterscheiden den Machbarkeitsnachweis
+zur Vegetationsfeuchtemessung von späteren Projektzielen zur Vermessung
+der Baumkronen. Der Marktstatus und ein kommerzieller Modellname sind
+offen.
+[Quellenbelege](../reports/competitor-batch-274-evidence.json)
+
+Der Katalog enthält 2.436 Firmenprofile und 5.588 Modelle, davon
+2.521 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.549 Warnungen. Die zwei zusätzlichen Warnungen betreffen
+unbelegte Einführungsjahre. Die zwei Modellseiten und vier
+Firmenprofile wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
