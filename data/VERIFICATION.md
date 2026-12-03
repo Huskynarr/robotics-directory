@@ -6834,3 +6834,31 @@ keine neuen Zeilen. Alle 828 Unit-Tests waren erfolgreich. Für zehn
 Modellseiten und 16 Firmenprofile wurden Abrufbarkeit, Canonicals,
 Quellenlinks und Indexierungsregeln geprüft. Die neuen Modelle und
 ihr Firmenprofil sind wechselseitig verlinkt.
+
+## Batch 261 · AER, Thailand und USA · 2026-12-03
+
+Zehn weitere AER-Mitglieder wurden geprüft. Neun erhielten ein
+Firmenprofil. Dynamica BI Sistemes ist anhand des spanischen
+Handelsregisters als angrenzender Softwareanbieter dokumentiert.
+141 der 186 AER-Einträge sind zugeordnet, 32 angrenzend und
+13 offen. ReeR Safety und Sentinel Vision werden mit italienischer
+beziehungsweise portugiesischer Herkunft und belegter Präsenz
+im spanischen Markt geführt.
+
+Der Katalog enthält jetzt sieben Modelle von Binarial, sieben
+Betondrucksysteme von Cosmos 3D und zwei FACoBOT-Modelle von
+Lertvilai aus Thailand. Die drei COSMOS-Y-Varianten sind über
+ihre Schienenlängen unterscheidbar. Binarial dokumentiert TROO+
+und TROO+ HC in der Testphase und kündigt BREO für 2027 an.
+Ambrose Packaging aus Kansas kam mit einem belegten
+Palettierprojekt in Nebraska hinzu.
+[Quellenbelege](../reports/competitor-batch-261-evidence.json)
+
+Der Katalog enthält 2.274 Firmenprofile und 5.403 Modelle, davon
+2.334 mit Primärquellen. Alle 828 Unit-Tests waren erfolgreich.
+Der Daten-Audit ergab 0 Fehler und 2.380 Warnungen. Bei den 16
+neuen Modellen fehlt ein bestätigtes Einführungsjahr. Der
+Wiederholungsimport erzeugte keine neuen Zeilen. Für die 16
+Modellseiten und elf Firmenprofile wurden Abrufbarkeit,
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+Die Modelle sind mit ihren Firmenprofilen wechselseitig verlinkt.
