@@ -6210,3 +6210,33 @@ Modelle, 1.884 Modelle mit Primärquellen, 0 Fehler und 1.951 Warnungen.
 Alle 828 Unit-Tests und die lokalen Prüfungen von 65 Modellseiten und
 13 Firmenprofilen bestanden. Der wiederholte Produktimport ergab keine
 neuen Zeilen.
+
+## Batch 239 · Japan, EMEA und USA · 2026-12-03
+
+18 Modelle und sechs zusätzliche Firmenprofile sind erfasst. Panasonic
+Connect liefert modellgenaue Traglasten, maximale Reichweiten und
+Wiederholgenauigkeiten für zehn TS-, TM-, TL- und LA-Manipulatoren.
+Genetec ist als Anbieter von Fertigungs- und Offline-Programmiersoftware
+belegt.
+
+Alle zehn VDMA-Einträge auf Seite neun sind zugeordnet. OnRobot, PIA
+Automation und Pilz dokumentieren ihre jeweiligen regionalen
+Gesellschaften. Die VDMA-Gesellschaft Panasonic Industry Europe erhielt
+ein eigenes Profil. Panasonic Connect Europe ist dem Robotikprofil von
+Panasonic Connect zugeordnet. Drei Näh- und Verbundstoffzellen gehören
+zur seit Februar 2025 eigenständigen KSL Joining Technology. Für den
+Pilz PRBT belegt die Quelle sechs Achsen und 6 kg Traglast. Die aktuelle
+Bestellbarkeit bleibt offen. Der frühere Webauftritt von project
+Automation & Engineering liefert keine Firmenseite. Die veröffentlichten
+Geschäftsbedingungen führen die Gesellschaft als Mitglied der Gruppe.
+
+Für die USA sind drei Roboter-Packplattformen und eine Palettierfamilie
+von Delkor Systems belegt. Bei LSP hängt der dokumentierte Durchsatz
+von der Bestückung und Handhabungsaufgabe ab.
+
+Der [Quellenbeleg](../reports/competitor-batch-239-evidence.json) führt
+14 Firmenzuordnungen und 38 Primärquellen. Der Daten-Audit ergab 4.976
+Modelle, davon 1.902 mit Primärquellen, 0 Fehler und 1.969 Warnungen.
+Alle 828 Unit-Tests und die lokalen Prüfungen von 18 Modellseiten und
+zehn Firmenprofilen bestanden. Der wiederholte Produktimport ergab
+keine neuen Zeilen.
