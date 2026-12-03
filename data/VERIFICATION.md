@@ -7887,3 +7887,32 @@ davon 2.879 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.873 Warnungen. Der Seitentest prüfte neun Modellseiten, neun
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 302 · Odense Robotics, Dänemark, Norwegen, Schweden, USA und Südostasien · 2026-12-03
+
+Seite 20 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 240 von 456 Einträgen. Zehn Firmenprofile und sieben Systeme
+kamen hinzu. Für Leif Robotics bleiben Unternehmensrolle und
+Produktangebot offen.
+
+LT Automation nennt für die LabEntry-Basiskonfiguration bis zu
+80 Transportboxen und 800 Proben pro Stunde und dokumentiert Einsätze
+in Malmö und Lund. Life Science Robotics listet für ROBERT drei
+Mobilisierungsmodi und bis zu 165 kg Patientengewicht. BMEC führt
+ROBERT für Singapur, Malaysia, Thailand und Brunei. Für LSR ARUS sind
+zwei Baugrößen und die Listung im Voluson Solution Store belegt. Der
+US-Vertriebsstatus der beiden Systeme bleibt offen.
+
+Marel Salmon A/S ist im bestehenden JBT-Marel-Profil dokumentiert.
+RoboBatcher Flex, Thermoformer und Box sowie RoboPacker haben eigene
+Modellseiten. JBT Marel nennt für den Thermoformer bis zu 120
+Lachsstücke pro Minute und dokumentiert seinen Einsatz bei INKA in
+Norwegen. Für RoboPacker nennt der Hersteller in der Lachsanwendung
+bis zu 120 Stücke und 80 Schalen pro Minute.
+[Quellenbelege](../reports/competitor-batch-302-evidence.json)
+
+Der Katalog enthält 2.631 Firmenprofile und 5.937 Modelle und Systeme,
+davon 2.886 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.880 Warnungen. Der Seitentest prüfte sieben Modellseiten, elf
+Firmenprofile und zwölf Mitgliedereinträge.
