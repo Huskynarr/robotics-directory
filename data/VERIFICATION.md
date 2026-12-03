@@ -6705,3 +6705,32 @@ erfolgreich. Für fünf Modellseiten und 45 Firmenprofile wurden
 Abrufbarkeit, Canonicals, Quellenlinks und Indexierungsregeln geprüft.
 Die neuen Modelle und Firmen sind wechselseitig verlinkt. Der
 wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 256 · Spanien, Italien, Taiwan, Südkorea und USA · 2026-12-03
+
+Die Mitgliederliste von AER Automation umfasst im erfassten Stand
+186 Einträge. Von 63 einzeln geprüften Mitgliedern wurden 47 als neue
+Firmenprofile erfasst und fünf vorhandenen Profilen zugeordnet. Drei
+sind als angrenzend dokumentiert. Bei acht geprüften Einträgen sind
+Identität oder konkretes Robotikangebot weiter offen. Einschließlich
+der ungeprüften Einträge bleiben 131 offen. Die Hersteller Gimatic,
+Pramac mit Lifter Mobile Robotics und Oppent werden mit italienischer
+Herkunft und belegter Präsenz auf dem spanischen Markt erfasst.
+
+Außerdem wurden Chi Feng Technology Automation und Taiwan Benefit
+Company in Taiwan, Mobilio in Südkorea und ACRO Automation Systems in
+den USA ergänzt. Die 24 neuen Modelle umfassen Varianten von Kivnon
+und Synersight, zwei ECART-Modelle von Oppent, den EvoConstructor von
+EVOCONS sowie die Palettierer RPC und RPB von Taiwan Benefit Company.
+Bei Kivnon und Synersight sind Trag- und Schlepplasten als solche
+gekennzeichnet. Bei RPC und RPB gilt die veröffentlichte Durchsatzspanne
+für die Produktfamilie. [Quellenbelege](../reports/competitor-batch-256-evidence.json)
+
+Der Katalog enthält 5.356 Modelle, davon 2.287 mit Primärquellen,
+und 2.197 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.333
+Warnungen. Bei den 24 neuen Modellen ist das Einführungsjahr im
+verwendeten Quellenstand unbelegt. Der wiederholte Produktimport
+ergab keine neuen Zeilen. Alle 828 Unit-Tests waren erfolgreich.
+Für 24 Modellseiten und 56 Firmenprofile wurden Abrufbarkeit,
+Canonicals, Quellenlinks und Indexierungsregeln geprüft. Die neuen
+Modelle und ihre Firmenprofile sind wechselseitig verlinkt.
