@@ -6303,3 +6303,35 @@ Der [Quellenbeleg](../reports/competitor-batch-241-evidence.json) führt
 Warnungen. Der wiederholte Produktimport ergab keine neuen Zeilen.
 Alle 828 Unit-Tests und die lokalen Prüfungen von 44 Modellseiten
 und zehn Firmenprofilen bestanden.
+
+## Batch 242 · Japan, EMEA und USA · 2026-12-03
+
+32 Modelle und acht zusätzliche Firmenprofile sind erfasst. Alle zehn
+VDMA-Einträge auf Seite zwölf sind zugeordnet. Die beiden TGW-Einträge
+verweisen auf das Gruppenprofil. Die Rohrdorfer TGW Robotics GmbH ist
+als spezialisierte Gesellschaft belegt. Teradyne Robotics (Germany)
+hat ein eigenes Profil für den regionalen Auftritt von Universal
+Robots. Die Roboter bleiben unter ihren Produktmarken auffindbar.
+
+Vier kartesische SAM-C-Modelle sind mit den Tabellen des Herstellers
+erfasst. Beim SAM-C20 gelten 15 oder 20 kg je nach Drehachsen.
+Zusätzlich sind der Stingray-Lagershuttle von TGW, fünf TMA-Systeme,
+die Biegezelle t bend ROBOLINE und acht TRAPO-Systeme belegt. Beim
+TRAPO TWS 1200 gilt die Traglast für die Palettenausführung. Beim
+TLS 3600 ist sie die Summe der drei gleichzeitig bewegten Paletten.
+
+Für Japan sind elf Sailor-Entnahmeroboter aus den Baureihen sigma5
+und sigmaA mit den jeweils ausgewiesenen Traglasten und der
+Positionierwiederholgenauigkeit erfasst. Die Traglasten gelten beim
+Standardhub mit der im Datenblatt genannten Dreheinheit und
+schließen den Greifer ein. Für die USA sind zwei historische
+Brenton-Palettierzellen mit ihren Vorstellungsjahren dokumentiert.
+Die heutige Verfügbarkeit unter den damaligen Namen ist offen.
+
+Der [Quellenbeleg](../reports/competitor-batch-242-evidence.json)
+enthält zwölf Firmenzuordnungen und 56 Primärquellen. Der Daten-Audit
+ergab 5.075 Modelle, davon 2.001 mit Primärquellen, 0 Fehler und
+2.060 Warnungen. Der wiederholte Produktimport ergab keine neuen
+Zeilen.
+Alle 828 Unit-Tests sowie die lokalen Prüfungen von 32 Modellseiten
+und elf Firmenprofilen bestanden.

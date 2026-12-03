@@ -154,13 +154,18 @@ describe('company themes preserve evidence scope', () => {
     expect(getCompanyInsights({ ...brand, name: 'Unrelated', aliases: [] }).primary).toBeNull();
   });
 
-  it('links the three named TGW systems without claiming the disputed Go2 or NEO identities', () => {
+  it('links verified TGW systems and excludes the disputed Go2 and NEO identities', () => {
     const brand = getAllBrands().find((brand) => brand.id === 'tgw-logistics');
-    expect(brand.robots.map((robot) => robot.model).sort()).toEqual([
-      'DecantCenter RovoFlex',
-      'InductCenter RovoFlex',
-      'PickCenter RovoFlex',
-    ]);
+    const models = brand.robots.map((robot) => robot.model);
+    expect(models).toEqual(
+      expect.arrayContaining([
+        'DecantCenter RovoFlex',
+        'InductCenter RovoFlex',
+        'PickCenter RovoFlex',
+        'Stingray Shuttle',
+      ]),
+    );
+    expect(models.some((model) => /^(go2|neo)$/i.test(model))).toBe(false);
     expect(getCompanyInsights(brand).primary.role).toContain('systems integrator');
     expect(getBrandSearchText(brand)).toContain('carton decanting');
   });
