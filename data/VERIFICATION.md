@@ -6999,3 +6999,30 @@ Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab
 die Katalogfelder für Einführungsjahre der neuen Systeme. Vier
 Modellseiten und 14 Firmenprofile wurden auf Canonicals, Quellenlinks
 und Indexierungsregeln geprüft.
+
+## Batch 267 · Robotics Society in Finland · 2026-12-03
+
+Alle 61 Fördermitglieder der öffentlichen Verbandsliste wurden
+abgeglichen. 22 erhielten neue Profile, 14 wurden bestehenden Profilen
+zugeordnet, und Vacon ist über die belegte Fusion mit Danfoss Drives
+erfasst. Für die übrigen 24 Einträge dokumentiert der Bericht unter
+anderem Hochschulen, Anwender und Zulieferer. Die aktuelle Robotikrolle
+von Deltatron bleibt offen. Der finnische Anbieter K.Hartwall wurde
+zusätzlich über die Kooperation mit Avertas Robotics aufgenommen.
+
+16 neue Systeme sind mit Primärquellen belegt. Darunter sind die
+Arm-Kits von MAKIINA, Orfers PalletCell-Varianten und Robotersysteme
+von Pemamek, Cimcorp, Fastems, K.Hartwall und Beckhoff. Bei Skytrack
+beziehen sich die 2.000 kg auf den Werkstückpositionierer. Für den
+A-MATE FreeLift sind die abweichenden Angaben zur Hubhöhe mit ihren
+Quellen dokumentiert. Das deutsche ATRO-System ist mit seiner
+finnischen Marktpräsenz erfasst.
+[Quellenbelege](../reports/competitor-batch-267-evidence.json)
+
+Der Katalog enthält 2.342 Firmenprofile und 5.467 Modelle, davon
+2.400 mit Primärquellen. Der Wiederholungsimport ergänzte keine
+Zeilen. Der Daten-Audit ergab 0 Fehler und 2.440 Warnungen.
+Die 13 zusätzlichen Warnungen betreffen unbelegte Einführungsjahre.
+Alle 828 Unit-Tests waren erfolgreich. Die 16 neuen Modellseiten und
+37 Firmenprofile wurden auf Canonicals, Quellenlinks und
+Indexierungsregeln geprüft.
