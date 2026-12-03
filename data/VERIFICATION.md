@@ -7524,3 +7524,27 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.670 Warnungen, davon zehn neue für unbelegte Einführungsjahre. Elf
 Modellseiten und acht Firmenprofile wurden auf Canonicals, Quellenlinks
 und Indexierungsregeln geprüft.
+
+## Batch 287 · Odense Robotics, Dänemark und Indien · 2026-12-03
+
+Die fünfte und sechste Seite des dänischen Verbandsverzeichnisses
+umfassten 24 Mitgliedseinträge. Insgesamt sind 72 von 456 abgeglichen.
+Neun Anbieter erhielten ein Profil. Die Techmatic-Mitgliedschaft ist
+mit dem Profil des neuen Eigentümers NIKODAN verknüpft. Für Theta Optical
+Solutions bleibt die aktuelle Tätigkeit offen.
+
+Sechs Systeme sind mit Primärquellen dokumentiert. TRECO spezifiziert
+für Solitaire Robot bis zu 5.000 Postsendungen pro Stunde und belegt
+Installationen in Finnland. Beim J1600 gelten 1.600 mm Hub für den
+manuellen Betrieb und Bodenhöhe für die autonome Ablage. Das
+Datenblatt ist vorläufig. Weitere Einträge belegen Techvolvers
+Kalibrierzelle, zwei Technicon-Zuführsysteme und den TCS AMR des
+indischen Anbieters Tata Consultancy Services.
+[Quellenbelege](../reports/competitor-batch-287-evidence.json)
+
+Der Katalog enthält 2.513 Firmenprofile und 5.724 Modelle und Systeme,
+davon 2.658 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.674 Warnungen, davon vier neue für unbelegte Einführungsjahre.
+Sechs Modellseiten und neun Firmenprofile wurden auf Canonicals,
+Quellenlinks und Indexierungsregeln geprüft.
