@@ -4,6 +4,7 @@ import { getCompanyDirectoryProducts } from './company-product-mentions.js';
 
 const read = (name) => JSON.parse(fs.readFileSync(`data/competitors/${name}.json`, 'utf8'));
 let inventories;
+let companyEvidence;
 
 export function validateCompanyEvidence(data) {
   if (!Array.isArray(data?.companies)) throw new Error('Invalid company evidence');
@@ -47,20 +48,26 @@ export function validateCompanyEvidence(data) {
   return data;
 }
 
+export function getCompanyEvidence(brand) {
+  companyEvidence ||= new Map(
+    validateCompanyEvidence(read('company-evidence')).companies.map((company) => [
+      company.brandId,
+      company,
+    ]),
+  );
+  const company = companyEvidence.get(brand.id);
+  return company && [brand.name, ...(brand.aliases || [])].includes(company.name) ? company : null;
+}
+
 /** Server-side only: source snapshots are loaded once, never shipped as browser JSON. */
 export function getCompanyInsights(brand) {
   inventories ||= {
     robotics: read('roboticsdir'),
     buy: read('buyandrentrobots'),
-    evidence: validateCompanyEvidence(read('company-evidence')),
   };
-  const primary = inventories.evidence.companies.find(
-    (company) =>
-      company.brandId === brand.id && [brand.name, ...(brand.aliases || [])].includes(company.name),
-  );
   return {
     ...buildCompanyInsights(brand, inventories.robotics, inventories.buy),
-    primary: primary || null,
+    primary: getCompanyEvidence(brand),
     directoryProducts: getCompanyDirectoryProducts(brand, inventories.buy),
   };
 }

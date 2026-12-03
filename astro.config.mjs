@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
-import { getAllBrands } from './src/data/brands.js';
+import { getAllBrands, isBrandIndexable } from './src/data/brands.js';
 import { ROBOT_ID_ALIASES } from './src/data/robot-id-aliases.js';
 
-const sourceOnlyBrandPaths = new Set(
+const nonIndexableBrandPaths = new Set(
   getAllBrands()
-    .filter((brand) => brand.modelCount === 0)
+    .filter((brand) => !isBrandIndexable(brand))
     .map((brand) => `/brands/${brand.id}/`),
 );
 
@@ -26,7 +26,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
-        return !sourceOnlyBrandPaths.has(pathname) && pathname !== '/brands/gaussian-robotics/';
+        return !nonIndexableBrandPaths.has(pathname) && pathname !== '/brands/gaussian-robotics/';
       },
     }),
   ],

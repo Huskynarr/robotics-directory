@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { getAllRobots } from './robots.js';
 import { CATEGORY_LABELS } from './categories.js';
 import { slugify } from '../utils/format.js';
-import { getCompanyInsights } from './company-insights.js';
+import { getCompanyEvidence, getCompanyInsights } from './company-insights.js';
 
 const DIRECTORY_PATH = path.resolve('data/competitors/brands.json');
 const BRAND_FIELDS = [
@@ -198,6 +198,11 @@ let cachedBrands;
 export function getAllBrands() {
   cachedBrands ||= buildBrands(loadBrandDirectory(), getAllRobots().allRobots);
   return cachedBrands;
+}
+
+/** A reviewed company website, role and highlights can support a profile without models. */
+export function isBrandIndexable(brand) {
+  return brand.modelCount > 0 || Boolean(getCompanyEvidence(brand)?.website);
 }
 
 /** Exact CSV lookup; pass an existing brand list to reuse it while generating pages. */

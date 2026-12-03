@@ -6,7 +6,7 @@ import RobotCard from '../../components/RobotCard.astro';
 import FavoritesDrawer from '../../components/FavoritesDrawer.astro';
 import CatalogData from '../../components/CatalogData.astro';
 import CompareBar from '../../components/CompareBar.astro';
-import { getAllBrands } from '../../data/brands.js';
+import { getAllBrands, isBrandIndexable } from '../../data/brands.js';
 import { getCompanyInsights } from '../../data/company-insights.js';
 import { companyProductKindLabel } from '../../utils/company-product-mentions.js';
 import { CATEGORY_LABELS } from '../../data/categories.js';
@@ -19,17 +19,20 @@ export function getStaticPaths() {
 
 const { brand } = Astro.props;
 const insights = getCompanyInsights(brand);
-const description =
-  brand.modelCount > 0
-    ? `Browse ${brand.modelCount} catalog models from ${brand.name}, manufacturer website details and directory sources.`
-    : `${brand.name} company directory entry. No robot models are currently listed for this brand in our catalog.`;
+let description = `${brand.name} company directory entry. No robot models are currently listed for this brand in our catalog.`;
+if (insights.primary?.website) {
+  description = `${brand.name}: ${insights.primary.role}. Explore the company profile and reviewed sources.`;
+}
+if (brand.modelCount > 0) {
+  description = `Browse ${brand.modelCount} catalog models from ${brand.name}, manufacturer website details and directory sources.`;
+}
 ---
 
 <Base
   title={`${brand.name} – Brand Profile | ${SITE_NAME}`}
   description={description}
   canonical={`${SITE_URL}/brands/${brand.id}/`}
-  noindex={brand.modelCount === 0}
+  noindex={!isBrandIndexable(brand)}
 >
   <Header />
   <main id="main" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8 md:py-12">
