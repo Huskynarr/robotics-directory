@@ -8088,3 +8088,26 @@ davon 2.961 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.949 Warnungen. Der Seitentest prüfte drei Modellseiten, elf
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 309 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 27 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 324 von 456 Einträgen. Neun redaktionell belegte Firmenprofile
+und zwölf Systeme kamen hinzu. Für GoBe Telepresence Robot wurden die
+Herstellerdaten geprüft und das Modell unter kommerzieller Telepräsenz
+eingeordnet. Die Modell-URL bleibt erhalten.
+
+GMT Robotics dokumentiert sechs Systeme zur Bewehrungsfertigung,
+darunter Dwall ARCAS für Körbe bis 20 Tonnen. Gibotech belegt sechs
+Systeme, darunter GiboCobotFlex mit Omron TM12 bei Steeltec und GiboSort
+für Laborproben. Geoteam nennt DJI und ARGOSDYNE als Vertriebsmarken.
+HowToRobot führt das Beratungsgeschäft von Gain & Co weiter und
+dokumentiert die Zusammenarbeit mit Holman in den USA.
+[Quellenbelege](../reports/competitor-batch-309-evidence.json)
+
+Der Katalog enthält 2.688 Firmenprofile und 6.019 Modelle und Systeme,
+davon 2.974 mit Primärquellen. Der Import meldete bei erneuter Ausführung
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 2.961 Warnungen.
+Der Seitentest prüfte 13 Modellseiten, neun Firmenprofile und zwölf
+Mitgliedereinträge.
