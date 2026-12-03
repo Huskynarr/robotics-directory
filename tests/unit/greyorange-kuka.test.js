@@ -109,7 +109,10 @@ describe('KUKA named cobot variants and standard-only technical values', () => {
     }
   });
   it('does not turn arm reach, torque accuracy or optional tooling into size, linear speed or included hand', () => {
-    for (const r of robots.filter((r) => r.manufacturer === 'KUKA')) {
+    const lbrCobots = robots.filter(
+      (r) => r.manufacturer === 'KUKA' && /^LBR (iiwa|iisy)\b/.test(r.model),
+    );
+    for (const r of lbrCobots) {
       expect(r.size).toBe('');
       expect(r.speed).toBe('');
       expect(r.handType).toBe('');
@@ -122,7 +125,7 @@ describe('KUKA named cobot variants and standard-only technical values', () => {
   it('connects canonical company focuses to the verified model inventories', () => {
     for (const [id, count] of [
       ['greyorange', 4],
-      ['kuka', 20],
+      ['kuka', 26],
     ]) {
       const brand = getAllBrands().find((b) => b.id === id);
       expect(brand.robots).toHaveLength(count);

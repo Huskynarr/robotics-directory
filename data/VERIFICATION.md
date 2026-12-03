@@ -7916,3 +7916,34 @@ davon 2.886 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.880 Warnungen. Der Seitentest prüfte sieben Modellseiten, elf
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 303 · Odense Robotics, Dänemark, Schweiz, Deutschland, USA und Asien · 2026-12-03
+
+Seite 21 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 252 von 456 Einträgen. Sechs Firmenprofile und 14 Modelle und
+Systeme kamen hinzu. Für Larsen Robotics ist die Firmenidentität
+belegt. Ein aktuelles Produktangebot bleibt offen.
+
+Sechs KUKA-Transportplattformen wurden ergänzt. Die US-Produktseite
+listet vier Topload-Modelle. Der chinesische Herstellerkatalog
+unterscheidet KMP 400i, 600i, 600i-C und 600W. Beim bestehenden
+KMP 3000P sind für Bestellartikel 499525 370 mm Bauhöhe und 3.000 kg
+Nutzlast dokumentiert. Ein älterer Katalog nennt 263 mm und eine
+Erweiterungsoption auf 6.000 kg. Die genaue Zuordnung bleibt offen.
+
+Körber dokumentiert fünf aktuelle Layer-Picker-Konfigurationen.
+Für die historische Flex-R-Installation bei Kraft Heinz in Wigan
+sind bis zu 180 Lagen pro Stunde belegt. Ihre heutige Bestellbarkeit
+bleibt offen. Für Leicas BLK2FLY sind 10 Minuten Schwebeflug unter
+Idealbedingungen auf Meereshöhe und 13 Minuten auf 400 m im älteren
+Datenblatt dokumentiert. KUBO Coding AI ergänzt den bestehenden
+Starter Set mit einem blauen Roboter für die Klassen 6 bis 8. Der
+Preis für das Starter Set ist jetzt als Einstiegspreis ausgewiesen.
+[Quellenbelege](../reports/competitor-batch-303-evidence.json)
+
+Der Katalog enthält 2.637 Firmenprofile und 5.951 Modelle und Systeme,
+davon 2.901 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Die Prüfung für KUKA-Roboterarme
+erfasst die vorgesehenen LBR-Modelle. Der Daten-Audit ergab 0 Fehler
+und 2.894 Warnungen. Der Seitentest prüfte 17 Modellseiten, neun
+Firmenprofile und zwölf Mitgliedereinträge.
