@@ -6734,3 +6734,31 @@ ergab keine neuen Zeilen. Alle 828 Unit-Tests waren erfolgreich.
 Für 24 Modellseiten und 56 Firmenprofile wurden Abrufbarkeit,
 Canonicals, Quellenlinks und Indexierungsregeln geprüft. Die neuen
 Modelle und ihre Firmenprofile sind wechselseitig verlinkt.
+
+## Batch 257 · AER-Abgleich, Taiwan und USA · 2026-12-03
+
+57 weitere AER-Einträge wurden geprüft. 18 erhielten ein neues
+Firmenprofil, 18 wurden vorhandenen Profilen zugeordnet und 21 sind
+als angrenzend dokumentiert. Insgesamt sind 88 der 186 Einträge
+zugeordnet, 24 angrenzend und 74 offen. Für Imecnor und RAAS belegen
+Verbands- und Projektquellen die Robotiktätigkeit. Ein aktives
+Firmenportfolio war bei diesen beiden Einträgen nicht verifizierbar.
+
+Außerhalb der AER-Liste kamen Sigma Robotics aus Taiwan und Brew City
+Robotics aus Wisconsin hinzu. Sigma entwickelt die Anwendungssoftware
+für die japanische Kachaka-Plattform von Preferred Robotics. Die
+vorhandenen Profile von DEVELOP und Carter Robotics erhielten weitere
+Branchenbelege. Die neun neuen Modelle sind vier Largoiko-Zellen für
+Druckweiterverarbeitung und fünf OmniClean-Schleifzellen von Lincoln
+Electric. Die Lastangaben von OmniClean beziehen sich auf die
+Werkstückpositionierer. [Quellenbelege](../reports/competitor-batch-257-evidence.json)
+
+Der Katalog enthält 5.365 Modelle, davon 2.296 mit Primärquellen,
+und 2.217 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.342
+Warnungen. Bei den neun neuen Modellen ist das Einführungsjahr im
+verwendeten Quellenstand unbelegt. Der wiederholte Produktimport
+ergab keine neuen Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Für neun Modellseiten und
+41 Firmenprofile wurden Abrufbarkeit, Canonicals, Quellenlinks und
+Indexierungsregeln geprüft. Die neuen Modelle und ihre Firmenprofile
+sind wechselseitig verlinkt.
