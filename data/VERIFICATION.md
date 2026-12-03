@@ -7751,3 +7751,22 @@ davon 2.849 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.845 Warnungen. Elf Modellseiten und fünf Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 296 · Odense Robotics, Dänemark und USA · 2026-12-03
+
+Seite 14 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 168 von 456 Einträgen. Sieben Firmenprofile und das Automatic
+Roll Storage System (ARSS) von Qubiqa kamen hinzu. Qubiqa belegt
+rund 2.000 Rollen auf 60 m² für die gemeinsame Installation mit
+Nepata in Trier. Die aktuelle Verfügbarkeit des historischen
+LayerPicker Flex-R bleibt offen. Der Quellenbericht dokumentiert
+das 2022 angekündigte US-Serviceabkommen mit Concept Industrial
+Systems sowie die dänischen Partnerbelege für Aethon und KEENON.
+Für Polybot bleibt eine Quellenlücke.
+[Quellenbelege](../reports/competitor-batch-296-evidence.json)
+
+Der Katalog enthält 2.588 Firmenprofile und 5.903 Modelle und Systeme,
+davon 2.850 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.846 Warnungen. Eine Modellseite und neun Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
