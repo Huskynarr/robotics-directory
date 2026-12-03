@@ -7840,3 +7840,27 @@ davon 2.875 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.869 Warnungen. Elf Modellseiten und zwölf Firmenprofile wurden
 auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 300 · Odense Robotics, Dänemark, Schweiz, USA und Südkorea · 2026-12-03
+
+Seite 18 des Odense-Verzeichnisses ist abgeglichen. Die ersten 216
+von 456 Mitgliedereinträgen sind über ihre Mitglieds-URLs belegt.
+Zwölf Firmenprofile und das Modell Eiger kamen hinzu. Das bestehende
+Profil von Murrelektronik belegt jetzt auch das Verkaufsbüro in Aalborg.
+Der Geschäftsbericht von MRR Produktion dokumentiert den Übergang
+zur Vermögensverwaltung. NanoPing ist die Marke von Steinwurf ApS.
+
+RigiTech nennt für die Eiger bis zu 3 kg Fracht und 15 Liter Volumen.
+Das Datenblatt von August 2023 nennt für den einfachen Flug 100 km
+ohne Fracht und 80 km bei 3 kg. Holo dokumentiert den abgeschlossenen
+HealthDrone-Pilotversuch in Dänemark. Die Upstate Medical University
+belegt einen Eiger-Test in New York. Skyports Drone Services meldete
+2023 den Projektstart in Yeosu. Abschluss und heutige Verfügbarkeit
+des südkoreanischen Angebots bleiben offen.
+[Quellenbelege](../reports/competitor-batch-300-evidence.json)
+
+Der Katalog enthält 2.613 Firmenprofile und 5.927 Modelle und Systeme,
+davon 2.876 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.870 Warnungen. Die Eiger-Modellseite und 13 Firmenprofile wurden
+auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
