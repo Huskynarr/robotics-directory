@@ -8365,3 +8365,30 @@ Komponenten, davon 3.108 mit Primärquellen. Der Import-Dry-Run ergab
 0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
 ergab 0 Fehler und 3.091 Warnungen. Der Seitentest prüfte elf
 Produktseiten und 13 Firmenprofile.
+
+## Batch 322 · A3-Robotikfilter und AGILOX · 2026-12-03
+
+Alle 25 Firmen der ersten Seite des A3-Robotikfilters sind
+Firmenprofilen zugeordnet. 14 Bewertungen stammen aus den Batches
+320 und 321. Elf weitere Firmen wurden in diesem Batch geprüft.
+Der Filter führte beim Abruf 927 Mitglieder.
+
+Sechs Firmenprofile kamen hinzu. Für fünf bestehende Profile wurden
+weitere Hersteller- oder Standortbelege erfasst. Dazu gehören die
+AGILOX-Zentrale in Österreich, der US-Standort in Alpharetta und Vertrieb
+und Service in Shanghai. Der angekündigte Übernahmevertrag von Rockwell
+ist mit Datum dokumentiert. Bei AgRobotics sind Standort und Tätigkeitsfeld
+belegt. Die Produktnamen bleiben offen.
+
+Die vorhandenen AGILOX-Modelle ONE, OCF, ODM und OFL erhielten
+Herstellerbelege. Bei ONE sind Hubhöhe und EPAL-Stationshöhe
+getrennt erfasst. Die ODM-Familie behält ihre bestehende URL und
+unterscheidet die Varianten 600 und 800. Der BCO Box Carrier kam als
+Aufsatz für ein kompatibles ONE-Fahrzeug hinzu.
+[Quellenbelege](../reports/competitor-batch-322-evidence.json)
+
+Der Katalog enthält 2.799 Firmenprofile und 6.154 Modelle, Systeme und
+Komponenten, davon 3.113 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.092 Warnungen. Der Seitentest prüfte fünf
+Produktseiten und elf Firmenprofile.
