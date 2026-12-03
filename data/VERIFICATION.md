@@ -7726,3 +7726,28 @@ davon 2.839 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.835 Warnungen. 20 Modellseiten und neun Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 295 · Odense Robotics, Dänemark und USA · 2026-12-03
+
+Seite 13 des Odense-Verzeichnisses ist abgeglichen. Die ersten
+156 von 456 Einträgen sind über ihre Mitglieds-URLs vollständig
+und in der Reihenfolge des Snapshots erfasst. Vier Firmenprofile
+und zehn Modelle und Systeme kamen hinzu. Die beiden Einträge für
+REInvest Robotics führen zum selben Beratungs- und Beteiligungsunternehmen.
+
+Sechs ferngesteuerte Robot-Trolley-Modelle sind mit ihrer
+Anhängelast dokumentiert. Bei Atlas 25T und Titan 25T ist die
+hydraulische Hubkapazität separat angegeben. Die Schutzart und
+Anzahl der Not-Halt-Taster des Titan 25T bleiben offen.
+Robot Nordic ist mit dem SmartPack-Nordic-Integrationskit
+vertreten. Die RoboBend-Zellen sind mit den jeweils eingesetzten
+FANUC-Armen belegt. Bei XtendR sind RiACT und Phoenix Mecano als
+gemeinsame Entwickler erfasst. Für NOVAs vorhandenen VBP-20
+belegt das Datenblatt bis zu 20 Sackplatzierungen pro Minute.
+[Quellenbelege](../reports/competitor-batch-295-evidence.json)
+
+Der Katalog enthält 2.581 Firmenprofile und 5.902 Modelle und Systeme,
+davon 2.849 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.845 Warnungen. Elf Modellseiten und fünf Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
