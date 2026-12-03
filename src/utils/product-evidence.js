@@ -4,6 +4,7 @@ const labels = {
   developer: 'Developer source',
   integrator: 'Integration partner source',
   regulator: 'Regulatory authority source',
+  'event-organizer': 'Event organizer source',
 };
 
 export function isPrimaryProductSource(source) {

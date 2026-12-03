@@ -5999,3 +5999,22 @@ die geprüften Varianten, Firmen und VDMA-Zuordnungen. Der Daten-Audit
 ergab 4.687 Modelle, 0 Fehler und 1.695 Warnungen. Alle 828 Unit-Tests
 und 14 lokale Seitenprüfungen bestanden. Der wiederholte Produktimport
 ergab keine neuen Zeilen.
+
+## Batch 231 · Taiwan und EMEA-Vertrieb · 2026-12-03
+
+Zehn Modelle und zwei Institutsprofile ergänzt. Sechs D-Bot-Arme von Delta
+erhielten eigene Einträge mit Traglast, Reichweite, Wiederholgenauigkeit
+und Gehäuseschutz. Der bestehende D-Bot-Familieneintrag wurde aktualisiert.
+Für die Höchstgeschwindigkeit des DC30 weichen die Datenblätter voneinander
+ab. Die Angabe bleibt im Quellenbeleg offen. Die vorhandenen Delta- und
+HIWIN-Pfade wurden bei der Ergänzung der Herstellerprofile beibehalten.
+
+Hinzu kamen HIWIN RA605-710-GB, ITRIs Ah-Bang und Formosa INSPECTOR sowie
+der von MIRDC gezeigte SafeCare-Forschungsroboter. Der Beleg zum SafeCare
+kennzeichnet ITRI als Veranstalter der Vorführung.
+
+Der [Quellenbeleg](../reports/competitor-batch-231-evidence.json) führt
+die geprüften Varianten und vier TAIROA-Mitgliedsnummern. Der Daten-Audit
+ergab 4.697 Modelle, 0 Fehler und 1.703 Warnungen. Alle 828 Unit-Tests
+und acht lokale Seitenprüfungen bestanden. Der wiederholte Produktimport
+ergab keine neuen Zeilen.

@@ -5128,6 +5128,7 @@ const directoryLabels = {
   'compare.source.developer': 'Developer source',
   'compare.source.integrator': 'Integration partner source',
   'compare.source.regulator': 'Regulatory authority source',
+  'compare.source.event-organizer': 'Event organizer source',
   'sub.commercial.food-service': 'Cooking & Food Service',
   'sub.commercial.food-service.detail':
     'Robotic kitchens, cooking systems and beverage preparation',
@@ -5231,6 +5232,7 @@ Object.assign(translations.de, {
   'compare.source.developer': 'Entwicklerquelle',
   'compare.source.integrator': 'Quelle des Integrationspartners',
   'compare.source.regulator': 'Quelle der Aufsichtsbehörde',
+  'compare.source.event-organizer': 'Quelle des Veranstalters',
   'sub.commercial.food-service': 'Küche & Gastronomie',
   'sub.commercial.food-service.detail': 'Robotische Küchen, Kochsysteme und Getränkezubereitung',
   'spec.cookingCapacity': 'Kochkapazität je Charge',
