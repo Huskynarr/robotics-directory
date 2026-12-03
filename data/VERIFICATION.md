@@ -6650,3 +6650,31 @@ Warnungen. Der wiederholte Produktimport ergab keine neuen Zeilen.
 Alle 828 Unit-Tests waren erfolgreich. Für zehn Modellseiten und
 57 Firmenprofile wurden Canonicals, Quellenlinks und Indexierungsregeln
 geprüft. Die neuen Modelle und Firmen sind wechselseitig verlinkt.
+
+## Batch 254 · Japan, Türkei, Finnland und USA · 2026-12-03
+
+55 JARSIA-Mitglieder wurden erneut mit Verbandsprofilen und verfügbaren
+Firmenquellen abgeglichen. Davon wurden 39 als neue Firmenprofile erfasst
+und zwei den bestehenden Profilen für Mech-Mind und YOUIBOT zugeordnet.
+Zwölf sind als angrenzend dokumentiert. Bei PIS und Sankyo Shoji bleibt die
+konkrete Robotiktätigkeit zur Prüfung offen. Der Stand der Mitgliederliste
+liegt bei 271 zugeordneten, 19 angrenzenden und 52 offenen Einträgen von
+insgesamt 342.
+
+Außerhalb der Verbandsliste kamen neun Unternehmen hinzu, darunter
+Taisei Robotics, Robsen Robotics, KINE Robotics, Hamrick Packaging Systems
+und Axinova. Taisei Robotics ist eine eigene Gesellschaft innerhalb der
+Taisei-Electric-Gruppe. Axinova ist der US-Anbieter des V-PAL in der
+Velec Group. Die 14 neuen Modelle umfassen fünf IROCUBE-Zellen und
+-mobilroboter, zwei THK-Transportroboter und sieben Verpackungssysteme.
+Die Traglasten der Roboterarme sind als Armwerte gekennzeichnet.
+[Quellenbelege](../reports/competitor-batch-254-evidence.json)
+
+Der Katalog enthält 5.327 Modelle, davon 2.258 mit Primärquellen,
+und 2.102 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.305
+Warnungen. Bei den 14 neuen Modellen ist das Markteinführungsjahr
+unbelegt. Alle 828 Unit-Tests waren erfolgreich. Für 14 Modellseiten
+und 50 Firmenprofile wurden Abrufbarkeit, Canonicals, Quellenlinks
+und Indexierungsregeln geprüft. Die neuen Modelle und Firmen sind
+wechselseitig verlinkt. Der wiederholte Produktimport ergab keine
+neuen Zeilen.
