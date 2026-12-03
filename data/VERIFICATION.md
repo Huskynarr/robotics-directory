@@ -6789,3 +6789,21 @@ ergab keine neuen Zeilen. Alle 828 Unit-Tests waren erfolgreich.
 Für zwölf Modellseiten und 25 Firmenprofile wurden Abrufbarkeit,
 Canonicals, Quellenlinks und Indexierungsregeln geprüft. Die neuen
 Modelle und ihre Firmenprofile sind wechselseitig verlinkt.
+
+## Batch 259 · AER-Zulieferer und Integratoren · 2026-12-03
+
+Zwölf weitere AER-Mitglieder wurden geprüft. Neun erhielten ein
+Firmenprofil mit einem konkreten Robotikangebot. Drei sind als
+angrenzend dokumentiert. Die Ergänzungen umfassen Robotikverkabelung
+von LAPP, die siebte Roboterachse von HepcoMotion, Robotersicherheit
+von Schmersal, Bildverarbeitung von STEMMER IMAGING und wenglor
+sowie die Flottenintegration R-Bot von Sisteplant. QNX wird mit
+kanadischer Herkunft und belegter Präsenz in Spanien geführt.
+Insgesamt sind 118 der 186 AER-Einträge zugeordnet, 29 angrenzend
+und 39 offen. [Quellenbelege](../reports/competitor-batch-259-evidence.json)
+
+Der Katalog enthält 2.248 Firmenprofile und 5.377 Modelle, davon
+2.308 mit Primärquellen. Alle 828 Unit-Tests waren erfolgreich.
+Der Daten-Audit ergab 0 Fehler und 2.354 Warnungen. Für alle neun
+neuen Firmenprofile wurden Abrufbarkeit, Canonicals, Quellenlinks
+und Indexierungsregeln geprüft.
