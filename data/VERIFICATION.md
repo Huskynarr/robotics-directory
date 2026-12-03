@@ -6392,3 +6392,30 @@ umfasst 5.192 Modelle, davon 2.120 mit Primärquellen. Der Daten-Audit
 ergab 0 Fehler und 2.177 Warnungen. Alle 828 Unit-Tests, die Prüfungen
 der 44 Modellseiten und der 34 betroffenen Firmenprofile bestanden.
 Der wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 245 · JARSIA, Proxinnov, BARA und A3 · 2026-12-03
+
+29 Robotersysteme und zwölf Firmenprofile sind neu erfasst. Der
+[Quellenbeleg](../reports/competitor-batch-245-evidence.json) enthält
+36 Firmenprüfungen, die vollständigen erfassten Listen von JARSIA,
+Proxinnov und BARA sowie ihre Zuordnungsstände. Die Prüfung deckt 24 von
+342 JARSIA-Einträgen, zwei von 65 Proxinnov-Einträgen im Integratorenfilter
+und alle fünf BARA-Einträge ab. Bei A3 sind vier US-Profile einzeln belegt.
+Die Verbandsübersicht lieferte im direkten Abruf HTTP 403. Bei Valk
+Welding ist der französische Standort dem niederländischen Gruppenprofil
+zugeordnet.
+
+Japan ist um iCOM-Pakete für Palettierung, Schleifen und Schweißen
+ergänzt. Beim i Palletizer R nennt die Produktseite unterschiedliche
+Stapelhöhen in Übersicht und Spezifikation. Beide Angaben sind im
+Quellenbeleg dokumentiert. Meanwhile ist mit neun AMR-Konfigurationen
+erfasst. Beim XuP-Stacker bezeichnet die Traglast von 45 kg die Gesamtlast.
+Newtech liefert die veröffentlichten Raten für die beiden RoboPICK-Zellen.
+Bei APT MOD-PAL 80 und 140 beziehen sich 80 beziehungsweise 110 lb auf
+die Anwendungslast der Zelle.
+
+Der Katalog enthält 5.221 Modelle, davon 2.149 mit Primärquellen, und
+1.793 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.206 Warnungen.
+Alle 828 Unit-Tests sowie die lokalen Prüfungen von 29 Modellseiten und
+35 betroffenen Firmenprofilen bestanden. Der wiederholte Produktimport
+ergab keine neuen Zeilen.
