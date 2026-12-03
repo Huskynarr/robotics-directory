@@ -6064,3 +6064,29 @@ die Firmenzuordnungen und Modellquellen. Der Daten-Audit ergab 4.728
 Modelle, 0 Fehler und 1.734 Warnungen. Alle 828 Unit-Tests und die lokalen
 Prüfungen von 18 Modellseiten und neun Firmenprofilen bestanden. Der
 wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 234 · Japan, EMEA und USA · 2026-12-03
+
+24 Modelle und acht Firmenprofile ergänzt. Sieben Entnahmeroboter und
+Baugrößen wurden Yushin Company zugeordnet. Die HST-Datenblätter nennen
+konfigurationsabhängige Achshübe. Der Namenswechsel von Yushin Precision
+Equipment zu Yushin Company ist seit April 2025 belegt.
+
+Die zehn VDMA-Mitglieder auf Seite vier sind zugeordnet. Für den G4T4 AMC
+von GER4TECH sind Fahrzeug- und Armtraglast separat dokumentiert.
+HandlingTech nennt Lastobergrenzen für fünf konfigurierbare Zellplattformen.
+Bei GEA unterscheiden die aktuellen Produktquellen das Semi-Subway-Konzept
+des R9600, den Technikraum unter den Boxen des R9650 und die unabhängigen
+Melkmodule des DairyProQ-Karussells. GIM Robotics, H+E, HAHN und Hannweber
+erhielten Quellen für ihre Leistungen in Software, Integration oder
+Entwicklung.
+
+Für den US-Markt kamen sechs KPal-Systeme von Kaufman Engineered Systems
+hinzu. Roboterauswahl, Werkzeuge, Traglast und Takt sind projektabhängig.
+
+Der [Quellenbeleg](../reports/competitor-batch-234-evidence.json) führt
+Modellquellen und Firmenzuordnungen. Der Daten-Audit ergab 4.752 Modelle,
+1.677 Modelle mit Primärquellen, 0 Fehler und 1.758 Warnungen. Alle 828
+Unit-Tests und die lokalen Prüfungen von 24 Modellseiten und elf
+Firmenprofilen bestanden. Der wiederholte Produktimport ergab keine neuen
+Zeilen.
