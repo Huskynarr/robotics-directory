@@ -6972,3 +6972,30 @@ Die elf zusätzlichen Warnungen betreffen unbelegte Einführungsjahre.
 Der Wiederholungsimport ergänzte keine Zeilen. Alle zwölf neuen
 Modellseiten und 18 Firmenprofile wurden auf Abrufbarkeit,
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 266 · Swiss Robotics Association · 2026-12-03
+
+Alle 26 auf der Startseite des Verbands benannten juristischen
+Mitglieder wurden abgeglichen. Elf Firmen und Forschungsanbieter
+erhielten neue Profile. BlueBotics, CynLr und Hexagon Robotics
+wurden ihren bestehenden Profil-URLs zugeordnet. Zwölf Hochschulen,
+Forschungseinrichtungen und Anwender sind im Abgleich dokumentiert.
+Bei CynLr ist der Forschungsstandort Prilly belegt. Der Firmenursprung
+liegt in Bengaluru. Beim RAI Institute sind die Standorte in Cambridge
+und Zürich dokumentiert.
+
+Neu sind Pick8ships P8S Handling Robot 4.0 und der angekündigte
+X380 Picking Robot sowie das Forschungsfahrzeug Ultra Mobility Vehicle
+des RAI Institute. Hexagons AEON-Datenblatt nennt 15 kg kurzzeitige
+und 8 kg dauerhafte Nutzlast. Die aktuellen Quellen zu CynLrs CyNoid
+beschreiben unterschiedliche Armkonfigurationen. Die Modellzuordnung
+bleibt als offener Prüfpunkt dokumentiert.
+[Quellenbelege](../reports/competitor-batch-266-evidence.json)
+
+Der Katalog enthält 2.319 Firmenprofile und 5.451 Modelle, davon
+2.384 mit Primärquellen. Der Wiederholungsimport ergänzte keine
+Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab
+0 Fehler und 2.427 Warnungen. Die drei zusätzlichen Warnungen betreffen
+die Katalogfelder für Einführungsjahre der neuen Systeme. Vier
+Modellseiten und 14 Firmenprofile wurden auf Canonicals, Quellenlinks
+und Indexierungsregeln geprüft.
