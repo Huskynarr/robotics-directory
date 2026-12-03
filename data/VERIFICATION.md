@@ -7947,3 +7947,33 @@ Alle 828 Unit-Tests waren erfolgreich. Die Prüfung für KUKA-Roboterarme
 erfasst die vorgesehenen LBR-Modelle. Der Daten-Audit ergab 0 Fehler
 und 2.894 Warnungen. Der Seitentest prüfte 17 Modellseiten, neun
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 304 · Odense Robotics, Dänemark, Japan und USA · 2026-12-03
+
+Seite 22 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 264 von 456 Einträgen. Sechs Firmenprofile und 18 Modelle und
+Systeme kamen hinzu. Für vier vorhandene Kassow-Modelle wurden
+Herstellerbelege und die Reichweite ergänzt.
+
+Kassow dokumentiert KR1018, KR1240 und KR1824 sowie fünf gesonderte
+EDGE-Varianten. Für die EDGE-Arme sind die integrierte Steuerung,
+42 bis 58 V Gleichstrom und die jeweilige Wiederholgenauigkeit
+belegt. KSW Robots Japan listet fünf Standardmodelle. Kassow
+dokumentiert ein US-Vertriebs- und Supportteam. Die länderspezifische
+Verfügbarkeit der neuen Standardmodelle und EDGE-Varianten bleibt offen.
+
+KOBOTS führt vier Classic-Modelle und KOBOT X mit optionaler
+Xtend-Erweiterung. KOBOT X unterstützt Platten bis 1250 × 900 × 45 mm
+in der Grundkonfiguration und bis 1250 × 3050 × 45 mm mit Xtend,
+abhängig vom Material. Kjærgaard listet vier weitere Angebote für
+Verpackung und Palettierung. Kasparium dokumentiert ein modulares
+Lagersystem mit bis zu 350 kg Traglast pro Regal. Jorgensen
+Engineering belegt kundenspezifische Roboterzellen und eine
+US-Niederlassung in Texas.
+[Quellenbelege](../reports/competitor-batch-304-evidence.json)
+
+Der Katalog enthält 2.643 Firmenprofile und 5.969 Modelle und Systeme,
+davon 2.923 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.912 Warnungen. Der Seitentest prüfte 22 Modellseiten, neun
+Firmenprofile und zwölf Mitgliedereinträge.
