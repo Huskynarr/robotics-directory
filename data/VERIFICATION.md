@@ -6862,3 +6862,31 @@ Wiederholungsimport erzeugte keine neuen Zeilen. Für die 16
 Modellseiten und elf Firmenprofile wurden Abrufbarkeit,
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
 Die Modelle sind mit ihren Firmenprofilen wechselseitig verlinkt.
+
+## Batch 262 · AER, Thailand und USA · 2026-12-03
+
+Die 13 verbliebenen Einträge des AER-Verzeichnisses wurden erneut
+geprüft. Drei erhielten Firmenprofile. Vier wurden als angrenzend
+dokumentiert. Sechs benötigen weiter einen Beleg für ihre
+Firmenidentität oder ihr Robotikangebot. Von 186 Einträgen sind
+144 zugeordnet und 36 angrenzend. Garmo Instruments hat anhand
+seines GarLine-Portfolios ein eigenes Profil. Die eindeutige
+Zuordnung zum AER-Eintrag GARMO steht aus.
+
+Neu sind fünf Modelle. JLP TECH dokumentiert BOWL BOT und
+BEER BOT als Prototypen. Fullstack Robotics aus Thailand führt
+den Förderband-AMR FULL-CON-R50 und den Schwerlast-AGV
+FULL-AGV-R100. Beim R100 ist die Traglast im geprüften Material
+offen. Der PALit von Automated Design Corp. aus Illinois
+ist eine versetzbare Palettierzelle mit einem bis drei
+Palettenplätzen. [Quellenbelege](../reports/competitor-batch-262-evidence.json)
+
+Der Katalog enthält 2.280 Firmenprofile und 5.408 Modelle.
+2.339 Modelle haben Primärquellen. Alle 828 Unit-Tests waren
+erfolgreich. Der Daten-Audit ergab 0 Fehler und 2.385 Warnungen.
+Bei den fünf neuen Modellen ist das Einführungsjahr im
+verwendeten Quellenstand unbelegt. Der Wiederholungsimport
+ergänzte keine Zeilen. Fünf Modellseiten und sechs Firmenprofile
+wurden auf Abrufbarkeit, Canonicals, Quellenlinks und
+Indexierungsregeln geprüft. Die Modelle sind mit ihren
+Firmenprofilen wechselseitig verlinkt.
