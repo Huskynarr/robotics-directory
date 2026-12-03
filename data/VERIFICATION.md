@@ -7450,3 +7450,28 @@ Einführungsjahre der i4-Modelle. Neun Modellseiten und sieben Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
 Die Firmenwebsite von PPTC erschien im Suchindex. Der direkte Abruf
 scheiterte an der Zertifikatsprüfung.
+
+## Batch 284 · AutomationSG, Asien, EMEA und USA · 2026-12-03
+
+Die siebte Seite umfasste 25 Mitgliedseinträge. Insgesamt sind 173 von
+206 abgeglichen. Der Abgleich ergänzte acht Firmenprofile. Dazu zählen
+SESTO Robotics und SIIX-AGT MedTech aus Singapur sowie RoviSys mit Sitz
+in Ohio und einem Standort in Singapur.
+
+23 Modelle und Systeme erhielten eigene Katalogeinträge. SESTO stellte
+die mobilen Plattformen MP300 und MP400, den Gabelstapler MF300DM und
+zwei anwendungsspezifische Magnus-Systeme vor. SIIX-AGT dokumentiert
+SCARA-Arme, mobile Plattformen und das Bettenantriebssystem EPUSH. Beim
+Mark-2 bleibt der vertikale Hub wegen widersprüchlicher Herstellerangaben
+offen. Die Nutzlast der benannten iCube- und eCube-Varianten folgt deren
+Modellliste. OMRONs eCobra-Serie ist mit drei Bauformen und regionalen
+Auslaufterminen erfasst. Ranpaks Pad’it! platziert Verpackungspolster
+mit einem Roboterarm. Der Hersteller nennt bis zu 15 Kartons pro Minute.
+[Quellenbelege](../reports/competitor-batch-284-evidence.json)
+
+Der Katalog enthält 2.494 Firmenprofile und 5.703 Modelle und Systeme,
+davon 2.637 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.656 Warnungen, davon 22 neue für unbelegte Einführungsjahre. 23
+Modellseiten und 13 Firmenprofile wurden auf Canonicals, Quellenlinks
+und Indexierungsregeln geprüft.
