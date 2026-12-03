@@ -7623,3 +7623,30 @@ davon 2.686 mit Primärquellen. Ein weiterer Import ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.700 Warnungen. Sechs Modellseiten und zwölf Firmenprofile wurden
 auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 291 · All India Robotics Association, Indien · 2026-12-03
+
+Die ersten 20 von 59 als Unternehmen geführten Einträgen des
+AIRA-Verzeichnisses sind abgeglichen. Der Snapshot umfasst insgesamt
+128 Organisationen. Zwölf Firmenprofile kamen hinzu. Die Quellen
+belegen die indischen Aktivitäten von ABB Robotics, Addverb, CynLr
+und FANUC. Bei AshtaTech und Bot Axis bleibt die im Verzeichnis
+beschriebene Produktpalette offen.
+
+44 Modelle und Systeme kamen hinzu, darunter die i+ Lite- und
+i+ Duo-Konfigurationen von ACE Robotics, die Palettenroboter von
+ANSCER und die MoRo-A-Modelle von DiFACTO. Zwei vorhandene Modelle
+erhielten neue Primärquellen. Ati Motors ist unter dem aktuellen
+Namen Ati Robotics auffindbar. Die bestehende Sherpa-Mecha-URL
+bleibt gültig. Für Sherpa 10K dokumentiert das aktuelle Datenblatt
+eine Anhängelast von 4.600 kg. Der AIRA-Eintrag für ANSCER ist mit
+dem bestehenden Firmenprofil und den Standorten in Bengaluru und
+Plano verknüpft.
+[Quellenbelege](../reports/competitor-batch-291-evidence.json)
+
+Der Katalog enthält 2.545 Firmenprofile und 5.795 Modelle und Systeme,
+davon 2.732 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.742 Warnungen, davon 42 für neu hinzugekommene Modelle ohne
+belegtes Einführungsjahr. 46 Modellseiten und 18 Firmenprofile wurden
+auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
