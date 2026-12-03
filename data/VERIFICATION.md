@@ -7132,3 +7132,31 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.532 Warnungen. Die 16 zusätzlichen Warnungen betreffen
 unbelegte Einführungsjahre. Die 17 Modellseiten und 20 Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 272 · TAIROA, Taiwan · 2026-12-03
+
+Die letzten 54 öffentlichen Gruppenmitglieder von G5205 bis S023
+wurden abgeglichen. 13 Firmenprofile kamen hinzu, vier bestehende
+Profile erhielten weitere Belege und 37 Einträge wurden mit ihrer
+angrenzenden Tätigkeit oder als offene Fälle dokumentiert. Damit sind
+alle 234 Einträge des gespeicherten TAIROA-Verzeichnisses abgeglichen.
+Die indexierte Verbandsseite bestätigte Abschnitte dieses Stands.
+Der direkte Neuabruf lief in ein Timeout. Über die fünf Berichte
+hinweg sind zwölf Produktportfolios zur Nachrecherche erfasst.
+
+14 neue Modelle und Systeme erhielten Produktprofile mit Primärquellen.
+Dazu gehören vier Transportroboter von Coretronic Intelligent Logistics
+Solutions, drei ASUS-Systeme, fünf TaiiBot-Familien von Swancor Robotech,
+ein Portalpalettierer von Taiwan Benefit Company und eine Schulungs-
+und Wettkampfdrohne. Beim FL-D800S sind 600 kg Nennlast belegt.
+Die beiden Deckkonfigurationen des FR-D200 teilen sich eine Modellseite
+mit getrennten Maßen und Nutzlasten. Die ursprünglichen Hersteller der
+TaiiBot-Plattformen und elf CiLS-Staplerreferenzen sind zur Prüfung erfasst.
+[Quellenbelege](../reports/competitor-batch-272-evidence.json)
+
+Der Katalog enthält 2.431 Firmenprofile und 5.583 Modelle, davon
+2.516 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.544 Warnungen. Die zwölf zusätzlichen Warnungen betreffen
+unbelegte Einführungsjahre. Die 14 Modellseiten und 17 Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
