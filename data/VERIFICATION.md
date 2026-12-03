@@ -6945,3 +6945,30 @@ ergab 0 Fehler und 2.413 Warnungen. Die zusätzlichen Warnungen
 betreffen Einführungsjahre der 13 neuen Modelle. Vierzehn
 Modellseiten und sieben Firmenprofile wurden auf Abrufbarkeit,
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 265 · MassRobotics Accelerator, USA · 2026-12-03
+
+Alle 20 Firmen der Accelerator-Jahrgänge 2024 und 2025 wurden
+abgeglichen. 18 erhielten Firmenprofile. Hominid X und Haystack Ag
+sind als angrenzende Anbieter dokumentiert. Das Profil von Whelix
+enthält den früheren Namen Mito Robotics. Bei Mapless AI ist die
+Übernahme durch FORT Robotics belegt. Für Gopher Motion, Oligo
+Technologies und Robotics 88 dienen institutionelle Quellen als
+Belege. Ihr aktueller Betriebsstatus bleibt offen.
+
+Neu sind zwölf belegte Systeme, darunter rStreams Mini-MRF,
+Whelix' Associan und Teknician, Nexteritys Geometra und Tatum1.
+Für ADAPTIV VLM ist das Einführungsjahr 2025 belegt. Bei Niko
+verweist der Hersteller auf Vorbestellungen und den ausstehenden
+Zulassungsstatus. Für Offshore EchoLift bestätigen die
+Herstellerseite und NOAA die Einsatztiefe. Die veröffentlichte
+Hublast unterscheidet sich zwischen den beiden Quellen.
+[Quellenbelege](../reports/competitor-batch-265-evidence.json)
+
+Der Katalog enthält 2.308 Firmenprofile und 5.448 Modelle,
+davon 2.380 mit Primärquellen. Alle 828 Unit-Tests waren
+erfolgreich. Der Daten-Audit ergab 0 Fehler und 2.424 Warnungen.
+Die elf zusätzlichen Warnungen betreffen unbelegte Einführungsjahre.
+Der Wiederholungsimport ergänzte keine Zeilen. Alle zwölf neuen
+Modellseiten und 18 Firmenprofile wurden auf Abrufbarkeit,
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
