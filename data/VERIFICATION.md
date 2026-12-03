@@ -8320,3 +8320,24 @@ Komponenten, davon 3.094 mit Primärquellen. Der Import-Dry-Run ergab
 0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
 ergab 0 Fehler und 3.077 Warnungen. Der Seitentest prüfte neun
 Produktseiten, 19 Firmenprofile und alle 51 Mitgliedereinträge.
+
+## Batch 320 · US-Systemintegratoren und Acme-Roboterzellen · 2026-12-03
+
+Neun Einträge auf der ersten Seite des A3-Mitgliederverzeichnisses
+wurden geprüft. Vier Firmenprofile kamen hinzu, fünf wurden ergänzt.
+Die Standortbelege erfassen unter anderem Acmes Entwicklungs- und
+Servicezentrum in Singapur, die niederländische Mutter von AAE North
+America und den deutschen Kontakt von ACRO. Für Malaysia nennt AAE
+eine geplante Niederlassung.
+
+Drei Acme-Systeme kamen hinzu. Die R1 Flex Cell hat einen invertierten
+FANUC-Arm und einen über eine siebte Achse positionierten Bearbeitungskopf.
+Acme Tend ist ein Beschickungswagen mit FANUC-Cobot. Die RF1-50/X ist im
+Herstellerinventar als ehemalige Labor-Demozelle dokumentiert.
+[Quellenbelege und offene A3-Einträge](../reports/competitor-batch-320-evidence.json)
+
+Der Katalog enthält 2.784 Firmenprofile und 6.142 Modelle, Systeme und
+Komponenten, davon 3.097 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.080 Warnungen. Der Seitentest prüfte drei
+Produktseiten und neun Firmenprofile.
