@@ -6269,3 +6269,37 @@ zwölf Firmenzuordnungen und 52 Primärquellen. Der Daten-Audit ergab
 Warnungen. Alle 828 Unit-Tests und die lokalen Prüfungen von 23
 Modellseiten und elf Firmenprofilen bestanden. Der wiederholte
 Produktimport ergab keine neuen Zeilen.
+
+## Batch 241 · Japan, EMEA und USA · 2026-12-03
+
+44 Modelle und acht zusätzliche Firmenprofile sind erfasst. Alle zehn
+VDMA-Einträge auf Seite elf sind zugeordnet. Die beiden SCHUNK-Einträge
+und der Bayreuther Stäubli-Eintrag verweisen auf die jeweiligen
+Gruppenprofile. Die drei SOJKA-Gesellschaften sind unter dem
+Gruppenprofil auffindbar. Das Impressum weist Sojka Solutions als
+Betreiber der Website von United Automation Hub aus.
+
+Bei Sepro sind 23 kartesische Roboter erfasst. Die Traglast schließt das
+Greifwerkzeug ein. Sonderkonfigurationen sind am Modell beschrieben.
+Die sechs S-Line-Modelle sind mit dem belegten Einführungsjahr 2025
+erfasst. Drei S5-Modelle sind als Vorgänger dokumentiert. Zehn
+ergänzte Stäubli-Modelle verwenden die Reichweite am Handgelenk aus
+der jeweiligen Spalte der Herstellerübersicht. Die Länderzuordnung
+folgt dem Schweizer Gruppensitz. Für Siempelkamp sind drei
+uTrack-Standardwagen und der uTrack STV erfasst. Die Traglast gilt
+pro Wagen. Beim STV bezieht sich die Geschwindigkeit auf den
+beladenen Wagen.
+
+Für Japan sind zwei Robo2Go-Zellen und drei mobile Systeme von
+DMG MORI belegt. Bei Robo2Go ist die Robotertraglast dokumentiert.
+Modellspezifische Nennlasten der drei mobilen Systeme bleiben offen.
+In den USA führt NCC die EndFlex-Produkte als Teil seines
+Integrationsangebots. Die beiden Z.Zag-Systeme sind EndFlex
+zugeordnet.
+
+Der [Quellenbeleg](../reports/competitor-batch-241-evidence.json) führt
+13 Firmenzuordnungen und 44 Primärquellen. Der Daten-Audit ergab
+5.043 Modelle, davon 1.969 mit Primärquellen, 0 Fehler und 2.030
+Warnungen. Der wiederholte Produktimport ergab keine neuen Zeilen.
+Alle 828 Unit-Tests und die lokalen Prüfungen von 44 Modellseiten
+und zehn Firmenprofilen bestanden.
