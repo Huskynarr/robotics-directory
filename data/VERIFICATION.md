@@ -6364,3 +6364,31 @@ enthält 13 Firmenzuordnungen und 90 Primärquellen. Der Daten-Audit ergab
 5.150 Modelle, davon 2.076 mit Primärquellen, 0 Fehler und 2.135
 Warnungen. Alle 828 Unit-Tests bestanden. Der wiederholte Produktimport
 ergab keine neuen Zeilen.
+
+## Batch 244 · VDMA, JARA und USA · 2026-12-03
+
+Der Abgleich ordnet alle 134 Einträge des gespeicherten
+VDMA-Robotikverzeichnisses und 50 der 51 JARA-Mitglieder einem bestehenden
+oder neu belegten Firmenprofil zu. Die Landesangaben beziehen sich auf die
+gelisteten Gesellschaften und Standorte. Der JARA-Eintrag für JMU Defense
+Systems bleibt in der Verbandsliste dokumentiert.
+
+Die Herstellerdokumentation bestätigt 33 Wittmann-Entnahmeroboter mit
+Standardhüben, Achsenausführung und Traglast. Für WX143 und Primus 148T
+wurden die bestehenden Seiten um die jeweils dokumentierten 20 kg
+ergänzt. Die übrigen 31 Modelle sind neu. Robot.Cell von db-matik und
+acht Miles-Varianten von Zimmer sind mit ihren Konfigurationen belegt.
+Bei den Miles-Fahrzeugen gilt die ausgewiesene Transportlast für das
+Grundfahrzeug oder das dokumentierte Hubmodul.
+
+Für die USA sind KC Robotics und YAC Robot Systems mit ihren
+Integrationsleistungen erfasst. Die KCR Systems 300 ist über ein
+Projekt dokumentiert. Die Bestellbarkeit unter dieser Bezeichnung
+ist offen. EZ-Load stammt aus dem Produktportfolio des Integrators.
+
+Der [Quellenbeleg](../reports/competitor-batch-244-evidence.json)
+enthält 37 Firmenzuordnungen und 44 Produktprüfungen. Der Katalog
+umfasst 5.192 Modelle, davon 2.120 mit Primärquellen. Der Daten-Audit
+ergab 0 Fehler und 2.177 Warnungen. Alle 828 Unit-Tests, die Prüfungen
+der 44 Modellseiten und der 34 betroffenen Firmenprofile bestanden.
+Der wiederholte Produktimport ergab keine neuen Zeilen.
