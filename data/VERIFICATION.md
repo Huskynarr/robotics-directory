@@ -8061,3 +8061,30 @@ davon 2.959 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.947 Warnungen. Der Seitentest prüfte 22 Modellseiten, zehn
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 308 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 26 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 312 von 456 Einträgen. Zehn Firmenprofile und zwei Robotermodelle
+kamen hinzu. Ein bestehender Modelleinsatz wurde genauer belegt.
+
+Der Heibjerg Robot behandelt Unkraut auf Kies und Pflaster mit
+Heißwasser. Die ESA dokumentiert Feldtests in Dänemark. Der
+Hersteller veröffentlicht Kauf- und Leasingbedingungen samt
+laufenden Kosten. Hecto Drone führt HD-606 für zivile maritime
+Logistik. Peregrine Agra ist als historischer Messename dokumentiert.
+Eine aktuelle Herstellerunterlage unter diesem Namen bleibt offen.
+
+Graspian nennt 118 mm Hub und bis zu 200 N Greifkraft für sein
+Parallelgreifer-Werkzeug. GRAU Engineering dokumentiert den Einsatz
+der Routenplanungssoftware RouteMaster bei DEIF. Region Nordjylland
+belegt HERA als früheren Projektnamen des bestehenden LSR ARUS.
+HARTINGs Robotikangebot ist für Dänemark und die USA dokumentiert.
+Eine japanische Referenz zeigt Steckverbinder im Yamaha Motor Cobot.
+[Quellenbelege](../reports/competitor-batch-308-evidence.json)
+
+Der Katalog enthält 2.680 Firmenprofile und 6.007 Modelle und Systeme,
+davon 2.961 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.949 Warnungen. Der Seitentest prüfte drei Modellseiten, elf
+Firmenprofile und zwölf Mitgliedereinträge.
