@@ -7399,3 +7399,28 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.620 Warnungen. Die zusätzlichen 20 Warnungen betreffen unbelegte
 Einführungsjahre. 20 Modellseiten und elf Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 282 · Odense Robotics, Dänemark und EMEA · 2026-12-03
+
+Die dritte Seite umfasste zwölf Mitgliedseinträge. Insgesamt sind 36 von
+456 abgeglichen. Die verbleibenden 420 beginnen bei Universal Robots.
+Ventus Group, Ventherm, Velmo, Upteko und Uniwelco erhielten eigene
+Profile. Ventus belegt seine dänische Niederlassung und die
+Drohneninspektion an Windkraftanlagen.
+
+Ventherms Gantry Robot, Floor-driven Robot und In-Line Robot dokumentieren
+drei Anlagenbauweisen für Beschichtung und Oberflächenvorbereitung.
+Ventherm nennt eine Anlage für Offshore-Windkomponenten in den
+Vereinigten Arabischen Emiraten. Der Beleg ist eine Projektankündigung.
+Uptekos LARK und SWIFT sind mit Flugzeit, Nutzlast und maximaler
+Startmasse erfasst. Uniwelcos RBCobot ist für MIG/MAG und TIG belegt.
+Der Mobile Welder ergänzt diese Systeme um ein fahrbares Gestell
+und SteelFlow für mehrlagige Schweißnähte.
+[Quellenbelege](../reports/competitor-batch-282-evidence.json)
+
+Der Katalog enthält 2.482 Firmenprofile und 5.671 Modelle und Systeme,
+davon 2.605 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.628 Warnungen. Die zusätzlichen acht Warnungen betreffen unbelegte
+Einführungsjahre. Acht Modellseiten und fünf Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
