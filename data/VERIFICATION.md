@@ -6588,3 +6588,34 @@ und 1.947 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.269
 Warnungen. Alle 828 Unit-Tests, 15 Modellseiten und 54 Firmenprofile
 wurden erfolgreich geprüft. Der wiederholte Import ergab keine neuen
 Zeilen.
+
+## Batch 252 · Japan, Marokko und USA · 2026-12-03
+
+48 weitere JARSIA-Einträge wurden geprüft. 46 wurden Katalogprofilen
+zugeordnet, darunter das bestehende Fuji-Soft-Profil mit PALRO. Der
+Verband belegt die Robotiktätigkeit von sechs Anbietern, für die keine
+offizielle Website bestätigt werden konnte. SEM Links ist mit seiner
+Beratungstätigkeit dokumentiert. Bei Toyo Kiki Kogyo bleibt die Prüfung
+offen. Insgesamt sind 181 der 342 Einträge zugeordnet, sieben als
+angrenzend eingeordnet und 154 offen.
+
+MTS, SMAMTEC, Electraforge und Cismeka ergänzen die Abdeckung von
+Marokko. 7robotics ist als US-Integrator mit Firmenwebsite und
+A3-Profil erfasst. Nabell Holdings in Iga führt Techman-Roboter im
+Vertrieb. Das Eierverarbeitungsportfolio gehört zur NABEL Co., Ltd.
+in Kyoto.
+
+14 japanische Systeme wurden ergänzt. Dazu gehören die Gusskernzelle
+NBR S-120, S-RHS und acht Reibrührschweißsysteme von Tri Engineering,
+KURAVIZON, das UNI-ROBO-Palettierpaket sowie XSAP und Tsugitaro von
+Kusakabe Kikai. Bei KURAVIZON und UNI-ROBO beziehen sich die Lastangaben
+auf die verbauten Roboterarme. Die Quellen stehen im
+[Quellenbeleg](../reports/competitor-batch-252-evidence.json).
+
+Der Katalog enthält 5.303 Modelle, davon 2.234 mit Primärquellen,
+und 1.997 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.281
+Warnungen. Alle 828 Unit-Tests waren erfolgreich. Für 14 Modellseiten
+und 51 Firmenprofile wurden Status, Canonicals, Quellenlinks und
+Indexierungsregeln geprüft. Die neuen Modelle und Firmen sind
+wechselseitig verlinkt. Der wiederholte Produktimport ergab keine
+neuen Zeilen.
