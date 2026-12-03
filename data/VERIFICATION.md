@@ -7864,3 +7864,26 @@ davon 2.876 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.870 Warnungen. Die Eiger-Modellseite und 13 Firmenprofile wurden
 auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 301 · Odense Robotics, Dänemark, USA, Japan und China · 2026-12-03
+
+Seite 19 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 228 von 456 Einträgen. Acht Firmenprofile und drei historische
+AutoGuide-Systeme kamen hinzu. Der MAX-N Tugger zieht bis zu 6.804 kg.
+Der MAX-N Pallet Stacker hebt 800 kg in der Standardausführung und
+1.200 kg in der verstärkten Ausführung. Beim MAX-N High Bay sind
+2.400 lb und 36 ft maximale Hubhöhe dokumentiert. Teradyne vereinte
+AutoGuide 2022 mit MiR. Heutige Lieferbarkeit und Service bleiben offen.
+
+Sechs bestehende MiR-Modellprofile wurden ergänzt. MiR nennt
+Ersatzteilfristen bis Ende 2026 für MiR200, bis Mitte 2027 für MiR500
+und MiR1000 und bis Ende 2028 für MiR100. Herstellerfälle belegen
+MiR250 bei DENSO in Tennessee, MiR250 mit Hook bei Shigemasa in Japan
+sowie MiR250 und MiR600 bei Runner in Xiamen.
+[Quellenbelege](../reports/competitor-batch-301-evidence.json)
+
+Der Katalog enthält 2.621 Firmenprofile und 5.930 Modelle und Systeme,
+davon 2.879 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.873 Warnungen. Der Seitentest prüfte neun Modellseiten, neun
+Firmenprofile und zwölf Mitgliedereinträge.

@@ -3011,7 +3011,8 @@
         "Intended for indoor use on clean, dry floors; an IP rating does not replace the specified operating conditions",
         "Hook 250 uses AprilTag cart identification and has a 500 kg towing rating; this is not a 500 kg platform carrying rating",
         "The 800 mm doorway value requires minimized footprint and muted protective fields; the default doorway specification is 1500 mm",
-        "Charging ratio is stated as 10 min charging for 2 h 40 min runtime at maximum payload; this is not a full-charge duration"
+        "Charging ratio is stated as 10 min charging for 2 h 40 min runtime at maximum payload; this is not a full-charge duration",
+        "MiR documents deployment at DENSO in Tennessee and Runner in Xiamen, and a separate Hook-equipped cart-towing configuration at Shigemasa in Japan."
       ],
       "sources": [
         {
@@ -3043,6 +3044,24 @@
           "type": "manufacturer",
           "url": "https://mobile-industrial-robots.com/products/applications/mir-shelf-carrier-250",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "MiR — DENSO deployment in Tennessee",
+          "url": "https://mobile-industrial-robots.com/cases/denso",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "MiR — Shigemasa deployment in Japan",
+          "url": "https://mobile-industrial-robots.com/cases/shigemasa",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "MiR — Runner deployment in Xiamen",
+          "url": "https://mobile-industrial-robots.com/cases/runner",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
@@ -3079,7 +3098,8 @@
         "Manufacturer runtime: up to 8 h 30 min at maximum payload / up to 11 h with no payload; operating conditions and application setup affect results",
         "Intended for indoor use on clean, dry floors; an IP rating does not replace the specified operating conditions",
         "EU Pallet Lift 600 is an additional pallet-handling module; the base rating does not establish the installed module payload",
-        "Opportunity-charging ratios describe replenished runtime, not the duration of a complete battery charge"
+        "Opportunity-charging ratios describe replenished runtime, not the duration of a complete battery charge",
+        "MiR documents two MiR600 robots in the Runner deployment in Xiamen."
       ],
       "sources": [
         {
@@ -3105,6 +3125,12 @@
           "type": "manufacturer",
           "url": "https://mobile-industrial-robots.com/products/applications/mir-eu-pallet-lift-600",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "MiR — Runner deployment in Xiamen",
+          "url": "https://mobile-industrial-robots.com/cases/runner",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
@@ -26220,7 +26246,8 @@
         "Both historical documents support 100 kg carrying capacity and IP20. Carrying load is moved from generic arm payload to transportPayload; Hook/cart towing or a top module does not inherit that capacity automatically.",
         "The 2016 document specifies up to 3 hours full charging and 2 hours to 80 percent, a 10 cm positioning radius and 0.55 m center turning radius. Beacon sensing, docking accuracy, cart swing and later revision positioning remain separate quantities.",
         "The 2022 default corridor width is 1.00 m. Its up-to 1:6 charging ratio is not a published full-charge duration; adjacent MiR250/Dynamic +/-3 mm docking and 13-hour loaded runtime are excluded from MiR100.",
-        "The current manufacturer history explicitly says the first MiR100 robots were produced and sold in 2015. Company founding 2013 and the May 2016 datasheet date are not substituted as product release; missing current product navigation is not formal proof of discontinuation."
+        "The current manufacturer history explicitly says the first MiR100 robots were produced and sold in 2015. Company founding 2013 and the May 2016 datasheet date are not substituted as product release; missing current product navigation is not formal proof of discontinuation.",
+        "MiR’s 2026 Trade-Up page lists spare parts until the end of 2028 and names MiR250 as the upgrade path."
       ],
       "sources": [
         {
@@ -26246,6 +26273,12 @@
           "type": "manufacturer",
           "url": "https://mobile-industrial-robots.com/products/robots",
           "checkedAt": "2026-11-03"
+        },
+        {
+          "name": "MiR — 2026 Trade-Up and spare-parts timelines",
+          "url": "https://mobile-industrial-robots.com/lp/we_mir-trade-up-2026",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
@@ -26253,7 +26286,7 @@
         "https://roboticsdir.com/"
       ],
       "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-131/source-6.pdf",
-      "reviewNotes": "Batch131: thirteen selected historical/current KEENON and MiR records,260 selected fields. Manufacturer-authored native PDF pages and separate MiR table columns inspected. C25 metadata, logo OCR and authored manufacturer post associate the identical PDF mirrors; mirrors are one document. Previously captured 2016 MiR100 PDF reused with verified hash/original capture date; current host request timed out. No visual inspection (image input unsupported), TLS bypass, forms, accounts or transactions. Prior literal highlights and source URLs retained. MiR100 dated conflicts, Dynamic load conditions, M2 standby, G2 lower-bound endurance, tray versus arm payload and T2 subsystem ingress scope retained. T2 Pro is a historical announcement with release unconfirmed. Exact historical portfolio,current stock,independent performance,clinical efficacy,exclusive USPs and leadership remain unproven.",
+      "reviewNotes": "Batch131: thirteen selected historical/current KEENON and MiR records,260 selected fields. Manufacturer-authored native PDF pages and separate MiR table columns inspected. C25 metadata, logo OCR and authored manufacturer post associate the identical PDF mirrors; mirrors are one document. Previously captured 2016 MiR100 PDF reused with verified hash/original capture date; current host request timed out. No visual inspection (image input unsupported), TLS bypass, forms, accounts or transactions. Prior literal highlights and source URLs retained. MiR100 dated conflicts, Dynamic load conditions, M2 standby, G2 lower-bound endurance, tray versus arm payload and T2 subsystem ingress scope retained. T2 Pro is a historical announcement with release unconfirmed. Exact historical portfolio,current stock,independent performance,clinical efficacy,exclusive USPs and leadership remain unproven. Batch 301 adds a dedicated spare-parts timeline quoted from the 2026 programme page.",
       "reviewScope": "selected-fields-and-product-highlights"
     },
     {
@@ -37593,7 +37626,8 @@
         "Historical carrying rating: 200 kg (carrying; maximum 5% incline); this is not a towing or installed-module load rating",
         "Historical manufacturer sheet documents laser scanning and camera perception for internal transport",
         "The specification states 500 kg towing only by reference to MiRHook 200 specifications; this does not increase the 200 kg platform carrying rating",
-        "Manufacturer-published TE Connectivity case describes warehouse transport and a custom module serving an automated packaging workflow; site results are not generic performance guarantees"
+        "Manufacturer-published TE Connectivity case describes warehouse transport and a custom module serving an automated packaging workflow; site results are not generic performance guarantees",
+        "MiR’s 2026 Trade-Up page lists spare parts until the end of 2026 and names MiR250 as the upgrade path."
       ],
       "sources": [
         {
@@ -37613,6 +37647,12 @@
           "type": "manufacturer",
           "url": "https://mobile-industrial-robots.com/cases/te-connectivity",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "MiR — 2026 Trade-Up and spare-parts timelines",
+          "url": "https://mobile-industrial-robots.com/lp/we_mir-trade-up-2026",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
@@ -37620,7 +37660,7 @@
       ],
       "reviewedFrom": "scratch/competitor-research/primary/batch-36/rg-group.com-store-images-document-MIR-MiR200-Datasheet.pdf.json",
       "reviewScope": "product-highlights",
-      "reviewNotes": "Manufacturer authorship is supported by contact/copyright details for MiR500/MiR1000 and explicit Mobile Industrial Robots author/creator metadata for MiR200, corroborated by the manufacturer timeline and case study. MiR500 is revision June 2018 and MiR1000 April 2019. MiR200 PDF creation metadata is May 2017, not a claimed printed revision or release date. PDF text was extracted; independent visual table/diagram inspection is not claimed. Broken current product routes do not establish discontinuation."
+      "reviewNotes": "Manufacturer authorship is supported by contact/copyright details for MiR500/MiR1000 and explicit Mobile Industrial Robots author/creator metadata for MiR200, corroborated by the manufacturer timeline and case study. MiR500 is revision June 2018 and MiR1000 April 2019. MiR200 PDF creation metadata is May 2017, not a claimed printed revision or release date. PDF text was extracted; independent visual table/diagram inspection is not claimed. Broken current product routes do not establish discontinuation. Batch 301 adds a dedicated spare-parts timeline quoted from the 2026 programme page."
     },
     {
       "row": {
@@ -37646,7 +37686,8 @@
         "Manufacturer timeline records the model launch in 2018; current new-unit availability remains unverified",
         "Historical carrying rating: 500 kg (historical platform carrying rating); this is not a towing or installed-module load rating",
         "Historical manufacturer sheet documents laser scanning and camera perception for internal transport",
-        "Manufacturer-published Novo Nordisk China case describes pallet transport to high-bay storage; a separate fork truck performs the high-bay lift"
+        "Manufacturer-published Novo Nordisk China case describes pallet transport to high-bay storage; a separate fork truck performs the high-bay lift",
+        "MiR’s 2026 Trade-Up page lists spare parts until mid-2027 and names MiR600 as the upgrade path."
       ],
       "sources": [
         {
@@ -37666,6 +37707,12 @@
           "type": "manufacturer",
           "url": "https://mobile-industrial-robots.com/cases/novo-nordisk-china",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "MiR — 2026 Trade-Up and spare-parts timelines",
+          "url": "https://mobile-industrial-robots.com/lp/we_mir-trade-up-2026",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
@@ -37673,7 +37720,7 @@
       ],
       "reviewedFrom": "scratch/competitor-research/primary/batch-36/rg-group.com-store-images-document-MIR-MiR500-Datasheet.pdf.json",
       "reviewScope": "product-highlights",
-      "reviewNotes": "Manufacturer authorship is supported by contact/copyright details for MiR500/MiR1000 and explicit Mobile Industrial Robots author/creator metadata for MiR200, corroborated by the manufacturer timeline and case study. MiR500 is revision June 2018 and MiR1000 April 2019. MiR200 PDF creation metadata is May 2017, not a claimed printed revision or release date. PDF text was extracted; independent visual table/diagram inspection is not claimed. Broken current product routes do not establish discontinuation."
+      "reviewNotes": "Manufacturer authorship is supported by contact/copyright details for MiR500/MiR1000 and explicit Mobile Industrial Robots author/creator metadata for MiR200, corroborated by the manufacturer timeline and case study. MiR500 is revision June 2018 and MiR1000 April 2019. MiR200 PDF creation metadata is May 2017, not a claimed printed revision or release date. PDF text was extracted; independent visual table/diagram inspection is not claimed. Broken current product routes do not establish discontinuation. Batch 301 adds a dedicated spare-parts timeline quoted from the 2026 programme page."
     },
     {
       "row": {
@@ -37699,7 +37746,8 @@
         "Manufacturer timeline records the model launch in 2019; current new-unit availability remains unverified",
         "Historical carrying rating: 1000 kg (historical platform carrying rating); this is not a towing or installed-module load rating",
         "Historical manufacturer sheet documents laser scanning and camera perception for internal transport",
-        "The April 2019 sheet separates 10–90% charging by MiRCharge 48V and cable charger; it does not provide an operating-runtime figure"
+        "The April 2019 sheet separates 10–90% charging by MiRCharge 48V and cable charger; it does not provide an operating-runtime figure",
+        "MiR’s 2026 Trade-Up page lists spare parts until mid-2027 and names MiR1350 as the upgrade path."
       ],
       "sources": [
         {
@@ -37713,6 +37761,12 @@
           "type": "manufacturer",
           "url": "https://mobile-industrial-robots.com/about/mir-history",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "MiR — 2026 Trade-Up and spare-parts timelines",
+          "url": "https://mobile-industrial-robots.com/lp/we_mir-trade-up-2026",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
@@ -37720,7 +37774,7 @@
       ],
       "reviewedFrom": "scratch/competitor-research/primary/batch-36/rg-group.com-store-images-document-MIR-MiR1000-Datasheet.pdf.json",
       "reviewScope": "product-highlights",
-      "reviewNotes": "Manufacturer authorship is supported by contact/copyright details for MiR500/MiR1000 and explicit Mobile Industrial Robots author/creator metadata for MiR200, corroborated by the manufacturer timeline and case study. MiR500 is revision June 2018 and MiR1000 April 2019. MiR200 PDF creation metadata is May 2017, not a claimed printed revision or release date. PDF text was extracted; independent visual table/diagram inspection is not claimed. Broken current product routes do not establish discontinuation."
+      "reviewNotes": "Manufacturer authorship is supported by contact/copyright details for MiR500/MiR1000 and explicit Mobile Industrial Robots author/creator metadata for MiR200, corroborated by the manufacturer timeline and case study. MiR500 is revision June 2018 and MiR1000 April 2019. MiR200 PDF creation metadata is May 2017, not a claimed printed revision or release date. PDF text was extracted; independent visual table/diagram inspection is not claimed. Broken current product routes do not establish discontinuation. Batch 301 adds a dedicated spare-parts timeline quoted from the 2026 programme page."
     },
     {
       "row": {
@@ -136505,6 +136559,112 @@
       "reviewedFrom": "reports/competitor-batch-300-evidence.json",
       "reviewScope": "selected-fields-and-product-highlights",
       "reviewNotes": "Manufacturer range figures apply to the specified one-way load conditions. Deployment evidence is specific to each project and date."
+    },
+    {
+      "row": {
+        "category": "commercial",
+        "manufacturer": "AutoGuide Mobile Robots",
+        "model": "MAX-N Tugger",
+        "price": "Not disclosed",
+        "tags": "commercial;industrial;warehouse;delivery;autonomous-nav;material-handling",
+        "website": "https://alfatest.ro/wp-content/uploads/2021/11/max-n-tugger-resource.pdf#page=2",
+        "description": "Autonomous industrial tow vehicle on the modular MAX-N base.",
+        "speed": "Up to 1.8 m/s at full load"
+      },
+      "highlights": [
+        "The 2020 specification lists up to 6,804 kg towing capacity and 1.8 m/s travel speed at full load.",
+        "The rated load applies to towing a trailer train."
+      ],
+      "sources": [
+        {
+          "name": "AutoGuide — 2020 MAX-N Tugger specification (distributor copy)",
+          "url": "https://alfatest.ro/wp-content/uploads/2021/11/max-n-tugger-resource.pdf#page=2",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "AutoGuide — MAX-N system announcement",
+          "url": "https://www.businesswire.com/news/home/20200909005177/en/AutoGuide-Reinvents-Storage-and-Retrieval-with-a-Flexible-Fast-Moving-Alternative-to-Traditional-ASRS",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-301-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Values refer to the AutoGuide-authored 2020 specification. Current new-unit availability and service support remain unverified."
+    },
+    {
+      "row": {
+        "category": "commercial",
+        "manufacturer": "AutoGuide Mobile Robots",
+        "model": "MAX-N Pallet Stacker",
+        "price": "Not disclosed",
+        "tags": "commercial;industrial;warehouse;delivery;autonomous-nav;material-handling",
+        "website": "https://alfatest.ro/wp-content/uploads/2021/11/max-n-pallet-stacker-resource.pdf#page=2",
+        "description": "Autonomous counterbalanced pallet stacker on the modular MAX-N base.",
+        "speed": "Up to 1.8 m/s at full load",
+        "transportPayload": "800 kg standard / 1,200 kg high capacity",
+        "maxLiftHeight": "Up to 5 ft (approx. 1.52 m)"
+      },
+      "highlights": [
+        "The 2020 specification lists 800 kg lifting capacity for the standard version and 1,200 kg for the high-capacity version.",
+        "The product brief describes pallet handling at heights up to 5 ft."
+      ],
+      "sources": [
+        {
+          "name": "AutoGuide — 2020 MAX-N Pallet Stacker specification (distributor copy)",
+          "url": "https://alfatest.ro/wp-content/uploads/2021/11/max-n-pallet-stacker-resource.pdf#page=2",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "AutoGuide — MAX-N system announcement",
+          "url": "https://www.businesswire.com/news/home/20200909005177/en/AutoGuide-Reinvents-Storage-and-Retrieval-with-a-Flexible-Fast-Moving-Alternative-to-Traditional-ASRS",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-301-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Values refer to the AutoGuide-authored 2020 specification. Current new-unit availability and service support remain unverified."
+    },
+    {
+      "row": {
+        "category": "commercial",
+        "manufacturer": "AutoGuide Mobile Robots",
+        "model": "MAX-N High Bay",
+        "price": "Not disclosed",
+        "tags": "commercial;industrial;warehouse;delivery;autonomous-nav;material-handling",
+        "website": "https://alfatest.ro/wp-content/uploads/2021/11/max-n-high-bay-resource.pdf#page=2",
+        "description": "Autonomous counterbalanced forklift for high-bay pallet storage and retrieval.",
+        "speed": "Up to 1.8 m/s at full load",
+        "transportPayload": "2,400 lb (approx. 1,100 kg)",
+        "maxLiftHeight": "36 ft (approx. 10.97 m)"
+      },
+      "highlights": [
+        "The 2020 specification lists 2,400 lb lifting capacity (approximately 1,100 kg).",
+        "The maximum lift height is 36 ft. The sheet gives a 150 in aisle example, with actual clearance dependent on the load."
+      ],
+      "sources": [
+        {
+          "name": "AutoGuide — 2020 MAX-N High Bay specification (distributor copy)",
+          "url": "https://alfatest.ro/wp-content/uploads/2021/11/max-n-high-bay-resource.pdf#page=2",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "AutoGuide — MAX-N system announcement",
+          "url": "https://www.businesswire.com/news/home/20200909005177/en/AutoGuide-Reinvents-Storage-and-Retrieval-with-a-Flexible-Fast-Moving-Alternative-to-Traditional-ASRS",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-301-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Values refer to the AutoGuide-authored 2020 specification. Current new-unit availability and service support remain unverified."
     }
   ]
 }
