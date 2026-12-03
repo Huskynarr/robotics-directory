@@ -8132,3 +8132,26 @@ davon 2.986 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.973 Warnungen. Der Seitentest prüfte zwölf Modellseiten, neun
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 311 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 29 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 348 von 456 Einträgen. Sieben Firmenprofile und elf Systeme kamen
+hinzu. Element Logic dokumentiert den Einsatz von eOperator bei Solar
+in Norwegen. AutoStore führt CarouselAI als eigene Kommissionierstation.
+Die Herstellerunterlagen belegen die Einbindung von CarouselAI in eOperator
+und die alternative Konfiguration mit RightHand Robotics.
+
+EGATEC dokumentiert fünf Pack- und Palettiersysteme. Das Datenblatt
+des EGA Cobot Palletizer nennt 18 kg maximale Nutzlast. EFFIMAT
+veröffentlicht Leistungsdaten für drei stationäre Lager- und
+Bereitstellungssysteme. Enabled Robotics nennt Vertriebspartner in
+Dänemark, den USA, Malaysia und den Philippinen. Ein öffentlich
+prüfbares Leistungsangebot von Empiriux bleibt offen.
+[Quellenbelege](../reports/competitor-batch-311-evidence.json)
+
+Der Katalog enthält 2.702 Firmenprofile und 6.042 Modelle und Systeme,
+davon 2.997 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.984 Warnungen. Der Seitentest prüfte elf Modellseiten, neun
+Firmenprofile und zwölf Mitgliedereinträge.
