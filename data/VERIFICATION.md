@@ -8531,3 +8531,32 @@ und Komponenten, davon 3.159 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.133 Warnungen. Der Seitentest prüfte acht
 Produktseiten und sechs Firmenprofile einschließlich Quellenlinks,
 Canonicals und der Herstellerzuordnung.
+
+## Batch 328 · Automate 2026 Humanoid Robot Pavilion · 2026-12-03
+
+Sechs weitere Aussteller sind abgeglichen. Der Katalog hat neue
+Firmenprofile für Gatlin Robotics, Lightwheel, Linkerbot, Lovell AI
+und OpenMind. SKL Robotics Ltd ist als Firmenname der britischen
+Marke Humanoid am bestehenden Modellprofil belegt.
+
+Neu im Katalog sind die Gatlin-Plattformen Heavy und Lite sowie sieben
+Linker-Handmodelle und die beiden Arme P7 und H75. Gatlin bietet Heavy
+zur Vorbestellung an und führt Lite als angekündigtes Modell. Der
+japanische Vertrieb unterscheidet den L30 von den verfügbaren
+Herstellerdaten für den L30 Pro. Die Spezifikationen sind den
+Modellbelegen einzeln zugeordnet. Die Wiederholgenauigkeit der Hände
+ist in den quellenbelegten Produktmerkmalen sichtbar.
+
+Die drei HMND-01-Seiten haben nun Belege für die jeweiligen Varianten.
+Beim ursprünglichen HMND 01 wurden der unbelegte Preis entfernt und
+die Herstellerangaben zu Nutzlast, Höhe und durchschnittlicher
+Laufzeit übernommen. Die Versuche mit Schaeffler, Ford und Bosch in
+Deutschland sind mit ihrer jeweiligen Projektbeschreibung belegt.
+[Quellenbelege](../reports/competitor-batch-328-evidence.json)
+
+Der Katalog enthält 2.825 Firmenprofile sowie 6.209 Modelle, Systeme
+und Komponenten, davon 3.173 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.144 Warnungen. Der Seitentest prüfte 14
+Produktseiten und sechs Firmenprofile einschließlich Quellenlinks,
+Canonicals und der Herstellerzuordnung.
