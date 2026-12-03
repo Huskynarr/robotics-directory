@@ -6121,3 +6121,32 @@ enthält alle Zuordnungen. Der Daten-Audit ergab 4.791 Modelle,
 Alle 828 Unit-Tests und die lokalen Prüfungen von 40 Modellseiten
 und zehn Firmenprofilen bestanden. Der wiederholte Produktimport
 ergab keine neuen Zeilen.
+
+## Batch 236 · Japan, EMEA und USA · 2026-12-03
+
+43 Modelle und neun Firmenprofile kamen hinzu. Für Janome wurden zehn
+JR4000-Tischroboter anhand der japanischen und deutschen Spezifikationen
+erfasst. Die Tabellen nennen getrennte Lastgrenzen für Werkzeug und
+Werkstück. FUJI Corporation ist dem JARA-Mitglied zugeordnet und führt
+sechs SMT-Bestücker und zwei Hug-Transferhilfen. Fuji Yusoki Kogyo ist ein
+eigenständiger Hersteller.
+
+Alle zehn VDMA-Mitglieder auf Seite sechs wurden zugeordnet. Die
+europäischen Vertriebs- und Regionalgesellschaften von Janome und
+Kawasaki sind in den jeweiligen Herstellerprofilen belegt. Intrinsic,
+JAT, KEBA und KOGENA erhielten Belege zu Software, Steuerung oder
+Komponenten. Ergänzt wurden vier KNAPP-Open-Shuttle-Varianten, drei
+KOCH-Zellen und zehn KraussMaffei-Systeme. Die 25 kg des Boxgrip sind
+im Geschäftsbericht belegt. Die aktuelle Bestellbarkeit bleibt offen.
+KraussMaffei dokumentiert bei Twin X eine gemeinsame X-Achse und bei
+Twin Z eine gemeinsame Z-Achse.
+
+Für die USA kamen acht Brenton-Roboterzellen hinzu. Bei MP1000, MD1000
+und RL1000 bezieht sich die dokumentierte Last auf eine ganze Lage.
+
+Der [Quellenbeleg](../reports/competitor-batch-236-evidence.json) führt
+die Firmenzuordnungen und Modellquellen. Der Daten-Audit ergab 4.834
+Modelle, 1.760 Modelle mit Primärquellen, 0 Fehler und 1.829 Warnungen.
+Alle 828 Unit-Tests und die lokalen Prüfungen von 43 Modellseiten und elf
+Firmenprofilen bestanden. Der wiederholte Produktimport ergab keine neuen
+Zeilen.
