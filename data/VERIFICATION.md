@@ -6468,3 +6468,31 @@ Der Katalog enthält 5.242 Modelle, davon 2.170 mit Primärquellen, und
 Alle 828 Unit-Tests, 20 Modellseiten und 20 Firmenprofile wurden
 erfolgreich geprüft. Der wiederholte Produktimport ergab keine neuen
 Zeilen.
+
+## Batch 248 · Südkorea, Emirate und USA · 2026-12-03
+
+Alle neun Firmenmitglieder der Korea Co-op of Care Robots sind
+geprüft. Sechs Mitglieder sind einem Firmenprofil zugeordnet, davon
+vier neu. Die drei übrigen sind mit ihren Rollen in Rollstuhlbau,
+Antriebstechnik und Bildverarbeitung im
+[Quellenbeleg](../reports/competitor-batch-248-evidence.json)
+dokumentiert. JNT und A2Mind haben einen Verbandsnachweis. Ihre
+Firmenwebsites sind noch offen.
+
+Bei SAEON sind vier Altino-Plattformen erfasst. Der ursprüngliche
+Altino ist laut Hersteller eingestellt. Die Arduino- und
+Raspberry-Pi-Pakete des NEO sind im Herstellerkatalog als Bundles
+ausgewiesen. NT Robot listet Sbot2 und Sbot2-MD separat. Die 80 kg
+Transportlast beziehen sich auf das Datenblatt des Sbot2-MD.
+
+Für Micropolis Robotics sind LOGX Max und ECO Agri mit
+Herstellerbelegen ergänzt. Der ECO-Agri-Katalog bestätigt die
+500 kg Traglast, deren Einheit in der Webtabelle fehlt. Die
+bestehende Micropolis-Profil-URL bleibt gültig. Schneider Packaging
+Equipment ist mit Robox und Add-a-Pal aufgenommen.
+
+Der Katalog enthält 5.250 Modelle, davon 2.180 mit Primärquellen,
+und 1.840 Firmenprofile. Der Daten-Audit ergab 0 Fehler und
+2.235 Warnungen. Alle 828 Unit-Tests, zehn Modellseiten und acht
+Firmenprofile wurden erfolgreich geprüft. Der wiederholte
+Produktimport ergab keine neuen Zeilen.
