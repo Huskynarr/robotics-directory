@@ -7082,3 +7082,29 @@ Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab
 0 Fehler und 2.468 Warnungen. Die zwölf zusätzlichen Warnungen
 betreffen Einführungsjahre. Die zwölf Modellseiten und 25 Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 270 · TAIROA, Taiwan · 2026-12-03
+
+53 Gruppenmitglieder von G5004 bis G5129 wurden mit dem Katalog
+abgeglichen. 17 Mitglieder erhielten neue Profile, zwölf wurden
+bestehenden Profilen zugeordnet und 24 weitere Einträge wurden
+dokumentiert. Bei sieben davon bleibt das Produktportfolio offen.
+Compal wurde nach einer separaten Prüfung ergänzt. Der Geschäftsbericht
+belegt zwei ausgelieferte AMR-Bauarten. Modellnummern und aktueller
+Vertriebsstatus sind offen. Insgesamt sind 146 der 234 TAIROA-Einträge
+geprüft. Der nächste Eintrag ist G5134.
+
+48 neue Systeme sind mit Primärquellen belegt. Darunter sind
+Portalroboter von TOYO ROBOT, Reinraumroboter von Sanwa Engineering,
+Transportsysteme von Hong Chiang und Kenmec, zwei AMR-Bauarten von
+Compal und die AxRobot-Referenzplattform von ASIX. Die TOYO-Daten
+geben die X- und Z-Achslasten getrennt an. Bei Sanwa unterscheiden
+sich SK501 und SK501A in der Anzahl der zugänglichen Wafer-Ports.
+[Quellenbelege](../reports/competitor-batch-270-evidence.json)
+
+Der Katalog enthält 2.400 Firmenprofile und 5.552 Modelle, davon
+2.485 mit Primärquellen. Der Wiederholungsimport ergänzte keine
+Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab
+0 Fehler und 2.516 Warnungen. Die 48 zusätzlichen Warnungen betreffen
+unbelegte Einführungsjahre. Die 48 Modellseiten und 30 Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
