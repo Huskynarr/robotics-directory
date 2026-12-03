@@ -6762,3 +6762,30 @@ Alle 828 Unit-Tests waren erfolgreich. Für neun Modellseiten und
 41 Firmenprofile wurden Abrufbarkeit, Canonicals, Quellenlinks und
 Indexierungsregeln geprüft. Die neuen Modelle und ihre Firmenprofile
 sind wechselseitig verlinkt.
+
+## Batch 258 · AER-Abgleich, Taiwan und USA · 2026-12-03
+
+Von 38 geprüften AER-Einträgen erhielten 18 ein neues Firmenprofil.
+Drei wurden bestehenden Profilen zugeordnet, zwei sind als angrenzend
+dokumentiert und 15 bleiben zur weiteren Klärung offen. Im erfassten
+Stand sind 109 von 186 Mitgliedern zugeordnet, 26 angrenzend und
+51 offen. Das Firmenprofil von STILL nutzt seine bestehende URL.
+Die AER-Zuordnung dokumentiert den spanischen Markt. Die Herkunft
+der einzelnen Unternehmen ist im Quellenbericht erfasst.
+
+In Taiwan kamen Rotasun und Tachyon Robot hinzu, in den USA Adapta
+Controls und Adaptec Solutions. Die zwölf neuen Modelle umfassen
+vier Fahrzeuge von STILL, sechs automatisierte Flurförderzeuge von
+Smarlogy und zwei XAID-150-Konfigurationen von Rotasun. Die beiden
+OPX-iGo-neo-Modelle sind Kommissionierfahrzeuge mit Bedienerfolge.
+Der XAID-150 Medical erscheint in den Filtern für Gesundheitswesen
+und Lieferroboter. [Quellenbelege](../reports/competitor-batch-258-evidence.json)
+
+Der Katalog enthält 5.377 Modelle, davon 2.308 mit Primärquellen,
+und 2.239 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.354
+Warnungen. Bei den zwölf neuen Modellen ist das Einführungsjahr im
+verwendeten Quellenstand unbelegt. Der wiederholte Produktimport
+ergab keine neuen Zeilen. Alle 828 Unit-Tests waren erfolgreich.
+Für zwölf Modellseiten und 25 Firmenprofile wurden Abrufbarkeit,
+Canonicals, Quellenlinks und Indexierungsregeln geprüft. Die neuen
+Modelle und ihre Firmenprofile sind wechselseitig verlinkt.
