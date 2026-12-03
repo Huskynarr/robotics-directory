@@ -7026,3 +7026,31 @@ Die 13 zusätzlichen Warnungen betreffen unbelegte Einführungsjahre.
 Alle 828 Unit-Tests waren erfolgreich. Die 16 neuen Modellseiten und
 37 Firmenprofile wurden auf Canonicals, Quellenlinks und
 Indexierungsregeln geprüft.
+
+## Batch 268 · TAIROA, Taiwan · 2026-12-03
+
+Die öffentlichen TAIROA-Gruppenmitglieder mit den IDs G0001 bis
+G1071 wurden vollständig abgeglichen. Der erste Block umfasst 51
+der 234 gelisteten Mitglieder. 21 Firmenprofile kamen hinzu,
+elf bestehende Profile erhielten Belege und 19 weitere Einträge
+sind mit ihrer angrenzenden Tätigkeit dokumentiert. Mitsubishi
+Electric Automation (Taiwan), früher Setsuyo Enterprise, wurde
+dem bestehenden Mitsubishi-Electric-Profil zugeordnet. Die
+bisherige Shayangye-URL bleibt mit dem CAGEBOT verknüpft.
+
+Neu sind 16 mobile Systeme von Shuz Tung (WisePioneer), GPM und
+USUN sowie neun historische Entwicklungsprojekte von Taiwan Shin
+Kong Security. Bei GPM und USUN sind die belegten Lastangaben für
+Fahrzeug, Roboterarm und Fördertechnik jeweils ihrer Komponente
+zugeordnet. Der aktuelle Vertriebsstatus der historischen Projekte
+und die Art des GPM GSMGV-200 bleiben offen. Der nächste noch
+abzugleichende Mitgliedseintrag ist G2002.
+[Quellenbelege](../reports/competitor-batch-268-evidence.json)
+
+Der Katalog enthält 2.363 Firmenprofile und 5.492 Modelle, davon
+2.425 mit Primärquellen. Der Wiederholungsimport ergänzte keine
+Zeilen. Der Daten-Audit ergab 0 Fehler und 2.456 Warnungen. Die
+16 zusätzlichen Warnungen betreffen unbelegte Einführungsjahre.
+Alle 828 Unit-Tests waren erfolgreich. Die 25 neuen Modellseiten
+und 32 Firmenprofile wurden auf Canonicals, Quellenlinks und
+Indexierungsregeln geprüft.
