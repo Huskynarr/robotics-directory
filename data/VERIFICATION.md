@@ -7108,3 +7108,27 @@ Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab
 0 Fehler und 2.516 Warnungen. Die 48 zusätzlichen Warnungen betreffen
 unbelegte Einführungsjahre. Die 48 Modellseiten und 30 Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 271 · TAIROA, Taiwan · 2026-12-03
+
+34 Gruppenmitglieder von G5134 bis G5204 wurden mit dem Katalog
+abgeglichen. 16 Mitglieder erhielten neue Firmenprofile, Mobisnet
+erhielt weitere Belege und 17 weitere Einträge wurden dokumentiert.
+Drei Produktportfolios bleiben offen. Toyota Industries und SEER
+Robotics kamen als separat belegte Hersteller hinzu. Doog behielt
+seine bestehende Profiladresse. Insgesamt sind 180 der 234
+TAIROA-Einträge geprüft. Die 54 ausstehenden Einträge beginnen bei G5205.
+
+17 weitere Systeme erhielten Produktprofile mit Primärquellen. Darunter
+sind fünf Transportroboter von TAC Dynamics, fünf Bearbeitungszellen
+von DS Technology und drei Anlagen von AP PLASMA. Die KEY CART,
+Thouzer Basic, SFL-300L und SPT-1000 sind ihren Herstellern zugeordnet.
+Die taiwanischen Anbieter sind über die Firmenbelege dokumentiert.
+[Quellenbelege](../reports/competitor-batch-271-evidence.json)
+
+Der Katalog enthält 2.418 Firmenprofile und 5.569 Modelle, davon
+2.502 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.532 Warnungen. Die 16 zusätzlichen Warnungen betreffen
+unbelegte Einführungsjahre. Die 17 Modellseiten und 20 Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
