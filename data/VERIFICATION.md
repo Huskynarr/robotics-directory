@@ -7243,3 +7243,31 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.555 Warnungen. Die sechs zusätzlichen Warnungen betreffen
 unbelegte Einführungsjahre. Acht Modellseiten und elf Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 276 · AutomationSG, Singapur · 2026-12-03
+
+Die zweite Seite umfasste 25 Mitgliedseinträge. Insgesamt sind 50 von
+206 abgeglichen. Die noch offenen 156 beginnen bei Eastcom Systems.
+Sieben Firmenprofile ergänzen die Abdeckung. CASTEC, cts und drei
+Vertriebspartner wurden aus dem Verzeichnis zugeordnet. Die Hersteller
+Bruker Alicona und PVA sind über deren Produkte belegt. Bei drei
+Mitgliedern wurden vorhandene Profile ergänzt. Die DENSO-Holding in
+Singapur ist mit ihrer Geschäftsbeziehung zu DENSO WAVE dokumentiert.
+
+30 neue Modell- und Systemeinträge sind belegt. CASTEC unterscheidet
+Armlast, Fahrzeugtraglast und den OMRON-Unterbau. Bruker Alicona benennt
+drei kollaborative Messsysteme. cts dokumentiert zwei integrierte
+Transporter auf einer OMRON LD90. Die PVA-Quellen belegen sechs Systeme
+für Beschichten und Dosieren, einschließlich der im September 2026
+vorgestellten DeltaFlex. Für Delta Electronics wurden vier
+SCARA-Bestellcodes anhand des Herstellerkatalogs verifiziert. Beim
+d.ASH-ER nennt dConstruct bis zu 10 kg Nutzlast sowie bis zu 1 m/s.
+Zwei Angaben zur Laufzeit bleiben aufgrund unterschiedlicher Werte offen.
+[Quellenbelege](../reports/competitor-batch-276-evidence.json)
+
+Der Katalog enthält 2.448 Firmenprofile und 5.625 Modelle, davon
+2.559 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.584 Warnungen. Die zusätzlichen 29 Warnungen betreffen unbelegte
+Einführungsjahre. Die 30 Modellseiten und zehn Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
