@@ -5920,3 +5920,25 @@ Der [Quellenbeleg](../reports/competitor-batch-226-evidence.json) führt
 Herstellerangaben, Firmenherkunft und offene Felder pro Modell. Der
 Daten-Audit ergab 4.632 Modelle, 0 Fehler und 1.642 Warnungen. Alle 828
 Unit-Tests bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 227 · Asien, EMEA und USA · 2026-12-03
+
+Zwölf Modelle und zehn Marken- oder Firmenprofile ergänzt. Der Abgleich
+erfasst alle elf Teilnehmer der beiden öffentlich gelisteten RoboNexus-
+Jahrgänge. ARTICARES und Mirle Group erhalten je zwei Modelle. Globotix
+ist mit dem historisch belegten Flexa-Projekt im Firmenprofil erfasst.
+Yours Robotics und Astra Intelligence sind mit verifizierten Anwendungen
+vertreten. Eindeutige Modellkennungen stehen bei beiden noch aus.
+
+In EMEA kamen drei Lackierroboter von b+m surface systems und Otom8s
+Lernplattform Atheer Origin hinzu. In den USA sind vier CNC-Systeme von
+VersaBuilt unter Fertigung einsortiert. Die vier vorhandenen Modelle von
+Weave Robotics und QSS erhielten neu geprüfte Angaben, darunter der Preis
+für Isaac 0 und die Modellseiten von Sara und Mohammad. Die bestehenden
+Firmen- und Modellpfade von Weave und QSS wurden beibehalten.
+
+Der [Quellenbeleg](../reports/competitor-batch-227-evidence.json) führt
+Produktquellen, Hersteller- und Integratorenrollen sowie offene Angaben.
+Der Daten-Audit ergab 4.644 Modelle, 0 Fehler und 1.653 Warnungen. Alle
+828 Unit-Tests und neun lokale Seitenprüfungen bestanden. Der wiederholte
+Produktimport ergab keine neuen Zeilen.
