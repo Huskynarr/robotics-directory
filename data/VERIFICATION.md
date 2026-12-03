@@ -8341,3 +8341,27 @@ Komponenten, davon 3.097 mit Primärquellen. Der Import-Dry-Run ergab
 0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
 ergab 0 Fehler und 3.080 Warnungen. Der Seitentest prüfte drei
 Produktseiten und neun Firmenprofile.
+
+## Batch 321 · A3-Mitglieder, Aida und Robotikkomponenten · 2026-12-03
+
+Die 16 offenen Einträge der ersten unfiltrierten A3-Seite sind geprüft.
+Über die Batches 320 und 321 wurden damit alle 25 angezeigten Einträge
+bewertet. 21 sind Firmenprofilen zugeordnet. Zu den übrigen vier hält
+der Bericht die Branche, die Ausbildungsrolle oder den Markt fest.
+
+Neun Firmenprofile kamen hinzu. Für ACS Motion Control sind der Hauptsitz
+in Israel und Standorte in den USA, Deutschland, China und Singapur
+belegt. Die bestehenden Profile von 4XROBOTS, ABB Robotics, ABICOR BINZEL
+und Adaptive Vision & Robotics erhielten zusätzliche Belege.
+
+Der Pflegeroboter Aida ist als vorgestelltes System mit Pilotanfragen
+erfasst. Dazu kommen fünf Drehgelenkantriebe und drei Fingergetriebe von
+ABASS Motion sowie zwei FireBird-Bilderfassungskarten von Active Silicon.
+Bei den Antrieben bleiben Nenn-, Spitzen- und Blockiermomente getrennt.
+[Quellenbelege](../reports/competitor-batch-321-evidence.json)
+
+Der Katalog enthält 2.793 Firmenprofile und 6.153 Modelle, Systeme und
+Komponenten, davon 3.108 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.091 Warnungen. Der Seitentest prüfte elf
+Produktseiten und 13 Firmenprofile.
