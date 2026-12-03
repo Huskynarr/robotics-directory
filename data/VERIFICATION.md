@@ -8502,3 +8502,32 @@ Komponenten, davon 3.151 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.126 Warnungen. Der Seitentest prüfte sieben
 Produktseiten und sechs Firmenprofile einschließlich Quellenlinks,
 Canonicals und der Zuordnung zu den Firmenprofilen.
+
+## Batch 327 · Automate 2026 Humanoid Robot Pavilion · 2026-12-03
+
+Fünf ausgewählte Aussteller sind abgeglichen. FORT Robotics, PSYONIC,
+Apex Sensing und XELA Robotics erhielten Firmenprofile. Hinzu kommt
+Zhejiang Fulai New Materials als Hersteller der FOS-Sensoren. Apex
+Sensing ist die US-Tochter und veröffentlicht die Modellspezifikationen.
+Die bestehende Firmen-URL von Noble Machines bleibt erhalten.
+
+Sieben Komponenten sind neu erfasst. FORTs Wireless E-Stop und Nano
+Safety Controller Pro gehören zu unterschiedlichen Produktreihen. Bei
+PSYONIC beziehen sich die Daten der Ability Hand auf die
+Robotikausführung. FOS-P100 und FOS-P300S sind den jeweiligen flachen
+und gekrümmten Fingerspitzen zugeordnet. XELAs uSPa 21 ist ein flaches
+Sensormodul. uSCu TEHA ist für die Tesollo DG-5F dokumentiert.
+
+Die Moby-Seite erhielt Belege zur Messe, zu Shimizus
+Entwicklungszusammenarbeit und zur Nutzung von Moby3 in der
+Halbleiterfertigung. ABB belegt die Entwicklung und Erprobung der
+Ability Hand mit GoFa. Herstellerstandorte, Messepräsenz und regionale
+Zusammenarbeit sind in den Belegen einzeln erfasst.
+[Quellenbelege](../reports/competitor-batch-327-evidence.json)
+
+Der Katalog enthält 2.820 Firmenprofile sowie 6.198 Modelle, Systeme
+und Komponenten, davon 3.159 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.133 Warnungen. Der Seitentest prüfte acht
+Produktseiten und sechs Firmenprofile einschließlich Quellenlinks,
+Canonicals und der Herstellerzuordnung.
