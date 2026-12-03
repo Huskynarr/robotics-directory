@@ -8265,3 +8265,18 @@ davon 3.034 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 3.017 Warnungen. Der Seitentest prüfte sechs Modellseiten, 18
 Firmenprofile und die 456 Mitgliedereinträge des Snapshots.
+
+## Batch 317 · Japan Robot Association und IAI-Marktbelege · 2026-12-03
+
+17 der 51 regulären JARA-Mitgliedereinträge wurden mit dem japanischen
+und englischen Verbandsverzeichnis abgeglichen. Davon sind 16 bestehenden
+Firmenprofilen zugeordnet. 32 SCARA-Varianten von IAI und die Multi-Pro-Zelle
+von JBM Engineering kamen hinzu. Für IAI sind das US-Angebot, der deutsche
+Vertrieb und Service sowie Niederlassungen in China und Thailand belegt.
+[Quellenbelege](../reports/competitor-batch-317-evidence.json)
+
+Der Katalog enthält 2.777 Firmenprofile und 6.112 Modelle und Systeme,
+davon 3.067 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 3.050 Warnungen. Der Seitentest prüfte 33 Modellseiten, 16 Firmenprofile
+und 17 Mitgliedereinträge.
