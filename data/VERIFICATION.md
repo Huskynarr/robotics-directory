@@ -7424,3 +7424,29 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.628 Warnungen. Die zusätzlichen acht Warnungen betreffen unbelegte
 Einführungsjahre. Acht Modellseiten und fünf Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 283 · AutomationSG, Singapur, Japan und USA · 2026-12-03
+
+Die sechste Seite umfasste 25 Mitgliedseinträge. Insgesamt sind 148 von
+206 abgeglichen. Die verbleibenden 58 beginnen bei Republic Polytechnic.
+Nexray, Obayashi Corporation, PPTC Technology Services und Ranpak erhielten
+eigene Profile. Der Abgleich ergänzt die Asien-Präsenz von Ranpak und
+Pepperl+Fuchs und belegt QuikBots Vereinbarungen mit FedEx und UPS.
+QuikCat und QuikFox waren bereits erfasst.
+
+Obayashi dokumentiert die beiden Generationen seines Sprühroboters für
+Brandschutzbeschichtungen und den Unterwasser-Inspektionsroboter DIAG.
+Der 2026 angekündigte Vertrag mit JTC betrifft mögliche Erprobungen in
+Singapur. OMRONs sechs i4L- und i4H-Modelle sind mit Nutzlast, Reichweite
+und Wiederholgenauigkeit erfasst. Der Hersteller nennt getrennte
+Auslauftermine für Europa und die übrigen Märkte.
+[Quellenbelege](../reports/competitor-batch-283-evidence.json)
+
+Der Katalog enthält 2.486 Firmenprofile und 5.680 Modelle und Systeme,
+davon 2.614 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.634 Warnungen. Die zusätzlichen sechs Warnungen betreffen unbelegte
+Einführungsjahre der i4-Modelle. Neun Modellseiten und sieben Firmenprofile
+wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+Die Firmenwebsite von PPTC erschien im Suchindex. Der direkte Abruf
+scheiterte an der Zertifikatsprüfung.
