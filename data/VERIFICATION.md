@@ -5903,3 +5903,20 @@ wurde keinem einzelnen Fahrzeug zugeordnet.
 Der [Quellenbeleg](../reports/competitor-batch-225-evidence.json) hält
 Herstellerangaben und Abgrenzungen fest. Daten-Audit mit 4.614 Modellen,
 0 Fehlern und 1.630 Warnungen. Zehn Integrationstests bestanden.
+
+## Batch 226 · Asien, EMEA und USA · 2026-12-03
+
+18 Modelle ergänzt. Die EMEA-Recherche erfasste neun kundenspezifische
+AFORMIC-Fahrzeuge aus der polnischen Herstellerbroschüre und fünf
+Varianten der ABB-Baureihen IRB 1700 und IRB 1700ID. Die Nennlasten und
+Abmessungen sind den jeweiligen Varianten zugeordnet.
+
+Spinoff Robotics aus Singapur erhält ALICE zur Fassadenpflege und METRON
+zur Inspektion von Brücken. Für den US-Markt ergänzt der Katalog Corvus One
+for Cold Chain und Outriders integriertes System für Verladehöfe. Acieta,
+MOTIV und Compact Robotics sind mit ihrer Integratorenrolle erfasst.
+
+Der [Quellenbeleg](../reports/competitor-batch-226-evidence.json) führt
+Herstellerangaben, Firmenherkunft und offene Felder pro Modell. Der
+Daten-Audit ergab 4.632 Modelle, 0 Fehler und 1.642 Warnungen. Alle 828
+Unit-Tests bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
