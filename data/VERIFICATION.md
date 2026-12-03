@@ -8393,29 +8393,6 @@ Komponenten, davon 3.113 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.092 Warnungen. Der Seitentest prüfte fünf
 Produktseiten und elf Firmenprofile.
 
-## Batch 324 · ENOSAD Robotik und Mechatronik, Türkei · 2026-12-03
-
-Die übrigen zwölf Firmenkarten sind abgeglichen. In beiden öffentlichen
-Sprachversionen sind damit alle 23 sichtbaren Einträge zugeordnet. Die
-Identität des zusätzlich gezählten 24. Mitglieds bleibt offen.
-
-Sechs Profile kamen hinzu. KUKA, Nachi-Fujikoshi, OMRON, SCHUNK,
-Stäubli und Yaskawa erhielten weitere Belege zu ihrer Tätigkeit in der
-Türkei. Neu im Katalog sind MIS-PICK, MIS-AGRO und fünf CubeBOX-Systeme.
-Die Belege zu Tezmaksan unterscheiden die Fertigung in Sivas, das
-US-Angebot und europäische Händler von Messeauftritten in Asien.
-Für das gezeigte MCFLY-System fehlt eine bestätigte Modellkennung.
-MIS-TOUCH bleibt wegen widersprüchlicher Angaben und offener
-Herstellerzuordnung ausstehend.
-[Quellenbelege](../reports/competitor-batch-324-evidence.json)
-
-Der Katalog enthält 2.812 Firmenprofile und 6.163 Modelle, Systeme und
-Komponenten, davon 3.122 mit Primärquellen. Der Import-Dry-Run ergab
-0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
-ergab 0 Fehler und 3.100 Warnungen. Der Seitentest prüfte sieben
-Produktseiten und zwölf Firmenprofile einschließlich Canonicals,
-Quellenlinks und Zuordnung der Produkte zu ihren Profilen.
-
 ## Batch 323 · ENOSAD Robotik und Mechatronik, Türkei · 2026-12-03
 
 Die ENOSAD-Kategorie nennt 24 Mitglieder und zeigt 23 verlinkte
@@ -8442,3 +8419,56 @@ Komponenten, davon 3.115 mit Primärquellen. Der Import-Dry-Run ergab
 0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
 ergab 0 Fehler und 3.093 Warnungen. Der Seitentest prüfte zwei
 Produktseiten und elf Firmenprofile.
+
+## Batch 324 · ENOSAD Robotik und Mechatronik, Türkei · 2026-12-03
+
+Die übrigen zwölf Firmenkarten sind abgeglichen. In beiden öffentlichen
+Sprachversionen sind damit alle 23 sichtbaren Einträge zugeordnet. Die
+Identität des zusätzlich gezählten 24. Mitglieds bleibt offen.
+
+Sechs Profile kamen hinzu. KUKA, Nachi-Fujikoshi, OMRON, SCHUNK,
+Stäubli und Yaskawa erhielten weitere Belege zu ihrer Tätigkeit in der
+Türkei. Neu im Katalog sind MIS-PICK, MIS-AGRO und fünf CubeBOX-Systeme.
+Die Belege zu Tezmaksan unterscheiden die Fertigung in Sivas, das
+US-Angebot und europäische Händler von Messeauftritten in Asien.
+Für das gezeigte MCFLY-System fehlt eine bestätigte Modellkennung.
+MIS-TOUCH bleibt wegen widersprüchlicher Angaben und offener
+Herstellerzuordnung ausstehend.
+[Quellenbelege](../reports/competitor-batch-324-evidence.json)
+
+Der Katalog enthält 2.812 Firmenprofile und 6.163 Modelle, Systeme und
+Komponenten, davon 3.122 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.100 Warnungen. Der Seitentest prüfte sieben
+Produktseiten und zwölf Firmenprofile einschließlich Canonicals,
+Quellenlinks und Zuordnung der Produkte zu ihren Profilen.
+
+## Batch 325 · Nachi-Fujikoshi in Japan, EMEA und den USA · 2026-12-03
+
+Alle 35 Modellseiten im türkischen NACHI-Katalog sind erfasst. Zwanzig
+führen zu neuen Modellen. Dreizehn wurden bestehenden Katalogmodellen
+zugeordnet. Die beiden EZ03-Seiten sind auf Familienebene zugeordnet,
+da die türkischen Detailseiten den Hub und die Revision nicht ausweisen.
+Die japanischen und US-Unterlagen belegen zusätzlich LP130-01 und
+LP180-01. So kamen insgesamt 22 Modelle der LP-, MC-, MZ- und SRA-Serien
+hinzu.
+
+Die japanische Spezifikation und das US-Datenblatt bestätigen fünf
+Achsen für den MC500P. Die türkische Seite nennt sechs. Beim MC1000DL
+führt der japanische Katalog ±0,09 mm Pose-Wiederholgenauigkeit auf.
+Das US-Datenblatt nennt ±0,3 mm Positionswiederholgenauigkeit unter
+seinen Prüfbedingungen. Beide Angaben sind am Modell belegt. Beim
+MZ50F unterscheiden sich außerdem die veröffentlichten Massen. Die
+genaue Zuordnung zu den Ausführungen bleibt offen.
+
+Das Firmenprofil verlinkt die Robotiksparte in Toyama, das technische
+Zentrum in Bangkok, die europäischen Standorte in Krefeld und Istanbul
+sowie die Service- und Schulungskontakte in Novi, Michigan.
+[Quellenbelege](../reports/competitor-batch-325-evidence.json)
+
+Der Katalog enthält 2.812 Firmenprofile und 6.185 Modelle, Systeme und
+Komponenten, davon 3.144 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.122 Warnungen. Geprüft wurden alle 22 neuen
+Produktseiten sowie das Firmenprofil mit Canonicals, Quellenlinks,
+strukturierten technischen Daten und gegenseitiger Verlinkung.
