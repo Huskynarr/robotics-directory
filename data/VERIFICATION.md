@@ -8299,3 +8299,24 @@ Komponenten, davon 3.085 mit Primärquellen. Der Import-Dry-Run ergab
 0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
 ergab 0 Fehler und 3.068 Warnungen. Der Seitentest prüfte 18 Modellseiten,
 19 Firmenprofile und die 34 bisher abgeglichenen Mitgliedereinträge.
+
+## Batch 319 · JARA-Abschluss und Hokuyo-LiDAR · 2026-12-03
+
+Alle 51 regulären JARA-Mitgliedseinträge wurden über die Batches 317 bis
+319 anhand der japanischen und englischen Verbandslisten abgeglichen.
+50 Einträge sind bestehenden oder neu verifizierten Firmenprofilen
+zugeordnet. Für JMU Defense Systems ist die Mitgliedschaft dokumentiert.
+
+Neun Hokuyo-LiDAR-Modelle kamen mit reflektanzabhängigen Reichweiten,
+Sichtfeld und Unterschieden zwischen Standard- und Sondervarianten hinzu.
+Hokuyo Automatic USA erhielt ein eigenes Vertriebs- und Supportprofil.
+56 einzelne Marktbelege erfassen unter anderem Niederlassungen und
+Vertriebspartner. Bei Hirata sind die Liquidationsverfahren der
+deutschen und thailändischen Gesellschaften dokumentiert.
+[Quellenbelege](../reports/competitor-batch-319-evidence.json)
+
+Der Katalog enthält 2.780 Firmenprofile und 6.139 Modelle, Systeme und
+Komponenten, davon 3.094 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.077 Warnungen. Der Seitentest prüfte neun
+Produktseiten, 19 Firmenprofile und alle 51 Mitgliedereinträge.
