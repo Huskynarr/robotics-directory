@@ -7701,3 +7701,28 @@ davon 2.819 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.816 Warnungen. 40 Modellseiten und 18 Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 294 · Odense Robotics, Dänemark und USA · 2026-12-03
+
+Die Seiten 11 und 12 des Odense-Verzeichnisses umfassen 24
+Mitgliedseinträge. Insgesamt sind 144 von 456 abgeglichen.
+Sechs Firmenprofile und 19 Modelle und Systeme kamen hinzu.
+SANOVO dokumentiert Standorte in Dänemark, den USA, Malaysia,
+China und Japan. Der Katalog führt zwölf SANOVO-Systeme für
+Palettieren, Verpacken und Materialtransport. Das Datenblatt des
+Case Palletizer 600 nennt 600 Kisten pro Stunde. Die abweichenden
+Angaben auf den Produktseiten sind im Quellenbericht vermerkt.
+
+Die bestehende ARTHUR-Modellseite dokumentiert die getrennten
+FDA-Akten K260190 für das Ultraschallsystem und K260192 für die
+DIANA-Software. Das bestehende ROPCA-Profil hat seine URL behalten.
+ROICO bietet Bobby mit betreutem Einsatz vor Ort an. Die
+Partnerschaft mit Robotize führt zum US-Integrator NOVA Automation
+in Denver, dessen sechs Robotiksysteme erfasst sind.
+[Quellenbelege](../reports/competitor-batch-294-evidence.json)
+
+Der Katalog enthält 2.577 Firmenprofile und 5.892 Modelle und Systeme,
+davon 2.839 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.835 Warnungen. 20 Modellseiten und neun Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
