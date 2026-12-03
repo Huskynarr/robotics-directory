@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-03",
+  "updatedAt": "2026-12-03",
   "scope": "Selected fields only; unmarked fields remain unverified. Manufacturer documentation is not independent testing.",
   "reviews": [
     {
@@ -152370,113 +152370,156 @@
       "model": "R12 Rex Scrub",
       "sources": [
         {
-          "name": "LionsBot - R12 Rex CS launch release",
-          "type": "manufacturer",
-          "url": "https://www.lionsbot.com/news/r12-rex-cs-launch",
-          "checkedAt": "2026-11-03"
+          "name": "LionsBot — R12 Rex Scrub and CS technical brochure (Central Cleaning copy)",
+          "url": "https://centralcleaning.com.au/PDF/3503_CCS_LionsBot_Rex_Brochure_Final2.pdf#page=11",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "LionsBot — ISSA Chicago 2022",
+          "url": "https://www.lionsbot.com/news/issa-chicago-2022",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
-      "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-161/source-7.html",
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
       "fields": {
         "price": {
           "value": "Not disclosed",
-          "status": "not-documented",
-          "note": "No numeric R12 Rex CS price is published; the catalog rental figure is unsupported and cleared."
+          "status": "documented",
+          "note": "Published price remains unverified."
         },
         "weight": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No R12 Rex CS mass is published."
+          "value": "549.5 kg transport; 689.5 kg cleaning",
+          "status": "documented"
         },
         "size": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No R12 Rex CS dimensions are published."
+          "value": "1,675 × 870 × 1,473 mm (L × W × H)",
+          "status": "documented"
         },
         "batteryLife": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No battery capacity is published; the release describes swappable batteries for double shifts."
+          "value": "250 Ah AGM; 8–10 h runtime",
+          "status": "documented"
         },
         "maxRuntime": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No run time is published; the catalog 300 min is unsupported and cleared."
-        },
-        "payload": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No payload rating is published."
+          "value": "8–10 h",
+          "status": "documented"
         },
         "speed": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No linear cleaning speed is published."
+          "value": "1.4 m/s cleaning; 0.7 m/s transport (brochure)",
+          "status": "documented",
+          "note": "Cleaning and transport values follow the named rows in the brochure."
         },
         "terrain": {
-          "value": "Warehouses, factories, distribution centres and large indoor spaces",
-          "status": "documented",
-          "note": "LionsBot R12 Rex CS launch release."
+          "value": "Large indoor hard floors; maximum slope 6° in the brochure",
+          "status": "documented"
         },
         "ipRating": {
           "value": "",
           "status": "not-documented",
-          "note": "No configuration-specific value is published in the reviewed native manufacturer text; family figures and system-level claims are not substituted."
+          "note": "A Scrub-specific IP rating remains unverified."
         },
         "chargingTime": {
-          "value": "",
-          "status": "not-documented",
-          "note": "An optional refuel station is described without a charge duration."
-        },
-        "dof": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No articulated degrees of freedom are published."
-        },
-        "handType": {
-          "value": "None; autonomous sweeper-scrubber",
-          "status": "documented",
-          "note": "LionsBot R12 Rex CS is a floor-cleaning machine without a manipulator arm."
-        },
-        "ageRange": {
-          "value": "",
-          "status": "not-documented",
-          "note": "Not applicable to a commercial cleaning machine."
+          "value": "8 h",
+          "status": "documented"
         },
         "website": {
-          "value": "https://www.lionsbot.com/news/r12-rex-cs-launch",
-          "status": "documented",
-          "note": "LionsBot R12 Rex CS launch release."
+          "value": "https://centralcleaning.com.au/PDF/3503_CCS_LionsBot_Rex_Brochure_Final2.pdf#page=11",
+          "status": "documented"
         },
         "description": {
-          "value": "The LionsBot R12 Rex CS is an autonomous sweeper-scrubber for warehouses, factories, distribution centres and large indoor spaces. The February 1, 2023 launch release documents a 1,270 mm cleaning width, up to 95 kg brush pressure, twin cylindrical nylon-carbide coated brushes, side brushes, 3D LiDAR coverage of 200 m with 3D SLAM navigation, up to 100,000 square feet cleaned per charge, a powder-coated steel chassis, stainless steel brush deck, roto-moulded tank, swappable batteries for double shifts and an optional refuel station. It can be controlled by mobile app, touchscreen or manually and managed through LionsCloud. No numeric price, mass, dimensions, run time, IP rating or charging time is published.",
-          "status": "documented",
-          "note": "LionsBot R12 Rex CS launch release; cleaning width, brush pressure, LiDAR coverage and navigation are manufacturer statements. The 100,000 square feet figure is coverage per charge, not an hourly rate."
+          "value": "The R12 Rex Scrub is an autonomous industrial scrubber with two disc brushes or pads. The LionsBot brochure specifies a working width of 810 mm, up to 80 kg of brush pressure and 8–10 hours of runtime.",
+          "status": "documented"
         },
         "releaseDate": {
-          "value": "2023",
-          "status": "documented",
-          "note": "LionsBot R12 Rex CS launch release dated February 1, 2023."
+          "value": "",
+          "status": "not-documented",
+          "note": "The Chicago 2022 show confirms prior public presentation. A commercial launch date remains unverified."
         },
         "workingWidth": {
-          "value": "1,270 mm",
-          "status": "documented",
-          "note": "LionsBot R12 Rex CS launch release."
-        },
-        "areaRate": {
-          "value": "",
-          "status": "not-documented",
-          "note": "The 100,000 square feet figure is coverage per charge, not an area rate."
+          "value": "810 mm brushes; 950 mm squeegee",
+          "status": "documented"
         },
         "waterTankCapacity": {
-          "value": "",
-          "status": "not-documented",
-          "note": "No configuration-specific value is published in the reviewed native manufacturer text; family figures and system-level claims are not substituted."
+          "value": "140 L solution; 140 L recovery",
+          "status": "documented"
         },
         "minAisleWidth": {
           "value": "",
           "status": "not-documented",
-          "note": "No configuration-specific value is published in the reviewed native manufacturer text; family figures and system-level claims are not substituted."
+          "note": "The brochure does not specify a minimum aisle width."
+        }
+      }
+    },
+    {
+      "robotId": "lionsbot-r12-rex-cs",
+      "manufacturer": "LionsBot",
+      "model": "R12 Rex CS",
+      "sources": [
+        {
+          "name": "LionsBot — R12 Rex CS launch",
+          "url": "https://www.lionsbot.com/news/r12-rex-cs-launch",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "LionsBot — R12 Rex Scrub and CS technical brochure (Central Cleaning copy)",
+          "url": "https://centralcleaning.com.au/PDF/3503_CCS_LionsBot_Rex_Brochure_Final2.pdf#page=11",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "LionsBot — ISSA Chicago 2022",
+          "url": "https://www.lionsbot.com/news/issa-chicago-2022",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "fields": {
+        "weight": {
+          "value": "585 kg transport; 748 kg cleaning",
+          "status": "documented"
+        },
+        "size": {
+          "value": "1,715 × 938 × 1,473 mm (L × W × H)",
+          "status": "documented"
+        },
+        "maxRuntime": {
+          "value": "3.5–4.5 h",
+          "status": "documented"
+        },
+        "chargingTime": {
+          "value": "8 h",
+          "status": "documented"
+        },
+        "website": {
+          "value": "https://www.lionsbot.com/news/r12-rex-cs-launch",
+          "status": "documented"
+        },
+        "description": {
+          "value": "Autonomous combined sweeper and scrubber for factories, warehouses and distribution centres.",
+          "status": "documented"
+        },
+        "releaseDate": {
+          "value": "2023",
+          "status": "documented",
+          "note": "The February 2023 launch follows the October 2022 US unveiling."
+        },
+        "workingWidth": {
+          "value": "780 mm without side brushes; 1,270 mm with side brushes",
+          "status": "documented",
+          "note": "The launch and specification table give 1,270 mm with side brushes. The 2022 Chicago unveiling reported 115 cm."
+        },
+        "areaRate": {
+          "value": "",
+          "status": "not-documented",
+          "note": "LionsBot states a per-charge coverage figure. An hourly rate remains unverified."
+        },
+        "waterTankCapacity": {
+          "value": "",
+          "status": "not-documented",
+          "note": "The CS-specific column documents a debris tray. Its water capacities remain unverified."
         }
       }
     },

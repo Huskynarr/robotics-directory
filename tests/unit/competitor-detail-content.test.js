@@ -239,7 +239,7 @@ describe('per-URL directory detail content coverage', () => {
       read('listing-reviews').reviews,
     );
     expect(read('coverage').sourceDetailContentCoverage).toEqual(expected);
-    expect(read('coverage').specificationEvidenceCoverage.reviewedCatalogModels).toBe(1468);
+    expect(read('coverage').specificationEvidenceCoverage.reviewedCatalogModels).toBe(1469);
     expect(expected.scope).toContain('not content review');
   });
 });

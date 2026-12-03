@@ -7324,3 +7324,29 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.594 Warnungen. Die zusätzlichen drei Warnungen betreffen unbelegte
 Einführungsjahre. Drei Modellseiten und acht Firmenprofile wurden auf
 Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 279 · AutomationSG, Singapur · 2026-12-03
+
+Die vierte Seite umfasste 24 Mitgliedseinträge. Insgesamt sind 99 von
+206 abgeglichen. Die verbleibenden 107 beginnen bei LKH Precicon.
+Jeff Supplies, JPSG Robotic und Kinergy erhielten eigene Profile.
+Für ifm, igus, Kawasaki Robotics und LionsBot wurden die Beziehungen
+zum singapurischen Markt belegt.
+
+Sechs neue Modelle und Systeme wurden aufgenommen. igus dokumentiert den
+DLE-RG-0003 sowie zwei ReBeLMove-Plattformen. Kinergy beschreibt seinen
+Auto Frame Loader für drahtgebondete Leadframes. Nilfisk belegt beim
+SC25 die Zusammenarbeit mit LionsBot, die Fertigung in Singapur und
+erste EMEA-Auslieferungen im dritten Quartal 2024. LionsBots R12 Rex
+Scrub erhielt korrigierte Daten für die Variante mit Tellerbürsten.
+Der separate CS kehrt und schrubbt mit Zylinder- und Seitenbürsten.
+Für die technischen Daten der beiden Varianten ist ein erreichbarer
+Nachdruck der LionsBot-Broschüre verlinkt.
+[Quellenbelege](../reports/competitor-batch-279-evidence.json)
+
+Der Katalog enthält 2.463 Firmenprofile und 5.642 Modelle, davon
+2.576 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.599 Warnungen. Fünf weitere Warnungen betreffen unbelegte
+Einführungsjahre. Sieben Modellseiten und acht Firmenprofile wurden
+auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.

@@ -82320,51 +82320,56 @@
         "manufacturer": "LionsBot",
         "model": "R12 Rex Scrub",
         "price": "Not disclosed",
-        "weight": "",
-        "size": "",
-        "batteryLife": "",
-        "maxRuntime": "",
-        "tags": "commercial;vacuum;mop;scrub;industrial;ai-powered",
-        "handType": "None; autonomous sweeper-scrubber",
+        "weight": "549.5 kg transport; 689.5 kg cleaning",
+        "size": "1,675 × 870 × 1,473 mm (L × W × H)",
+        "batteryLife": "250 Ah AGM; 8–10 h runtime",
+        "maxRuntime": "8–10 h",
+        "tags": "commercial;mop;scrub;industrial;lidar;autonomous-nav",
+        "handType": "Autonomous floor scrubber with manual override",
         "dof": "",
         "payload": "",
-        "speed": "",
-        "terrain": "Warehouses, factories, distribution centres and large indoor spaces",
+        "speed": "1.4 m/s cleaning; 0.7 m/s transport (brochure)",
+        "terrain": "Large indoor hard floors; maximum slope 6° in the brochure",
         "ipRating": "",
         "ageRange": "",
-        "website": "https://www.lionsbot.com/news/r12-rex-cs-launch",
+        "website": "https://centralcleaning.com.au/PDF/3503_CCS_LionsBot_Rex_Brochure_Final2.pdf#page=11",
         "image": "images/cleaning/lionsbot-r12-rex-scrub.webp",
         "video": "",
         "gallery": "",
-        "description": "The LionsBot R12 Rex CS is an autonomous sweeper-scrubber for warehouses, factories, distribution centres and large indoor spaces. The February 1, 2023 launch release documents a 1,270 mm cleaning width, up to 95 kg brush pressure, twin cylindrical nylon-carbide coated brushes, side brushes, 3D LiDAR coverage of 200 m with 3D SLAM navigation, up to 100,000 square feet cleaned per charge, a powder-coated steel chassis, stainless steel brush deck, roto-moulded tank, swappable batteries for double shifts and an optional refuel station. It can be controlled by mobile app, touchscreen or manually and managed through LionsCloud. No numeric price, mass, dimensions, run time, IP rating or charging time is published.",
-        "releaseDate": "2023",
-        "chargingTime": "",
-        "workingWidth": "1,270 mm",
+        "description": "The R12 Rex Scrub is an autonomous industrial scrubber with two disc brushes or pads. The LionsBot brochure specifies a working width of 810 mm, up to 80 kg of brush pressure and 8–10 hours of runtime.",
+        "releaseDate": "",
+        "chargingTime": "8 h",
+        "workingWidth": "810 mm brushes; 950 mm squeegee",
         "areaRate": "",
-        "waterTankCapacity": "",
+        "waterTankCapacity": "140 L solution; 140 L recovery",
         "minAisleWidth": ""
       },
       "highlights": [
-        "The LionsBot R12 Rex CS is an autonomous sweeper-scrubber for warehouses, factories and distribution centres.",
-        "The February 1, 2023 release documents a 1,270 mm cleaning width and up to 95 kg brush pressure.",
-        "Twin cylindrical nylon-carbide coated brushes and side brushes clean edges in a single pass.",
-        "It uses 3D LiDAR coverage of 200 m with 3D SLAM and cleans up to 100,000 square feet per charge.",
-        "Swappable batteries support double shifts, with an optional refuel station and LionsCloud fleet management."
+        "Two 16-inch brushes or pads cover an 810 mm path with a 950 mm squeegee.",
+        "LionsBot lists 8–10 hours of operation and eight hours of charging.",
+        "Supports app and touchscreen operation with a manual override.",
+        "Separate solution and recovery tanks each hold 140 L."
       ],
       "sources": [
         {
-          "name": "LionsBot - R12 Rex CS launch release",
-          "type": "manufacturer",
-          "url": "https://www.lionsbot.com/news/r12-rex-cs-launch",
-          "checkedAt": "2026-11-03"
+          "name": "LionsBot — R12 Rex Scrub and CS technical brochure (Central Cleaning copy)",
+          "url": "https://centralcleaning.com.au/PDF/3503_CCS_LionsBot_Rex_Brochure_Final2.pdf#page=11",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "LionsBot — ISSA Chicago 2022",
+          "url": "https://www.lionsbot.com/news/issa-chicago-2022",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
         }
       ],
       "discoveredIn": [
         "https://www.lionsbot.com/"
       ],
-      "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-161/source-7.html",
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
       "reviewScope": "selected-fields-and-product-highlights",
-      "reviewNotes": "Batch161. Native manufacturer pages read as text only; no research browser, visual inspection, OCR or media reuse. R5, R3 Scrub Pro and R3 Vac are three current machines, not tiers; R12 Rex CS is a separate 2023 sweeper-scrubber. Unsupported catalog price and runtime values are cleared. No login, forms, contact, messages or transactions. All USPs, complete portfolios and leadership remain unproven."
+      "reviewNotes": "The manufacturer’s two-column brochure distinguishes the disc-brush Scrub from the cylindrical-brush CS. The October 2022 show report establishes prior public presentation of Scrub."
     },
     {
       "row": {
@@ -126548,6 +126553,228 @@
       "reviewedFrom": "reports/competitor-batch-278-evidence.json",
       "reviewScope": "selected-fields-and-product-highlights",
       "reviewNotes": "AWV is the publicly used product-family designation. The 650 kg figure describes the documented 2022 riding arena vehicle before the implement."
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "igus",
+        "model": "DLE-RG-0003",
+        "price": "Not disclosed",
+        "tags": "industrial;gantry;pick-and-place;xyz",
+        "website": "https://www.igus.sg/product/dle-rg-0003?artnr=DLE-RG-0003",
+        "description": "Three-axis drylin gantry robot for handling and stacking parts in a rectangular work area.",
+        "dof": "3",
+        "payload": "Up to 5 kg",
+        "speed": "Up to 0.5 m/s",
+        "armRepeatability": "±0.5 mm"
+      },
+      "highlights": [
+        "Up to 5 kg payload across an 800 × 800 × 500 mm work area.",
+        "The product page lists ±0.5 mm repeatability and optional robot control hardware."
+      ],
+      "sources": [
+        {
+          "name": "igus Singapore — DLE-RG-0003 technical data",
+          "url": "https://www.igus.sg/product/dle-rg-0003?artnr=DLE-RG-0003",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Work area is the XYZ movement envelope. Controller and tooling are application options."
+    },
+    {
+      "row": {
+        "category": "commercial",
+        "manufacturer": "igus",
+        "model": "ReBeLMove",
+        "price": "Not disclosed",
+        "tags": "commercial;warehouse;logistics;amr;autonomous-nav",
+        "website": "https://www.igus.com/product/REBEL-MOVE-KIT-01",
+        "description": "Autonomous mobile robot for transporting materials and tools inside industrial facilities.",
+        "payload": "50 kg onboard; up to 100 kg tensile load",
+        "maxRuntime": "8 hours"
+      },
+      "highlights": [
+        "The REBEL-MOVE-KIT-01 includes the mobile platform, dock and manual controller.",
+        "Offers integrated fleet management, a REST API and physical I/O."
+      ],
+      "sources": [
+        {
+          "name": "igus — ReBeLMove",
+          "url": "https://www.igus.com/product/REBEL-MOVE-KIT-01",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The 50 kg onboard rating and 100 kg tensile weight describe different load modes."
+    },
+    {
+      "row": {
+        "category": "commercial",
+        "manufacturer": "igus",
+        "model": "ReBeLMove Pro",
+        "price": "Not disclosed",
+        "tags": "commercial;warehouse;logistics;amr;autonomous-nav",
+        "website": "https://www.igus.com/product/REBEL-MOVE-PRO-0000-01",
+        "description": "Autonomous mobile base for line replenishment, small load carriers and trolley movement.",
+        "payload": "Up to 250 kg onboard; up to 900 kg towing",
+        "maxRuntime": "Approximately 8 hours"
+      },
+      "highlights": [
+        "igus lists up to 250 kg onboard and 900 kg towing capacity.",
+        "Optional fleet management supports VDA 5050. REST and physical I/O connect workstations and facility equipment."
+      ],
+      "sources": [
+        {
+          "name": "igus — ReBeLMove Pro",
+          "url": "https://www.igus.com/product/REBEL-MOVE-PRO-0000-01",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "Specifications are for base REBEL-MOVE-PRO-0000-01. Application kits use separate order codes."
+    },
+    {
+      "row": {
+        "category": "commercial",
+        "manufacturer": "Kinergy",
+        "model": "Auto Frame Loader",
+        "price": "Not disclosed",
+        "tags": "commercial;manufacturing;assembly;semiconductor;robotic-cell",
+        "website": "https://www.hkexnews.hk/listedco/listconews/sehk/2022/0422/2022042201378.pdf#page=4",
+        "description": "Kinergy semiconductor packaging equipment for loading wire-bonded leadframes before encapsulation."
+      },
+      "highlights": [
+        "Uses a robot arm to take fragile leadframes from magazines and transfer them onto a loading frame."
+      ],
+      "sources": [
+        {
+          "name": "Kinergy Corporation — 2021 Annual Report, corporate profile (HKEX filing)",
+          "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2022/0422/2022042201378.pdf#page=4",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The annual report uses Auto Frame Loader as the equipment name. A catalog number and current sales status remain open."
+    },
+    {
+      "row": {
+        "category": "cleaning",
+        "manufacturer": "LionsBot",
+        "model": "R12 Rex CS",
+        "price": "Not disclosed",
+        "tags": "commercial;mop;scrub;sweeper;industrial;lidar;autonomous-nav",
+        "website": "https://www.lionsbot.com/news/r12-rex-cs-launch",
+        "description": "Autonomous combined sweeper and scrubber for factories, warehouses and distribution centres.",
+        "weight": "585 kg transport; 748 kg cleaning",
+        "size": "1,715 × 938 × 1,473 mm (L × W × H)",
+        "maxRuntime": "3.5–4.5 h",
+        "chargingTime": "8 h",
+        "workingWidth": "780 mm without side brushes; 1,270 mm with side brushes",
+        "releaseDate": "2023"
+      },
+      "highlights": [
+        "Two cylindrical brushes and side brushes sweep and scrub in a single pass.",
+        "The brochure lists 780 mm without side brushes and 1,270 mm with side brushes.",
+        "Uses a swappable battery. An optional station charges the robot and services its water tanks.",
+        "The brochure lists up to 95 kg brush pressure and a 9.5 L debris tray."
+      ],
+      "sources": [
+        {
+          "name": "LionsBot — R12 Rex CS launch",
+          "url": "https://www.lionsbot.com/news/r12-rex-cs-launch",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "LionsBot — R12 Rex Scrub and CS technical brochure (Central Cleaning copy)",
+          "url": "https://centralcleaning.com.au/PDF/3503_CCS_LionsBot_Rex_Brochure_Final2.pdf#page=11",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "LionsBot — ISSA Chicago 2022",
+          "url": "https://www.lionsbot.com/news/issa-chicago-2022",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The Chicago 2022 unveiling report lists 115 cm. The February 2023 launch and brochure specify 1,270 mm with side brushes."
+    },
+    {
+      "row": {
+        "category": "cleaning",
+        "manufacturer": "Nilfisk",
+        "model": "SC25",
+        "price": "Not disclosed",
+        "tags": "commercial;mop;scrub;lidar;autonomous-nav",
+        "website": "https://www.nilfisk.com/en-gb/professional/campaigns/sc25/",
+        "description": "Compact autonomous floor scrubber-dryer developed by Nilfisk with LionsBot and manufactured in Singapore.",
+        "size": "722 × 654 × 911 mm (L × W × H)",
+        "weight": "126.9 kg including water and batteries",
+        "maxRuntime": "Up to 3 h",
+        "speed": "Up to 3.6 km/h autonomous",
+        "workingWidth": "36.6 cm scrub path",
+        "areaRate": "Up to 1,317 m²/h theoretical",
+        "waterTankCapacity": "22 L solution",
+        "releaseDate": "2024"
+      },
+      "highlights": [
+        "One cylindrical brush covers a 36.6 cm scrub path.",
+        "The manufacturer lists up to three hours of running time and a 22 L solution tank.",
+        "Nilfisk recorded its first EMEA sales and shipments in Q3 2024."
+      ],
+      "sources": [
+        {
+          "name": "Nilfisk — SC25 product introduction",
+          "url": "https://www.nilfisk.com/en-gb/professional/campaigns/sc25/",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "Nilfisk — SC25 September 2024 specification table",
+          "url": "https://www.nilfisk.com/media/awue0pax/uk-2024-sc25-brochure-updated.pdf#page=4",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "Nilfisk — SC25 FAQ",
+          "url": "https://www.nilfisk.com/media/u0cbb1eh/sc25-faq.pdf#page=2",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "Nilfisk — Q3 2024 results presentation",
+          "url": "https://investor.nilfisk.com/static-files/5ce513e5-7ca3-40fc-9129-173860d0d863#page=7",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        },
+        {
+          "name": "Nilfisk — SC25 July 2024 brochure",
+          "url": "https://www.nilfisk.com/media/neifvzwk/uki-2024-sc25-brochure.pdf#page=4",
+          "checkedAt": "2026-12-03",
+          "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "reports/competitor-batch-279-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights",
+      "reviewNotes": "The 22 L value follows the September 2024 brochure and FAQ. The July 2024 brochure prints 24 L."
     }
   ]
 }
