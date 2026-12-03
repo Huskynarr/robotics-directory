@@ -5961,3 +5961,22 @@ Der [Quellenbeleg](../reports/competitor-batch-228-evidence.json) führt
 die geprüften Produkte, Firmen und Modellzuordnungen. Der Daten-Audit
 ergab 4.661 Modelle, 0 Fehler und 1.669 Warnungen. Alle 828 Unit-Tests
 bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 229 · Asien, EMEA und USA · 2026-12-03
+
+15 Modelle und sechs Marken- oder Firmenprofile ergänzt. Neun ARBURG-
+Systeme decken Angussentnahme und lineares Handling beim Spritzguss ab.
+Traglasten und Hübe sind der jeweiligen Ausführung zugeordnet. ASS
+Maschinenbau ist mit Greiferbau und Systemintegration vertreten.
+
+Der Abgleich mit TAIROA führte zu drei Reinigungsrobotern aus Matsuteks
+Taiwan-Shop. Die Modelle behalten ihre ausgewiesenen Marken. Die
+beobachteten TWD-Preise stehen bei den Produktbelegen. Für Intelitek
+wurden drei Lernarme aus Produktseiten und Datenblättern erfasst.
+Der Katalogbeleg unterscheidet den US-Anbieter, den historischen
+SCORBOT-Markennachweis und die separat angebotenen Yaskawa-Arme.
+
+Der [Quellenbeleg](../reports/competitor-batch-229-evidence.json)
+dokumentiert die geprüften Firmen und Modellvarianten. Der Daten-Audit
+ergab 4.676 Modelle, 0 Fehler und 1.684 Warnungen. Alle 828 Unit-Tests
+bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
