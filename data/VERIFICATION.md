@@ -6419,3 +6419,27 @@ Der Katalog enthält 5.221 Modelle, davon 2.149 mit Primärquellen, und
 Alle 828 Unit-Tests sowie die lokalen Prüfungen von 29 Modellseiten und
 35 betroffenen Firmenprofilen bestanden. Der wiederholte Produktimport
 ergab keine neuen Zeilen.
+
+## Batch 246 · Proxinnov · 2026-12-03
+
+Alle 65 Einzelprofile im Proxinnov-Filter „Intégrateurs, BE et concepteurs“
+sind geprüft. 42 Einträge sind einem Robotikprofil zugeordnet, davon 40
+neuen. Für die übrigen 23 Einträge dokumentiert der
+[Quellenbeleg](../reports/competitor-batch-246-evidence.json) die
+angrenzende Tätigkeit, die im jeweiligen Mitgliedsprofil beschrieben
+wird. Die Landesangabe bezeichnet die erfasste Niederlassung oder den
+Marktauftritt. Das gilt etwa für Hupico, dessen französische und belgische
+Gesellschaften rechtlich getrennt sind.
+
+JYGA ist mit Pal’it Air und Pal’it One ergänzt. Die Lastangabe von bis zu
+20 kg beim Pal’it One gilt je Karton. Die Firma gibt für die Zelle bis zu
+16 Kartons pro Minute an. Fünf neue Firmenprofile haben Verbands- oder
+Registernachweise und noch keine verifizierte Firmenwebsite. Die Seiten
+dieser fünf Profile bleiben über das Verzeichnis erreichbar und tragen
+`noindex`.
+
+Der Katalog enthält 5.223 Modelle, davon 2.151 mit Primärquellen, und
+1.833 Firmenprofile. Der Daten-Audit ergab 0 Fehler und 2.208 Warnungen.
+Alle 828 Unit-Tests, zwei Modellseiten und 40 Firmenprofile wurden
+erfolgreich geprüft. Der wiederholte Produktimport ergab keine neuen
+Zeilen.
