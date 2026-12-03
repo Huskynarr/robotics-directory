@@ -5980,3 +5980,22 @@ Der [Quellenbeleg](../reports/competitor-batch-229-evidence.json)
 dokumentiert die geprüften Firmen und Modellvarianten. Der Daten-Audit
 ergab 4.676 Modelle, 0 Fehler und 1.684 Warnungen. Alle 828 Unit-Tests
 bestanden. Der wiederholte Produktimport ergab keine neuen Zeilen.
+
+## Batch 230 · Asien, EMEA und USA · 2026-12-03
+
+Elf Modelle und sieben Firmenprofile ergänzt. Für Taiwan kamen acht
+LEANTEC-Arme und das gemeinsam mit Taipower entwickelte Inspektionssystem
+WATT-E hinzu. Für den 7-kg-Arm sind die Standard- und die Hohlwellenvariante
+einzeln belegt. Bei WATT-E bleibt der genaue Fahrgestellhersteller offen.
+
+Die zehn Einträge auf der ersten Seite der VDMA-Robotik-Mitgliederliste
+sind im Beleg vollständig zugeordnet. Dazu zählen das europäische
+Vertriebsangebot des australischen ANCA AR300, ATLANTA als
+Antriebskomponentenhersteller und Florian Bauer als Integrator. Für den
+US-Markt wurde Tormachs ZA6 anhand des Herstellerhandbuchs erfasst.
+
+Der [Quellenbeleg](../reports/competitor-batch-230-evidence.json) führt
+die geprüften Varianten, Firmen und VDMA-Zuordnungen. Der Daten-Audit
+ergab 4.687 Modelle, 0 Fehler und 1.695 Warnungen. Alle 828 Unit-Tests
+und 14 lokale Seitenprüfungen bestanden. Der wiederholte Produktimport
+ergab keine neuen Zeilen.
