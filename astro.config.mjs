@@ -10,23 +10,38 @@ const nonIndexableBrandPaths = new Set(
     .map((brand) => `/brands/${brand.id}/`),
 );
 
+const redirects = {
+  ...Object.fromEntries(
+    Object.entries(ROBOT_ID_ALIASES).map(([oldId, newId]) => [
+      `/robot/${oldId}`,
+      `/robot/${newId}/`,
+    ]),
+  ),
+  '/brands/gaussian-robotics': '/brands/gausium-robotics/',
+  '/brands/catalog-gobe-robots-d1e43fc49501': '/brands/gobe-robots/',
+  '/brands/catalog-kubo-education-15053e87331f': '/brands/kubo-education/',
+  '/brands/catalog-mecademic-1849f4f96590': '/brands/mecademic/',
+};
+
 export default defineConfig({
   site: 'https://robodirectory.huskynarr.de',
   output: 'static',
-  redirects: {
-    ...Object.fromEntries(
-      Object.entries(ROBOT_ID_ALIASES).map(([oldId, newId]) => [
-        `/robot/${oldId}`,
-        `/robot/${newId}/`,
-      ]),
-    ),
-    '/brands/gaussian-robotics': '/brands/gausium-robotics/',
-  },
+  redirects,
   integrations: [
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname;
-        return !nonIndexableBrandPaths.has(pathname) && pathname !== '/brands/gaussian-robotics/';
+        return (
+          !nonIndexableBrandPaths.has(pathname) &&
+          !Object.hasOwn(redirects, pathname.replace(/\/$/, ''))
+        );
+      },
+      chunks: {
+        models: (page) => (new URL(page.url).pathname.startsWith('/robot/') ? page : null),
+        companies: (page) => {
+          const pathname = new URL(page.url).pathname;
+          return pathname.startsWith('/brands/') && pathname !== '/brands/' ? page : null;
+        },
       },
     }),
   ],

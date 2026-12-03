@@ -9,10 +9,11 @@ const [addedList, distDir = 'dist'] = process.argv.slice(2);
 
 try {
   const added = fs.existsSync(addedList) ? fs.readFileSync(addedList, 'utf8').split('\n') : [];
-  const sitemapUrls = fs
-    .readdirSync(distDir)
-    .filter((name) => /^sitemap-\d+\.xml$/.test(name))
-    .flatMap((name) => sitemapLocations(fs.readFileSync(path.join(distDir, name), 'utf8')));
+  const index = fs.readFileSync(path.join(distDir, 'sitemap-index.xml'), 'utf8');
+  const sitemapUrls = sitemapLocations(index).flatMap((sitemapUrl) => {
+    const sitemapPath = new URL(sitemapUrl).pathname.slice(1);
+    return sitemapLocations(fs.readFileSync(path.join(distDir, sitemapPath), 'utf8'));
+  });
   const urls = addedPageUrls(added, sitemapUrls);
   if (urls.length === 0) {
     console.log('IndexNow: no new pages in this deploy');
