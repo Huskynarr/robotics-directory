@@ -7374,3 +7374,28 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.600 Warnungen. Die zusätzliche Warnung betrifft das unbelegte
 Einführungsjahr des Genius 2. Eine Modellseite und sechs Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 281 · AutomationSG, Singapur und US-Markt · 2026-12-03
+
+Die fünfte Seite umfasste 24 Mitgliedseinträge. Insgesamt sind 123 von
+206 abgeglichen. Die verbleibenden 83 beginnen bei Newland AIDC Asia Pacific.
+LKH Precicon, Megazo Technologies, MMI Systems, Motionwell Automation,
+Movana Automation und Movel AI erhielten eigene Profile. Mitsubishi
+Electric Asia wurde der bestehenden Marke zugeordnet.
+
+Movanas Datenblätter belegen 15 Transport- und Reinigungssysteme.
+Bei gleichlautenden Namen unterscheiden belegte Nutzlasten, Navigationsarten
+oder Hubhöhen die Konfigurationen. MyrLabs weist für NIMBLER Small und
+Medium eigene Abmessungen, Gewichte und Laufzeiten aus. Die Projekte
+von MMI Systems und Motionwell dokumentieren zwei weitere integrierte
+Roboteranlagen. In den USA wurde Chang Robotics um Fallstudien ergänzt.
+Für dessen Geschäftsbereich Curabotics wurde das Angebot Nurse Assist Bots
+aufgenommen. Der Hardwarehersteller und die Modellnummer bleiben offen.
+[Quellenbelege](../reports/competitor-batch-281-evidence.json)
+
+Der Katalog enthält 2.477 Firmenprofile und 5.663 Modelle und Systeme,
+davon 2.597 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.620 Warnungen. Die zusätzlichen 20 Warnungen betreffen unbelegte
+Einführungsjahre. 20 Modellseiten und elf Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
