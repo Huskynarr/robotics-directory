@@ -7574,3 +7574,28 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
 2.686 Warnungen, davon zwölf neue für unbelegte Einführungsjahre.
 13 Modellseiten und fünf Firmenprofile wurden auf Canonicals, Quellenlinks
 und Indexierungsregeln geprüft.
+
+## Batch 289 · Odense Robotics, Dänemark, Deutschland und Japan · 2026-12-03
+
+Die siebte und achte Seite umfassten 24 Mitgliedseinträge. Insgesamt
+sind 96 von 456 Einträgen des Odense-Snapshots abgeglichen. Der Abgleich
+ergänzte neun Firmenprofile und belegte die dänischen Aktivitäten von
+STILL, SSI SCHAEFER und SMC. Die Produkte von Staghoj und Spaceline Labs
+bleiben anhand der öffentlich zugänglichen Quellen offen.
+
+Neun Systeme kamen hinzu. Migatronics Handbuch unterscheidet CoWelder
+Basic CWB und CoWelder Basic Turntable CWBT. Das STRECON-RAP-System
+poliert Werkzeuge und Formen mit CAD-basierten Bahnen. Spin Robotics
+dokumentiert die drei PP-Schraubzellen sowie eine Zelle für das
+Bildschirmrecycling. STILLs Datenblatt belegt den ACH 10 iGo mit
+1.000 kg Nennlast. SSI SCHAEFER beschreibt RackBot System Elevate
+als integriertes Lagerrobotiksystem. Die Herstellerzuordnung der
+einzelnen ClimbBots bleibt offen.
+[Quellenbelege](../reports/competitor-batch-289-evidence.json)
+
+Der Katalog enthält 2.524 Firmenprofile und 5.745 Modelle und Systeme,
+davon 2.680 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler und
+2.694 Warnungen, davon acht neue für unbelegte Einführungsjahre.
+Neun Modellseiten und zwölf Firmenprofile wurden auf Canonicals,
+Quellenlinks und Indexierungsregeln geprüft.
