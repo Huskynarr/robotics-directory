@@ -8155,3 +8155,24 @@ davon 2.997 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.984 Warnungen. Der Seitentest prüfte elf Modellseiten, neun
 Firmenprofile und zwölf Mitgliedereinträge.
+
+## Batch 312 · Odense Robotics, Dänemark, Asien und USA · 2026-12-03
+
+Seite 30 des Odense-Verzeichnisses ist abgeglichen. Der Stand liegt
+bei 360 von 456 Einträgen. Sechs Firmenprofile und drei zivile
+Drohnenmodelle kamen hinzu. Drone Volt dokumentiert LineDrone für die
+Leitungsinspektion sowie Hercules 20 Spray und High-Dra für die
+Gebäudepflege. Der Anbieter nennt für High-Dra bis zu 250 bar.
+
+DSV bietet in den USA einen AutoStore-gestützten Logistikservice an.
+Geekplus dokumentiert einen separaten Einsatz mit 42 Robotern in Hongkong.
+DIS Systems berichtet von Pack- und Palettieranlagen in Deutschland,
+Großbritannien und den USA. Für DTECT, Dronevic und Dimosa Holding
+bleibt ein öffentlich belegtes ziviles Angebot offen.
+[Quellenbelege](../reports/competitor-batch-312-evidence.json)
+
+Der Katalog enthält 2.708 Firmenprofile und 6.045 Modelle und Systeme,
+davon 3.000 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.987 Warnungen. Der Seitentest prüfte drei Modellseiten, sechs
+Firmenprofile und zwölf Mitgliedereinträge.
