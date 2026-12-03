@@ -6890,3 +6890,30 @@ ergänzte keine Zeilen. Fünf Modellseiten und sechs Firmenprofile
 wurden auf Abrufbarkeit, Canonicals, Quellenlinks und
 Indexierungsregeln geprüft. Die Modelle sind mit ihren
 Firmenprofilen wechselseitig verlinkt.
+
+## Batch 263 · EMEA, Thailand und USA · 2026-12-03
+
+Alle fünf auf der Kontaktseite von Robotics Europe einzeln
+aufgeführten Partner wurden geprüft und erhielten Firmenprofile.
+Die finnischen Profile dokumentieren Systemintegration bei Robia
+sowie Import und technische Betreuung bei HHI Robotics. Neu sind
+auch GroupMaker Robotic und Triple A Engineering and Supply in
+Thailand sowie ROI Industries in North Carolina. Die vorhandenen
+Profile von Design For Making und Brew City Robotics wurden ergänzt.
+
+Die 15 neuen Systeme umfassen acht Pick-and-Place-, Prüf-, Schweiß-
+und Handhabungssysteme aus EMEA, vier mobile Roboter aus Thailand
+und drei Palettiersysteme aus den USA. Bei der 2016 belegten TV-500
+ist der heutige Vertriebsstatus offen. COZY ist im thailändischen
+NSTDA-Programm belegt und bleibt für die Aufnahme als eigenständige
+Modellseite vorgemerkt.
+[Quellenbelege](../reports/competitor-batch-263-evidence.json)
+
+Der Katalog enthält 2.288 Firmenprofile und 5.423 Modelle, davon
+2.354 mit Primärquellen. Alle 828 Unit-Tests waren erfolgreich.
+Der Daten-Audit ergab 0 Fehler und 2.400 Warnungen. Bei den 15
+neuen Modellen fehlt ein belegtes Einführungsjahr. Ein erneuter
+Import ergänzte keine Zeilen. Die 15 neuen Modellseiten und zehn
+Firmenprofile wurden auf Abrufbarkeit, Canonicals, Quellenlinks
+und Indexierungsregeln geprüft. Die neuen Modelle und ihre
+Firmenprofile sind wechselseitig verlinkt.
