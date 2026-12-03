@@ -81,7 +81,7 @@ const categoryHighlights = CATEGORIES.slice(0, 4).map((category) => ({
         {
           categoryHighlights.map((category) => (
             <a
-              href={`/?category=${category.id}`}
+              href={`/category/${category.id}/`}
               class="group rounded-2xl border border-white/30 bg-slate-950/35 p-4 text-white no-underline backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-white/70 hover:bg-slate-950/55 focus-visible:border-white"
             >
               <span class="flex items-center justify-between gap-3">

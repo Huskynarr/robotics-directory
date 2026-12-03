@@ -121,13 +121,17 @@ const quickSpecs = [
           <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
           <li>
             <a
-              href={`/?category=${robot.category}`}
+              href={`/category/${robot.category}/`}
               class="hover:text-white transition-colors"
               data-i18n={`nav.${robot.category}`}>{catLabel}</a
             >
           </li>
           <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
-          <li><span class="text-white/80">{robot.model}</span></li>
+          <li>
+            <a href={`/robot/${robot.id}/`} aria-current="page" class="font-semibold text-white/80"
+              >{robot.model}</a
+            >
+          </li>
         </ol>
       </nav>
 

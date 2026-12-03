@@ -19,12 +19,14 @@ test.describe('Detail page - new features', () => {
     await expect(page.locator('.detail-header')).toBeVisible();
   });
 
-  test('category breadcrumb links back to filtered catalog', async ({ page }) => {
+  test('category breadcrumb links to the category page', async ({ page }) => {
     await page.goto('/robot/westwood-robotics-themis-v2/');
-    const breadcrumbLinks = page.locator('nav[aria-label="Breadcrumb"] a');
-    const catLink = breadcrumbLinks.nth(1);
-    const href = await catLink.getAttribute('href');
-    expect(href).toContain('category=');
+    const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb', exact: true });
+    const category = breadcrumb.locator('a[href="/category/humanoid/"]');
+    await expect(breadcrumb.locator('a[aria-current="page"]')).toHaveText('THEMIS V2');
+    await category.click();
+    await expect(page).toHaveURL(/\/category\/humanoid\/$/);
+    await expect(page.locator('main a[href="/robot/westwood-robotics-themis-v2/"]')).toBeVisible();
   });
 
   test('favorite button toggles on detail page', async ({ page }) => {
