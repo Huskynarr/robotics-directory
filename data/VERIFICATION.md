@@ -8244,3 +8244,24 @@ davon 3.028 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
 Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 3.015 Warnungen. Der Seitentest prüfte 13 Modellseiten, 23
 Firmenprofile und 24 Mitgliedereinträge.
+
+## Batch 316 · Odense Robotics, Dänemark, Japan und USA · 2026-12-03
+
+Die Seiten 37 und 38 schließen den Abgleich des Odense-Snapshots ab.
+Alle 456 Mitgliedereinträge wurden anhand ihrer Verbands-URLs über 30
+Berichte hinweg in der Reihenfolge des Snapshots geprüft. Für Agilmax
+und Adsbøll ApS fehlt weiterhin ein belastbarer Angebotsbeleg.
+
+18 Firmenprofile und sechs Modelle bzw. Komponenten kamen hinzu. Aim
+Robotics dokumentiert vier Cobot-Dosierer und ein US-Supportzentrum.
+4XROBOTS dokumentiert den Delta-Cobot und Einsätze in Dänemark und den
+USA. Für Sonairs Sensor ADAR One liegen Herstellerdaten und
+Konformitätsdokumente vor. Cornes Technologies belegt das Angebot in
+Japan. Der Hersteller dokumentiert separat den US-Messeauftritt.
+[Quellenbelege](../reports/competitor-batch-316-evidence.json)
+
+Der Katalog enthält 2.777 Firmenprofile und 6.079 Modelle und Systeme,
+davon 3.034 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 3.017 Warnungen. Der Seitentest prüfte sechs Modellseiten, 18
+Firmenprofile und die 456 Mitgliedereinträge des Snapshots.
