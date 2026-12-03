@@ -7650,3 +7650,28 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.742 Warnungen, davon 42 für neu hinzugekommene Modelle ohne
 belegtes Einführungsjahr. 46 Modellseiten und 18 Firmenprofile wurden
 auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 292 · All India Robotics Association, Indien · 2026-12-03
+
+Weitere 20 AIRA-Unternehmenseinträge sind abgeglichen. Der Stand liegt
+bei 40 von 59. 13 Firmenprofile kamen hinzu. Für General Autonomy
+belegt das Bengaluru Tech Summit die richtige Website ga.tech.
+Die Herstellerseite dokumentiert Taara und Param. Die verlinkte
+US-Firma im AIRA-Eintrag hat eine eigene Unternehmensidentität.
+KUKAs indische Präsenz und die Indien-Aktivität von GreyOrange sind
+mit Primärquellen ergänzt.
+
+40 Modelle und Systeme kamen hinzu, sieben bestehende erhielten
+zusätzliche Primärquellen. Die GOAT-Modellliste unterscheidet
+Anhängelast, Nutzlast und Geschwindigkeiten ohne Last. Die
+cobotizur-CF-Seiten nennen zwei unterschiedliche Kapazitäten.
+Beide Herstellerangaben sind mit Quellen hinterlegt. Bei Miko
+sind die ersten beiden Geräte als historisch mit beendetem
+Herstellersupport gekennzeichnet.
+[Quellenbelege](../reports/competitor-batch-292-evidence.json)
+
+Der Katalog enthält 2.558 Firmenprofile und 5.835 Modelle und Systeme,
+davon 2.779 mit Primärquellen. Der Import-Dry-Run ergab 0 Ergänzungen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.778 Warnungen. 47 Modellseiten und 19 Firmenprofile wurden auf
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
