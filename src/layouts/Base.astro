@@ -7,22 +7,6 @@ import { translations } from '../data/translations.js';
 const { allRobots } = getAllRobots();
 const supportedLanguages = Object.keys(translations);
 
-// OG locale per supported language (language_COUNTRY). Falls back to lang_LANG.
-const OG_LOCALES = {
-  en: 'en_US',
-  de: 'de_DE',
-  fr: 'fr_FR',
-  es: 'es_ES',
-  zh: 'zh_CN',
-  ja: 'ja_JP',
-  ko: 'ko_KR',
-  pt: 'pt_PT',
-  it: 'it_IT',
-  ru: 'ru_RU',
-  ar: 'ar_AR',
-  hi: 'hi_IN',
-};
-
 interface Props {
   title?: string;
   description?: string;
@@ -42,13 +26,6 @@ const {
   preloadImage,
   noindex = false,
 } = Astro.props;
-
-// hreflang alternates: signal the 28 client-side languages to search engines.
-const canonicalQuerySep = canonical.includes('?') ? '&' : '?';
-const hreflangAlternates = supportedLanguages.map((lang) => ({
-  lang,
-  href: `${canonical}${canonicalQuerySep}lang=${lang}`,
-}));
 
 // Global structured data present on every page.
 const globalJsonLd = [
@@ -94,8 +71,6 @@ const globalJsonLd = [
     <link rel="manifest" href="/manifest.json" />
     {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="x-default" href={canonical} />
-    {hreflangAlternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -103,11 +78,6 @@ const globalJsonLd = [
     <meta property="og:image" content={ogImage || `${SITE_URL}/images/og-default.png`} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:locale" content="en_US" />
-    {
-      supportedLanguages
-        .filter((l) => OG_LOCALES[l] && l !== 'en')
-        .map((l) => <meta property="og:locale:alternate" content={OG_LOCALES[l]} />)
-    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
