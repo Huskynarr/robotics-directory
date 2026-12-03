@@ -6917,3 +6917,31 @@ Import ergänzte keine Zeilen. Die 15 neuen Modellseiten und zehn
 Firmenprofile wurden auf Abrufbarkeit, Canonicals, Quellenlinks
 und Indexierungsregeln geprüft. Die neuen Modelle und ihre
 Firmenprofile sind wechselseitig verlinkt.
+
+## Batch 264 · NSTDA Demo Day, Thailand · 2026-12-03
+
+Die zwei in der NSTDA-Demo-Day-Meldung von 2025 genannten
+Gruppen wurden vollständig abgeglichen. Zehn JumpStart-Einträge
+und elf Einträge aus dem Programm für P-mark-Testförderung ergeben
+16 unterschiedliche Teilnehmer. Sieben sind Firmenprofilen
+zugeordnet. Acht Einträge dokumentieren angrenzende Projekte wie
+IoT, Sensorik oder Produktionssoftware. Beim Team hinter dem
+medizinischen Serviceroboter Nani ist die institutionelle
+Zuordnung offen.
+
+Gensurv Robotics und EGCO Engineering & Service erhielten neue
+Firmenprofile. Fünf bestehende Profile wurden ergänzt, darunter
+Obodroid unter seiner bisherigen URL. Neu sind sechs Gensurv-,
+fünf Obodroid- und zwei GroupMaker-Modelle. Das bestehende Modell
+KAITOMM erhielt Primärquellen. NSTDA belegt COZY als eigenständigen
+Indoor-AMR. Die veröffentlichten 1.000 kg Nutzlast des Obodroid
+AMR 1500 sind vom Modellnamen zu unterscheiden.
+[Quellenbelege](../reports/competitor-batch-264-evidence.json)
+
+Der Katalog enthält 2.290 Firmenprofile und 5.436 Modelle. 2.368
+Modelle haben Primärquellen. Der Wiederholungsimport ergänzte keine
+Zeilen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 2.413 Warnungen. Die zusätzlichen Warnungen
+betreffen Einführungsjahre der 13 neuen Modelle. Vierzehn
+Modellseiten und sieben Firmenprofile wurden auf Abrufbarkeit,
+Canonicals, Quellenlinks und Indexierungsregeln geprüft.
