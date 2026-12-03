@@ -6240,3 +6240,32 @@ Modelle, davon 1.902 mit Primärquellen, 0 Fehler und 1.969 Warnungen.
 Alle 828 Unit-Tests und die lokalen Prüfungen von 18 Modellseiten und
 zehn Firmenprofilen bestanden. Der wiederholte Produktimport ergab
 keine neuen Zeilen.
+
+## Batch 240 · Japan, EMEA und USA · 2026-12-03
+
+23 Modelle und neun zusätzliche Firmenprofile sind erfasst. Für Japan
+liefert Kobe Steel Primärquellen zu vier ARCMAN-Größenklassen. A30 und
+A30S stehen als gemeinsamer Datensatz im Katalog, da der Hersteller
+beide in einer Spezifikationsspalte führt.
+
+Alle zehn VDMA-Einträge auf Seite zehn sind zugeordnet. Reis Robotics
+ist seit Juli 2023 Teil von Cocchi Technologies und FAI Holding. Acht
+Reis-Modelle sind mit Herstellerdaten belegt. Bei den Linearrobotern
+ist die Nennlast von der hubabhängigen Lastspanne getrennt. Ergänzt
+wurden vier roTeg-Systeme, zwei robomotion-Plattformen sowie drei
+Schubert-lightline-Systeme und der tog.519. Die Beziehung zwischen
+roTeg AG und der zusätzlich gelisteten GmbH ist offen. Die Modelle
+folgen der Produktzuschreibung der heutigen Website.
+
+Für die USA hält der Katalog den Namen Bastian Solutions beim
+historisch dokumentierten SmartPick fest und verlinkt auf das
+aktuelle Stückkommissionierangebot von Toyota Automated Logistics.
+Die alte Broschüren-URL führt nach der Umstellung auf eine fehlende
+Seite. Die Modellzuordnung beruht auf dem indexierten Original.
+
+Der [Quellenbeleg](../reports/competitor-batch-240-evidence.json) führt
+zwölf Firmenzuordnungen und 52 Primärquellen. Der Daten-Audit ergab
+4.999 Modelle, davon 1.925 mit Primärquellen, 0 Fehler und 1.992
+Warnungen. Alle 828 Unit-Tests und die lokalen Prüfungen von 23
+Modellseiten und elf Firmenprofilen bestanden. Der wiederholte
+Produktimport ergab keine neuen Zeilen.
