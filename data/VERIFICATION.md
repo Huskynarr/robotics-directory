@@ -7160,3 +7160,31 @@ Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
 und 2.544 Warnungen. Die zwölf zusätzlichen Warnungen betreffen
 unbelegte Einführungsjahre. Die 14 Modellseiten und 17 Firmenprofile
 wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
+
+## Batch 273 · TAIROA-Nachrecherche, Taiwan · 2026-12-03
+
+Die zwölf offenen TAIROA-Fälle wurden erneut geprüft. ChunChin
+Automatic und Mengshen Machinery kamen als Roboterintegratoren
+hinzu. Ikehara erhielt ein Profil als Händler für Robotergetriebe.
+APIC ist mit Siemens Tecnomatix als Anbieter von Software für
+Roboterzellensimulation belegt. Fünf weitere Mitglieder sind mit
+ihren belegten Angaben zu Fördertechnik, optischer Inspektion,
+Steuerungstechnik oder Sondermaschinen dokumentiert. Bei G5200,
+G5219 und G5230 fehlt weiterhin ein belastbarer Portfoliobeleg.
+
+Drei Systeme kamen hinzu. ChunChins Prüfzelle nutzt einen
+sechsachsigen FANUC-Roboter. Die genaue Roboterbezeichnung bleibt
+offen. Mengshens Station führt Displayteile per Roboter zu und
+positioniert sie für das manuelle Abziehen von Folie. Swancor
+Robotech kündigte das taiwanische Vierbeinprojekt TaiDog für 2027
+an. Einführungsdatum und technische Daten sind noch offen.
+Die Cupola360-Kooperation ist auf Firmenebene belegt. Ihre
+Zuordnung zu einer TaiDog-Konfiguration ist offen.
+[Quellenbelege](../reports/competitor-batch-273-evidence.json)
+
+Der Katalog enthält 2.435 Firmenprofile und 5.586 Modelle, davon
+2.519 mit Primärquellen. Ein weiterer Import ergänzte keine Zeilen.
+Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit ergab 0 Fehler
+und 2.547 Warnungen. Die drei zusätzlichen Warnungen betreffen
+unbelegte Einführungsjahre. Die drei Modellseiten und fünf
+Firmenprofile wurden auf Canonicals, Quellenlinks und Indexierungsregeln geprüft.
