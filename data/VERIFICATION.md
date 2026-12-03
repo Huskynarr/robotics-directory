@@ -8393,6 +8393,29 @@ Komponenten, davon 3.113 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.092 Warnungen. Der Seitentest prüfte fünf
 Produktseiten und elf Firmenprofile.
 
+## Batch 324 · ENOSAD Robotik und Mechatronik, Türkei · 2026-12-03
+
+Die übrigen zwölf Firmenkarten sind abgeglichen. In beiden öffentlichen
+Sprachversionen sind damit alle 23 sichtbaren Einträge zugeordnet. Die
+Identität des zusätzlich gezählten 24. Mitglieds bleibt offen.
+
+Sechs Profile kamen hinzu. KUKA, Nachi-Fujikoshi, OMRON, SCHUNK,
+Stäubli und Yaskawa erhielten weitere Belege zu ihrer Tätigkeit in der
+Türkei. Neu im Katalog sind MIS-PICK, MIS-AGRO und fünf CubeBOX-Systeme.
+Die Belege zu Tezmaksan unterscheiden die Fertigung in Sivas, das
+US-Angebot und europäische Händler von Messeauftritten in Asien.
+Für das gezeigte MCFLY-System fehlt eine bestätigte Modellkennung.
+MIS-TOUCH bleibt wegen widersprüchlicher Angaben und offener
+Herstellerzuordnung ausstehend.
+[Quellenbelege](../reports/competitor-batch-324-evidence.json)
+
+Der Katalog enthält 2.812 Firmenprofile und 6.163 Modelle, Systeme und
+Komponenten, davon 3.122 mit Primärquellen. Der Import-Dry-Run ergab
+0 Ergänzungen. Alle 828 Unit-Tests waren erfolgreich. Der Daten-Audit
+ergab 0 Fehler und 3.100 Warnungen. Der Seitentest prüfte sieben
+Produktseiten und zwölf Firmenprofile einschließlich Canonicals,
+Quellenlinks und Zuordnung der Produkte zu ihren Profilen.
+
 ## Batch 323 · ENOSAD Robotik und Mechatronik, Türkei · 2026-12-03
 
 Die ENOSAD-Kategorie nennt 24 Mitglieder und zeigt 23 verlinkte
