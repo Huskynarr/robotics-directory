@@ -535,7 +535,20 @@ function updateHeroContext() {
   document.title = `${label} · ${table['app.title'] || 'Robotics Directory'}`;
 }
 
+// Ranks are looked up inside the sort comparator (thousands of calls per filter change),
+// so compute each robot's rank once.
+const recommendedRanks = new WeakMap();
+
 function getRecommendedRank(robot) {
+  let rank = recommendedRanks.get(robot);
+  if (rank === undefined) {
+    rank = computeRecommendedRank(robot);
+    recommendedRanks.set(robot, rank);
+  }
+  return rank;
+}
+
+function computeRecommendedRank(robot) {
   const manufacturer = (robot.manufacturer || '').toLowerCase();
   const model = (robot.model || '').toLowerCase();
   const rank = RECOMMENDED_PRIORITY.findIndex((item) => {

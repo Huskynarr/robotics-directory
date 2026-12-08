@@ -2,7 +2,7 @@ import { saveToLocalStorage, loadArrayFromLocalStorage } from './storage.js';
 import { loadProductEvidence } from '../utils/load-product-evidence.js';
 import {
   escapeHTML,
-  fetchAllRobots,
+  loadAllRobots,
   resolveImagePath,
   formatPrice,
   formatSpec,
@@ -17,8 +17,10 @@ function sourceLink(source, label) {
   return `<a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer" class="text-primary underline hover:no-underline">${escapeHTML(label)} · <time datetime="${escapeHTML(source.checkedAt)}">${escapeHTML(source.checkedAt)}</time></a>`;
 }
 
-function getCompareRobots() {
-  return fetchAllRobots().filter((r) => compareIds.includes(r.id));
+async function getCompareRobots() {
+  if (compareIds.length === 0) return [];
+  const robots = await loadAllRobots();
+  return robots.filter((r) => compareIds.includes(r.id));
 }
 
 function addToCompare(robotId) {
@@ -40,7 +42,9 @@ function clearCompare() {
   updateCompareUI();
 }
 
-function updateCompareUI() {
+let barVersion = 0;
+
+async function updateCompareUI() {
   syncCompareButtons();
   const bar = document.getElementById('compareBar');
   const barItems = document.getElementById('compareBarItems');
@@ -54,8 +58,13 @@ function updateCompareUI() {
     barCount.textContent = compareIds.length;
   }
 
+  const modal = document.getElementById('compareModal');
+  if (modal && !modal.classList.contains('hidden')) renderCompareTable();
+
   if (barItems) {
-    const robots = getCompareRobots();
+    const version = ++barVersion;
+    const robots = await getCompareRobots();
+    if (version !== barVersion) return;
     barItems.innerHTML = robots
       .map((r) => {
         const img = escapeHTML(resolveImagePath(r.image));
@@ -76,8 +85,6 @@ function updateCompareUI() {
       btn.addEventListener('click', () => removeFromCompare(btn.dataset.remove));
     });
   }
-  const modal = document.getElementById('compareModal');
-  if (modal && !modal.classList.contains('hidden')) renderCompareTable();
 }
 
 function syncCompareButtons() {
@@ -97,12 +104,14 @@ async function renderCompareTable() {
   const container = document.getElementById('compareTableContainer');
   if (!container) return;
   const version = ++renderVersion;
-
-  const robots = getCompareRobots();
   const lang = window.__I18N__?.currentLang?.() || localStorage.getItem('lang') || 'en';
   const { translations } = window.__I18N__ || { translations: {} };
   const tbl = (translations && translations[lang]) || {};
   const t = (k, fb) => tbl[k] || fb || k;
+
+  // Decide the empty state synchronously so a cleared comparison never shows a stale table.
+  const robots = compareIds.length < 2 ? [] : await getCompareRobots();
+  if (version !== renderVersion) return;
 
   if (robots.length < 2) {
     container.innerHTML = `<p class="text-text-muted text-center py-8">${t('compare.minimum', 'Add at least two robots to compare them.')}</p>`;

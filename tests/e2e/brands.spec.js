@@ -713,7 +713,18 @@ test('new models connect source evidence, a brand profile and the full shared ca
   await expect(page.getByRole('heading', { name: 'Product highlights' })).toBeVisible();
   await expect(page.locator('main')).toContainText('800 mm reach');
   await expect(page.locator('a[href="/brands/kuka/"]').first()).toBeVisible();
-  expect(await page.evaluate(() => window.__ROBOTS_DATA__.length)).toBeGreaterThan(1255);
+  // Detail pages announce the shared catalog but only load it when compare or favorites need it.
+  expect(await page.evaluate(() => window.__ROBOTS_DATA__)).toBeUndefined();
+  const catalogSize = await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = window.__CATALOG_DATA_URL__;
+        script.onload = () => resolve(window.__ROBOTS_DATA__.length);
+        document.head.append(script);
+      }),
+  );
+  expect(catalogSize).toBeGreaterThan(1255);
   await page.locator('a[href="/brands/kuka/"]').first().click();
   await expect(page.locator('h1')).toHaveText('KUKA');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /^index, follow/);

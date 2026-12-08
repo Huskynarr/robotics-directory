@@ -1,27 +1,62 @@
-import { translations, t as tFn } from '../data/translations.js';
-import { descriptions } from '../data/descriptions.js';
+import { en } from '../data/translations-en.js';
+import { SUPPORTED_LANGUAGES } from '../data/languages.js';
 import { formatPrice, formatSpec, formatDeployTimestamp } from '../utils/format.js';
 import { SITE_TAGLINE } from '../config/site.js';
 
 let currentLang = 'en';
 
+// English ships with the bundle; other languages are fetched once when chosen.
+// Consumers read window.__I18N__.translations[lang], which fills in as tables arrive.
+const translations = { en };
+const descriptionsByLang = {};
+const pending = {};
+
+function isSupported(lang) {
+  return Boolean(lang) && SUPPORTED_LANGUAGES.includes(lang);
+}
+
+function tFn(key, lang, fallback) {
+  return (translations[lang] || en)[key] || en[key] || fallback || key;
+}
+
 function getInitialLanguage() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const urlLang = urlParams.get('lang');
-  if (urlLang && translations[urlLang]) return urlLang;
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  if (isSupported(urlLang)) return urlLang;
 
   const stored = localStorage.getItem('lang');
-  if (stored && translations[stored]) return stored;
+  if (isSupported(stored)) return stored;
 
-  const browser = (navigator.language || 'en').toLowerCase();
-  const langCode = browser.split('-')[0];
-  if (translations[langCode]) return langCode;
+  const langCode = (navigator.language || 'en').toLowerCase().split('-')[0];
+  if (isSupported(langCode)) return langCode;
   return 'en';
 }
 
+/** Load a language's strings (and robot description translations, where a page has any). */
+function ensureLanguage(lang) {
+  const needsStrings = !translations[lang];
+  const needsDescriptions =
+    !descriptionsByLang[lang] && document.querySelector('[data-i18n-desc]') !== null;
+  if (!needsStrings && !needsDescriptions) return Promise.resolve(true);
+  pending[lang] ||= fetch(`/i18n/${lang}.json`)
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      translations[lang] ||= data.strings;
+      descriptionsByLang[lang] = data.descriptions || {};
+      return true;
+    })
+    .catch(() => {
+      delete pending[lang];
+      return false;
+    });
+  return pending[lang];
+}
+
 function applyTranslations(lang) {
-  const table = translations[lang] || translations.en;
-  const resolve = (key) => table[key] || translations.en[key];
+  const table = translations[lang] || en;
+  const resolve = (key) => table[key] || en[key];
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const value = resolve(el.getAttribute('data-i18n'));
@@ -38,13 +73,11 @@ function applyTranslations(lang) {
     if (value) el.setAttribute('aria-label', value);
   });
 
-  // Per-robot description translations (opt-in via src/data/descriptions.js); falls back to EN, then to the server-rendered CSV text.
+  // Per-robot description translations (opt-in via src/data/descriptions.js); the
+  // language file already falls back to English, and without one the server-rendered text stays.
+  const descriptions = descriptionsByLang[lang] || {};
   document.querySelectorAll('[data-i18n-desc]').forEach((el) => {
-    const id = el.getAttribute('data-i18n-desc');
-    if (!id) return;
-    const entry = descriptions[id];
-    if (!entry) return;
-    const text = entry[lang] || entry.en;
+    const text = descriptions[el.getAttribute('data-i18n-desc')];
     if (text) el.textContent = text;
   });
 
@@ -82,8 +115,10 @@ function applyTranslations(lang) {
   });
 }
 
-function setLanguage(lang) {
-  const safeLang = translations[lang] ? lang : 'en';
+async function setLanguage(lang) {
+  const requested = isSupported(lang) ? lang : 'en';
+  const loaded = await ensureLanguage(requested);
+  const safeLang = loaded || requested === 'en' ? requested : 'en';
   currentLang = safeLang;
   localStorage.setItem('lang', safeLang);
   applyTranslations(safeLang);
@@ -99,7 +134,15 @@ function setLanguage(lang) {
   document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: safeLang } }));
 }
 
-function init() {
+function revealPage() {
+  // Let every languageChanged listener finish before translated content becomes visible.
+  // This prevents catalog components from exposing an intermediate language for one frame.
+  requestAnimationFrame(() => {
+    document.documentElement.removeAttribute('data-i18n-loading');
+  });
+}
+
+async function init() {
   const initial = getInitialLanguage();
   currentLang = initial;
 
@@ -108,24 +151,30 @@ function init() {
   document.querySelectorAll('#languageSelect, #languageSelectMobile').forEach((select) => {
     select.value = initial;
     select.addEventListener('change', () => {
-      setLanguage(select.value);
       document.querySelectorAll('#languageSelect, #languageSelectMobile').forEach((s) => {
         s.value = select.value;
       });
+      setLanguage(select.value);
     });
   });
 
-  applyTranslations(initial);
-
-  if (initial !== 'en') {
-    document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: initial } }));
+  if (initial === 'en') {
+    applyTranslations('en');
+    revealPage();
+    // Pages with curated description translations may differ from the CSV text.
+    if (document.querySelector('[data-i18n-desc]') && (await ensureLanguage('en'))) {
+      if (currentLang === 'en') applyTranslations('en');
+    }
+    return;
   }
 
-  // Let every languageChanged listener finish before translated content becomes visible.
-  // This prevents catalog components from exposing an intermediate language for one frame.
-  requestAnimationFrame(() => {
-    document.documentElement.removeAttribute('data-i18n-loading');
-  });
+  const loaded = await ensureLanguage(initial);
+  if (!loaded) currentLang = 'en';
+  applyTranslations(currentLang);
+  if (currentLang !== 'en') {
+    document.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang: currentLang } }));
+  }
+  revealPage();
 }
 
 document.addEventListener('DOMContentLoaded', init);

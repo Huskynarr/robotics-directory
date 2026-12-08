@@ -156,6 +156,20 @@ button:disabled {
   }
 }
 
+/*
+ * Long static lists (category landing pages list up to ~2,400 models, the brand index
+ * ~2,900 companies): skip layout and paint for entries far below the first screen.
+ * The first rows stay fully rendered; `auto` remembers each entry's real size once seen.
+ */
+.landing-grid > .robot-card:nth-child(n + 13) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 16rem;
+}
+#brand-list > [data-brand-entry]:nth-child(n + 13) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 14rem;
+}
+
 /* Font heading utility */
 .font-heading {
   font-family: var(--font-heading);
@@ -502,6 +516,27 @@ html[data-i18n-loading] [data-i18n-placeholder] {
 }
 .video-embed iframe {
   @apply absolute inset-0 w-full h-full;
+}
+.video-facade {
+  @apply absolute inset-0 w-full h-full cursor-pointer border-0 p-0;
+  background: #000;
+}
+.video-facade img {
+  @apply w-full h-full object-cover;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.video-facade:hover img,
+.video-facade:focus-visible img {
+  opacity: 1;
+}
+.video-facade-play {
+  @apply absolute top-1/2 left-1/2 flex items-center justify-center rounded-2xl text-white text-2xl;
+  width: 4.5rem;
+  height: 3.25rem;
+  transform: translate(-50%, -50%);
+  background: #cc0000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 /* Share dropdown */

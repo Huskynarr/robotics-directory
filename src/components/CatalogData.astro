@@ -1,7 +1,22 @@
 ---
 import { getCatalogScript } from '../data/catalog-script.js';
+
+interface Props {
+  /** Load the catalog during page load (pages that render from it right away). */
+  eager?: boolean;
+}
+
+const { eager = false } = Astro.props;
 const { version } = getCatalogScript();
+const src = `/catalog-data.js?v=${version}`;
 ---
 
-<!-- Shared across detail and brand pages; the fingerprint changes with the data. -->
-<script is:inline src={`/catalog-data.js?v=${version}`}></script>
+<!-- Shared across pages and cached; the fingerprint changes with the data. -->{
+  eager ? (
+    <script is:inline src={src} />
+  ) : (
+    <script is:inline define:vars={{ src }}>
+      window.__CATALOG_DATA_URL__ = src;
+    </script>
+  )
+}

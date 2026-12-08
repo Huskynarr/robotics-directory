@@ -14,11 +14,10 @@ test.describe('Catalog page', () => {
   test('search filters robots', async ({ page }) => {
     const searchInput = page.locator('#searchInput');
     await searchInput.fill('Atlas');
-    await page.waitForTimeout(500); // debounce
     const cards = page.locator('#robotsGrid .robot-card');
-    const count = await cards.count();
-    expect(count).toBeGreaterThan(0);
-    expect(count).toBeLessThan(24);
+    // Wait for the debounced search instead of a fixed delay (flaky on a busy runner).
+    await expect.poll(() => cards.count()).toBeLessThan(24);
+    expect(await cards.count()).toBeGreaterThan(0);
   });
 
   test('category pills filter by category', async ({ page, viewport }) => {

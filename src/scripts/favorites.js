@@ -1,5 +1,5 @@
 import { saveToLocalStorage, loadArrayFromLocalStorage } from './storage.js';
-import { escapeHTML, fetchAllRobots, resolveImagePath } from '../utils/format.js';
+import { escapeHTML, loadAllRobots, resolveImagePath } from '../utils/format.js';
 
 let favorites = loadArrayFromLocalStorage('robotFavorites');
 
@@ -13,7 +13,9 @@ function toggleFavorite(robotId) {
   if (window.__refreshCatalog__) window.__refreshCatalog__();
 }
 
-function updateFavoritesUI() {
+let gridVersion = 0;
+
+async function updateFavoritesUI() {
   ['favoritesCount', 'favoritesCountMobile'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -33,7 +35,11 @@ function updateFavoritesUI() {
   }
 
   if (empty) empty.classList.add('hidden');
-  const robots = fetchAllRobots().filter((r) => favorites.includes(r.id));
+  // The drawer list needs the full catalog; fetch it only once the drawer is open.
+  if (!document.getElementById('favoritesDrawer')?.classList.contains('active')) return;
+  const version = ++gridVersion;
+  const robots = (await loadAllRobots()).filter((r) => favorites.includes(r.id));
+  if (version !== gridVersion) return;
 
   grid.innerHTML = robots
     .map((r) => {

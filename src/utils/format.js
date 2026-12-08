@@ -12,6 +12,29 @@ export function fetchAllRobots() {
   return window.__ROBOTS_DATA__ || [];
 }
 
+let robotsDataRequest;
+
+/**
+ * The full catalog (several MB). The homepage embeds it up front; other pages only
+ * announce its URL and load it here once compare or favorites actually need it.
+ */
+export function loadAllRobots() {
+  if (window.__ROBOTS_DATA__) return Promise.resolve(window.__ROBOTS_DATA__);
+  const url = window.__CATALOG_DATA_URL__;
+  if (!url) return Promise.resolve([]);
+  robotsDataRequest ||= new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = url;
+    script.onload = () => resolve(window.__ROBOTS_DATA__ || []);
+    script.onerror = () => {
+      robotsDataRequest = undefined;
+      resolve([]);
+    };
+    document.head.append(script);
+  });
+  return robotsDataRequest;
+}
+
 /**
  * Slugify a string into a URL-friendly token.
  */

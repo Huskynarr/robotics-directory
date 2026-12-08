@@ -89,8 +89,11 @@ const globalJsonLd = [
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://plausible.io https://logging.gardenpiratez.de"
     />
-    <script defer data-domain="robodirectory.huskynarr.de" src="https://plausible.io/js/script.js"
-    ></script>
+    <script
+      defer
+      fetchpriority="low"
+      data-domain="robodirectory.huskynarr.de"
+      src="https://plausible.io/js/script.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
