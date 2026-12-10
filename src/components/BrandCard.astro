@@ -1,0 +1,59 @@
+---
+import { CATEGORY_LABELS } from '../data/categories.js';
+
+interface Props {
+  brand: {
+    id: string;
+    name: string;
+    modelCount: number;
+    aliases: string[];
+    categories: string[];
+    catalogCategories: string[];
+  };
+  search?: string;
+}
+
+const { brand, search } = Astro.props;
+---
+
+<li data-brand-entry data-search={search} class="bg-surface border border-border rounded-2xl p-5">
+  <h2 class="font-heading text-xl font-semibold break-words">
+    <a href={`/brands/${brand.id}/`} class="text-primary hover:underline">{brand.name}</a>
+  </h2>
+  <p class="text-sm text-text-secondary mt-2">
+    {brand.modelCount}
+    {brand.modelCount === 1 ? 'model' : 'models'} in this catalog
+  </p>
+  {brand.modelCount === 0 && <p class="text-sm text-text-muted mt-1">Company entry only</p>}
+  {
+    brand.aliases.length > 0 && (
+      <p class="text-sm text-text-muted mt-3 break-words">
+        Also listed as: {brand.aliases.join(', ')}
+      </p>
+    )
+  }
+  {
+    brand.categories.length > 0 && (
+      <p class="text-sm text-text-secondary mt-3 break-words">
+        <span class="font-medium">Source categories:</span> {brand.categories.join(', ')}
+      </p>
+    )
+  }
+  {
+    brand.catalogCategories.length > 0 && (
+      <p class="text-sm text-text-secondary mt-3">
+        <span class="font-medium">Catalog categories:</span>{' '}
+        {brand.catalogCategories
+          .map((category) => CATEGORY_LABELS[category] || category)
+          .join(', ')}
+      </p>
+    )
+  }
+  <a
+    href={`/brands/${brand.id}/`}
+    class="inline-flex min-h-6 items-center gap-1 mt-5 text-sm font-semibold text-primary hover:underline"
+    aria-label={`View ${brand.name} brand profile`}
+  >
+    View brand profile <span aria-hidden="true">→</span>
+  </a>
+</li>

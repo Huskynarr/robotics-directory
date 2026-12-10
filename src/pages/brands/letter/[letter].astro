@@ -1,0 +1,126 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import FavoritesDrawer from '../../../components/FavoritesDrawer.astro';
+import CatalogData from '../../../components/CatalogData.astro';
+import BrandCard from '../../../components/BrandCard.astro';
+import BrandLetterNav from '../../../components/BrandLetterNav.astro';
+import { getBrandSearchText } from '../../../data/brands.js';
+import { getBrandLetterGroups, OTHER_LETTER } from '../../../data/brand-letters.js';
+import { SITE_URL, SITE_NAME } from '../../../config/site.js';
+import '../../../styles/global.css';
+
+export function getStaticPaths() {
+  return getBrandLetterGroups().map((group) => ({
+    params: { letter: group.slug },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+const { brands } = group;
+const withModels = brands.filter((brand) => brand.modelCount > 0).length;
+const heading =
+  group.letter === OTHER_LETTER
+    ? 'Robot brands starting with a digit or another script'
+    : `Robot brands starting with ${group.letter}`;
+const examples = [...brands]
+  .sort((a, b) => b.modelCount - a.modelCount)
+  .slice(0, 3)
+  .map((brand) => brand.name);
+const description = `${brands.length} robot brands and companies starting with ${group.label}${
+  examples.length ? `, including ${examples.join(', ')}` : ''
+}. ${withModels} have models in the catalog.`;
+---
+
+<Base
+  title={`${heading} | ${SITE_NAME}`}
+  description={description}
+  canonical={`${SITE_URL}/brands/letter/${group.slug}/`}
+>
+  <Header />
+  <main id="main" class="flex-1">
+    <section class="border-b border-border bg-surface">
+      <div class="max-w-7xl mx-auto px-4 py-10 md:py-12">
+        <nav aria-label="Breadcrumb" class="text-sm text-text-muted mb-5">
+          <a href="/" class="hover:text-primary">Home</a>
+          <span aria-hidden="true" class="mx-2">/</span>
+          <a href="/brands/" class="hover:text-primary">Brands</a>
+          <span aria-hidden="true" class="mx-2">/</span>
+          <span aria-current="page">{group.label}</span>
+        </nav>
+        <h1 class="font-heading text-3xl md:text-4xl font-bold">{heading}</h1>
+        <p class="text-sm text-text-muted mt-3">
+          {brands.length} brand profiles · {withModels} with catalog models
+        </p>
+        <div class="mt-6">
+          <BrandLetterNav current={group.slug} />
+        </div>
+      </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-8" aria-labelledby="brand-search-label">
+      <div
+        role="search"
+        aria-label={`Filter brands starting with ${group.label}`}
+        class="max-w-2xl mb-6"
+      >
+        <label id="brand-search-label" for="brand-search" class="block font-semibold mb-2">
+          Filter these brands
+        </label>
+        <input
+          id="brand-search"
+          type="search"
+          class="form-control w-full"
+          placeholder="Brand, alias, category, product theme or model"
+          aria-controls="brand-list"
+          aria-describedby="brand-search-help"
+          autocomplete="off"
+        />
+        <p id="brand-search-help" class="text-sm text-text-muted mt-2">
+          Filters this page only. <a href="/brands/" class="text-primary hover:underline"
+            >Search all brands</a
+          > across every letter.
+        </p>
+      </div>
+      <p
+        id="brand-count"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="text-sm text-text-secondary mb-5"
+      >
+        {brands.length} brand profiles
+      </p>
+      <ul id="brand-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
+        {brands.map((brand) => <BrandCard brand={brand} search={getBrandSearchText(brand)} />)}
+      </ul>
+      <p
+        id="brand-empty"
+        hidden
+        class="rounded-xl border border-border bg-surface p-6 text-text-secondary"
+      >
+        No brands on this page match. <a href="/brands/" class="text-primary hover:underline"
+          >Search all brands</a
+        > instead.
+      </p>
+    </section>
+  </main>
+  <FavoritesDrawer />
+  <Footer />
+
+  <CatalogData />
+  <script>
+    import '../../../scripts/i18n.js';
+    import '../../../scripts/dark-mode.js';
+    import '../../../scripts/favorites.js';
+    import '../../../scripts/brand-search.js';
+  </script>
+</Base>
+
+<style>
+  [data-brand-entry][hidden] {
+    display: none;
+  }
+</style>

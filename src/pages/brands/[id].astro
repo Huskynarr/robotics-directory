@@ -8,6 +8,7 @@ import CatalogData from '../../components/CatalogData.astro';
 import CompareBar from '../../components/CompareBar.astro';
 import { getAllBrands, isBrandIndexable } from '../../data/brands.js';
 import { getCompanyInsights } from '../../data/company-insights.js';
+import { getBrandLetter, getBrandLetterGroups } from '../../data/brand-letters.js';
 import { companyProductKindLabel } from '../../utils/company-product-mentions.js';
 import { CATEGORY_LABELS } from '../../data/categories.js';
 import { SITE_URL, SITE_NAME } from '../../config/site.js';
@@ -19,6 +20,10 @@ export function getStaticPaths() {
 
 const { brand } = Astro.props;
 const insights = getCompanyInsights(brand);
+const letterGroup = getBrandLetterGroups().find(
+  (group) => group.letter === getBrandLetter(brand.name),
+)!;
+const letterUrl = `/brands/letter/${letterGroup.slug}/`;
 let description = `${brand.name} company directory entry. No robot models are currently listed for this brand in our catalog.`;
 if (insights.primary?.website) {
   description = `${brand.name}: ${insights.primary.role}. Explore the company profile and reviewed sources.`;
@@ -73,7 +78,13 @@ const jsonLd = [
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
       { '@type': 'ListItem', position: 2, name: 'Brands', item: `${SITE_URL}/brands/` },
-      { '@type': 'ListItem', position: 3, name: brand.name, item: pageUrl },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: letterGroup.label,
+        item: `${SITE_URL}${letterUrl}`,
+      },
+      { '@type': 'ListItem', position: 4, name: brand.name, item: pageUrl },
     ],
   },
 ];
@@ -93,6 +104,8 @@ const jsonLd = [
         <li><a href="/" class="hover:text-primary">Home</a></li>
         <li aria-hidden="true">/</li>
         <li><a href="/brands/" class="hover:text-primary">Brands</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={letterUrl} class="hover:text-primary">{letterGroup.label}</a></li>
         <li aria-hidden="true">/</li>
         <li aria-current="page" class="break-words">{brand.name}</li>
       </ol>

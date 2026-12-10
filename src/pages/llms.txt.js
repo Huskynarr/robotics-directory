@@ -34,7 +34,7 @@ export function buildLlmsTxt() {
 
 - [Homepage](${SITE_URL}/): Searchable, filterable catalog of all robots.
 - [Robot Finder](${SITE_URL}/finder/): Guided recommendation by purpose, budget and specs.
-- [Brands & Companies](${SITE_URL}/brands/): Manufacturer profiles with their product lines.
+- [Brands & Companies](${SITE_URL}/brands/): Manufacturer profiles with their product lines, also listed A–Z at ${SITE_URL}/brands/letter/a/ through /brands/letter/z/.
 - [Directory Statistics](${SITE_URL}/stats/): Category, price and manufacturer statistics.
 
 ## Categories

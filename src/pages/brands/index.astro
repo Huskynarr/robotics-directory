@@ -4,13 +4,18 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import FavoritesDrawer from '../../components/FavoritesDrawer.astro';
 import CatalogData from '../../components/CatalogData.astro';
-import { getAllBrands, getBrandSearchText } from '../../data/brands.js';
-import { CATEGORY_LABELS } from '../../data/categories.js';
+import BrandCard from '../../components/BrandCard.astro';
+import BrandLetterNav from '../../components/BrandLetterNav.astro';
+import { getAllBrands } from '../../data/brands.js';
 import { SITE_URL, SITE_NAME } from '../../config/site.js';
 import '../../styles/global.css';
 
+const FEATURED_COUNT = 24;
 const brands = getAllBrands();
 const withModels = brands.filter((brand) => brand.modelCount > 0).length;
+const featured = [...brands]
+  .sort((a, b) => b.modelCount - a.modelCount || a.name.localeCompare(b.name))
+  .slice(0, FEATURED_COUNT);
 const description =
   'Browse robot brands, company focus, directory sources and catalog models. Search by brand, alias, category, product theme or model name.';
 ---
@@ -42,6 +47,13 @@ const description =
       </div>
     </section>
 
+    <section class="max-w-7xl mx-auto px-4 pt-8" aria-labelledby="brand-letters-heading">
+      <h2 id="brand-letters-heading" class="font-heading text-lg font-semibold mb-3">
+        Browse brands A–Z
+      </h2>
+      <BrandLetterNav />
+    </section>
+
     <section class="max-w-7xl mx-auto px-4 py-8" aria-labelledby="brand-search-label">
       <div role="search" aria-label="Search brands" class="max-w-2xl mb-6">
         <label id="brand-search-label" for="brand-search" class="block font-semibold mb-2">
@@ -61,6 +73,9 @@ const description =
           unverified claims and can refer to products a company resells.
         </p>
       </div>
+      <h2 id="brand-list-heading" class="font-heading text-xl font-semibold mb-2">
+        Brands with the most catalog models
+      </h2>
       <p
         id="brand-count"
         role="status"
@@ -68,55 +83,15 @@ const description =
         aria-atomic="true"
         class="text-sm text-text-secondary mb-5"
       >
-        {brands.length} brand profiles
+        Top {featured.length} of {brands.length} brand profiles
       </p>
-      <ul id="brand-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
-        {
-          brands.map((brand) => (
-            <li
-              data-brand-entry
-              data-search={getBrandSearchText(brand)}
-              class="bg-surface border border-border rounded-2xl p-5"
-            >
-              <h2 class="font-heading text-xl font-semibold break-words">
-                <a href={`/brands/${brand.id}/`} class="text-primary hover:underline">
-                  {brand.name}
-                </a>
-              </h2>
-              <p class="text-sm text-text-secondary mt-2">
-                {brand.modelCount} {brand.modelCount === 1 ? 'model' : 'models'} in this catalog
-              </p>
-              {brand.modelCount === 0 && (
-                <p class="text-sm text-text-muted mt-1">Company entry only</p>
-              )}
-              {brand.aliases.length > 0 && (
-                <p class="text-sm text-text-muted mt-3 break-words">
-                  Also listed as: {brand.aliases.join(', ')}
-                </p>
-              )}
-              {brand.categories.length > 0 && (
-                <p class="text-sm text-text-secondary mt-3 break-words">
-                  <span class="font-medium">Source categories:</span> {brand.categories.join(', ')}
-                </p>
-              )}
-              {brand.catalogCategories.length > 0 && (
-                <p class="text-sm text-text-secondary mt-3">
-                  <span class="font-medium">Catalog categories:</span>{' '}
-                  {brand.catalogCategories
-                    .map((category) => CATEGORY_LABELS[category] || category)
-                    .join(', ')}
-                </p>
-              )}
-              <a
-                href={`/brands/${brand.id}/`}
-                class="inline-block mt-5 text-sm font-semibold text-primary hover:underline"
-                aria-label={`View ${brand.name} brand profile`}
-              >
-                View brand profile <span aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))
-        }
+      <ul
+        id="brand-list"
+        data-search-index="/brands/search.json"
+        class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+        role="list"
+      >
+        {featured.map((brand) => <BrandCard brand={brand} />)}
       </ul>
       <p
         id="brand-empty"
@@ -127,7 +102,7 @@ const description =
       </p>
       <noscript
         ><p class="mt-5 text-sm text-text-muted">
-          All profiles are shown. Enable JavaScript to filter the list.
+          Enable JavaScript to search, or browse every brand by its first letter above.
         </p></noscript
       >
     </section>
@@ -140,35 +115,7 @@ const description =
     import '../../scripts/i18n.js';
     import '../../scripts/dark-mode.js';
     import '../../scripts/favorites.js';
-
-    const input = document.querySelector<HTMLInputElement>('#brand-search');
-    const entries = [...document.querySelectorAll<HTMLElement>('[data-brand-entry]')];
-    const count = document.getElementById('brand-count');
-    const empty = document.getElementById('brand-empty');
-    if (input && count && empty) {
-      const filter = () => {
-        // Keep identical to normalizeBrandSearch in the server data helper.
-        const tokens = input.value
-          .toLowerCase()
-          .normalize('NFKD')
-          .replace(/\p{M}/gu, '')
-          .replace(/ß/g, 'ss')
-          .trim()
-          .split(/\s+/)
-          .filter(Boolean);
-        let visible = 0;
-        for (const entry of entries) {
-          const matches = tokens.every((token) => (entry.dataset.search || '').includes(token));
-          entry.hidden = !matches;
-          if (matches) visible++;
-        }
-        count.textContent = `${visible} ${visible === 1 ? 'brand profile' : 'brand profiles'}`;
-        empty.hidden = visible > 0;
-      };
-      input.value = new URLSearchParams(window.location.search).get('q') || '';
-      input.addEventListener('input', filter);
-      filter();
-    }
+    import '../../scripts/brand-search.js';
   </script>
 </Base>
 

@@ -5,6 +5,9 @@ const pages = [
   '/',
   '/finder/',
   '/stats/',
+  '/brands/',
+  // Same template as every letter page; Q is small enough to audit quickly under parallel load.
+  '/brands/letter/q/',
   '/category/outdoor/',
   '/category/outdoor/robotic-lawn-mowers/',
   '/robot/westwood-robotics-themis-v2/',
@@ -25,6 +28,11 @@ for (const url of pages) {
     test(`${url} has no WCAG 2.2 AA/AAA violations in ${mode} mode`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: mode });
       await page.goto(url);
+      // Off-screen cards skip rendering (content-visibility: auto); axe would measure their
+      // unlaid-out children as overlapping targets, so render them fully before auditing.
+      await page.addStyleTag({
+        content: '#brand-list > * { content-visibility: visible !important; }',
+      });
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag2aaa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
         .exclude('iframe')

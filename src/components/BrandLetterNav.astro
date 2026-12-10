@@ -1,0 +1,34 @@
+---
+import { getBrandLetterGroups } from '../data/brand-letters.js';
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+const groups = getBrandLetterGroups();
+---
+
+<nav aria-label="Brands by first letter" class="brand-letter-nav">
+  <ul class="flex flex-wrap gap-2" role="list">
+    {
+      groups.map((group) => (
+        <li>
+          <a
+            href={`/brands/letter/${group.slug}/`}
+            aria-current={group.slug === current ? 'page' : undefined}
+            aria-label={`${group.label}: ${group.brands.length} brands`}
+            class:list={[
+              'inline-flex min-w-11 min-h-11 items-center justify-center rounded-lg border px-3 font-semibold',
+              group.slug === current
+                ? 'border-primary bg-primary text-white'
+                : 'border-border bg-surface text-primary hover:border-primary',
+            ]}
+          >
+            {group.letter}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

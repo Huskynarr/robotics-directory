@@ -955,3 +955,51 @@ test('aircraft comparison distinguishes takeoff mass, aircraft weight and flight
   await expect(row('Flight time')).toContainText('40 min');
   await expect(row('Battery Life')).toHaveCount(0);
 });
+
+test('brand index links to per-letter pages that filter locally and link back', async ({
+  page,
+}) => {
+  await page.goto('/brands/');
+  // The overview no longer ships every profile; it shows the largest brands until someone searches.
+  await expect(page.locator('[data-brand-entry]')).toHaveCount(24);
+  await page
+    .getByRole('navigation', { name: 'Brands by first letter' })
+    .getByRole('link', { name: /^S:/ })
+    .click();
+  await expect(page).toHaveURL(/\/brands\/letter\/s\/$/);
+  await expect(page.locator('h1')).toHaveText('Robot brands starting with S');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/brands\/letter\/s\/$/,
+  );
+  await expect(page.locator('a[aria-current="page"][href="/brands/letter/s/"]')).toHaveCount(1);
+  // Stäubli is filed under S once its diacritic is removed.
+  await expect(page.locator('[data-brand-entry] h2 a[href="/brands/staubli/"]')).toHaveCount(1);
+  await page.getByRole('searchbox', { name: 'Filter these brands' }).fill('staubli');
+  await expect(page.locator('[data-brand-entry]:visible')).toHaveCount(1);
+  await expect(page).toHaveURL(/\?q=staubli$/);
+  await page.locator('[data-brand-entry]:visible h2 a').click();
+  await expect(page.locator('h1')).toHaveText('Stäubli');
+  const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' });
+  await expect(breadcrumb.locator('a[href="/brands/letter/s/"]')).toHaveText('S');
+});
+
+test('brand search loads its index only when needed and caps broad result lists', async ({
+  page,
+}) => {
+  const indexRequests = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/brands/search.json')) indexRequests.push(request.url());
+  });
+  await page.goto('/brands/');
+  await page.waitForLoadState('networkidle');
+  expect(indexRequests).toHaveLength(0);
+  const search = page.getByRole('searchbox', { name: 'Search brands' });
+  await search.fill('robot');
+  await expect(page.locator('#brand-count')).toContainText('showing the first 120');
+  await expect(page.locator('[data-brand-entry]')).toHaveCount(120);
+  expect(indexRequests).toHaveLength(1);
+  await search.fill('');
+  await expect(page.locator('[data-brand-entry]')).toHaveCount(24);
+  await expect(page.locator('#brand-list-heading')).toBeVisible();
+});
