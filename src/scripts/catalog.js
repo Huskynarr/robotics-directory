@@ -1,4 +1,10 @@
-import { escapeHTML, formatPrice, getPriceValue } from '../utils/format.js';
+import {
+  escapeHTML,
+  formatPrice,
+  getPriceValue,
+  loadAllRobots,
+  resolveImagePath,
+} from '../utils/format.js';
 import {
   matchesSubcategoryFilter,
   getSubcategoryDef,
@@ -6,14 +12,16 @@ import {
 } from '../data/subcategory-filters.js';
 import { applyAdvancedRobotFilters, parseWeightKg } from '../utils/robot-filters.js';
 import { CATEGORIES } from '../data/categories.js';
-import { RECOMMENDED_PRIORITY } from '../data/recommended-sort.js';
+import { en } from '../data/translations-en.js';
+import { compareNewest, compareRecommended, ROBOTS_PER_PAGE } from '../utils/catalog-sort.js';
 import { loadArrayFromLocalStorage } from './storage.js';
 import { loadProductEvidence } from '../utils/load-product-evidence.js';
 import { getRobotSearchMatch } from '../utils/robot-search.js';
 
-const ROBOTS_PER_PAGE = 24;
 const DEFAULT_SORT = 'recommended';
-let allRobots = [];
+let allRobots;
+let catalogLoading = false;
+let initialTotal;
 let filteredRobots = [];
 let currentPage = 1;
 let currentCategory = 'all';
@@ -37,18 +45,21 @@ function startProductSearch() {
     .then((evidence) => {
       productEvidence = evidence.products;
       productSearchState = 'ready';
-      if (currentSearch) applyFilters();
+      if (currentSearch && allRobots) applyFilters();
     })
     .catch(() => {
       productSearchState = 'error';
-      if (currentSearch) applyFilters();
+      if (currentSearch && allRobots) applyFilters();
     });
 }
 
 function updateProductSearchStatus() {
   document
     .getElementById('robotsGrid')
-    ?.setAttribute('aria-busy', String(!!currentSearch && productSearchState === 'loading'));
+    ?.setAttribute(
+      'aria-busy',
+      String(catalogLoading || (!!currentSearch && productSearchState === 'loading')),
+    );
   const status = document.getElementById('productSearchStatus');
   if (!status) return;
   const visible = currentSearch && ['loading', 'error'].includes(productSearchState);
@@ -193,10 +204,16 @@ function syncDOMToState() {
 }
 
 function init() {
-  allRobots = (window.__ROBOTS_DATA__ || []).map((r, i) => ({ ...r, __idx: i }));
+  const grid = document.getElementById('robotsGrid');
+  initialTotal = Number(grid?.dataset.total) || 0;
+  grid?.addEventListener('click', (event) => {
+    const button = event.target.closest('.favorite-btn');
+    if (button) window.__toggleFavorite?.(button.dataset.robotId);
+  });
   currentLang = getLang();
 
   restoreStateFromURL();
+  document.querySelector('[data-catalog-retry]')?.addEventListener('click', requestCatalog);
 
   const searchInput = document.getElementById('searchInput');
   const manufacturerFilter = document.getElementById('manufacturerFilter');
@@ -349,7 +366,7 @@ function init() {
   document.addEventListener('languageChanged', (e) => {
     currentLang = e.detail.lang;
     updateHeroContext();
-    renderCards();
+    if (allRobots) renderCards();
     updateActiveChips();
     updateProductSearchStatus();
   });
@@ -378,6 +395,7 @@ function init() {
   });
 
   window.addEventListener('popstate', () => {
+    clearTimeout(searchTimeout);
     restoreStateFromURL();
     applyFilters();
   });
@@ -392,7 +410,66 @@ function updateMegaTabActiveStates() {
   if (allTab) allTab.classList.toggle('active', currentCategory === 'all');
 }
 
+function isDefaultView() {
+  return (
+    currentPage === 1 &&
+    currentCategory === 'all' &&
+    currentSort === DEFAULT_SORT &&
+    ![
+      currentSubcategory,
+      currentUseCase,
+      currentManufacturer,
+      currentPrice,
+      currentSearch,
+      currentSize,
+      ...Object.values(advancedFilters),
+    ].some(Boolean)
+  );
+}
+
+function showCatalogStatus(state) {
+  const status = document.getElementById('catalogStatus');
+  status.hidden = !state;
+  status.querySelector('[data-catalog-loading]').hidden = state !== 'loading';
+  status.querySelector('[data-catalog-error]').hidden = state !== 'error';
+}
+
+function requestCatalog() {
+  if (catalogLoading) {
+    showCatalogStatus('loading');
+    updateProductSearchStatus();
+    return;
+  }
+  catalogLoading = true;
+  showCatalogStatus('loading');
+  updateProductSearchStatus();
+  loadAllRobots().then((robots) => {
+    catalogLoading = false;
+    showCatalogStatus(!robots.length && !isDefaultView() ? 'error' : null);
+    if (!robots.length) {
+      updateProductSearchStatus();
+      return;
+    }
+    allRobots = robots.map((robot, __idx) => ({ ...robot, __idx }));
+    applyFilters();
+    serializeStateToURL(true);
+  });
+}
+
 function applyFilters() {
+  if (!allRobots) {
+    updateActiveChips();
+    if (isDefaultView()) {
+      showCatalogStatus(null);
+      updateProductSearchStatus();
+      updateHeroContext();
+      renderPagination(initialTotal);
+    } else {
+      if (currentSearch) startProductSearch();
+      requestCatalog();
+    }
+    return;
+  }
   let robots = [...allRobots];
 
   if (currentSearch) {
@@ -465,12 +542,7 @@ function applyFilters() {
   robots = applyAdvancedRobotFilters(robots, advancedFilters);
 
   if (currentSort === 'recommended') {
-    robots.sort((a, b) => {
-      const ra = getRecommendedRank(a);
-      const rb = getRecommendedRank(b);
-      if (ra !== rb) return ra - rb;
-      return compareNewest(a, b);
-    });
+    robots.sort(compareRecommended);
   } else if (currentSort === 'newest') {
     robots.sort(compareNewest);
   } else if (currentSort) {
@@ -535,39 +607,6 @@ function updateHeroContext() {
   document.title = `${label} · ${table['app.title'] || 'Robotics Directory'}`;
 }
 
-// Ranks are looked up inside the sort comparator (thousands of calls per filter change),
-// so compute each robot's rank once.
-const recommendedRanks = new WeakMap();
-
-function getRecommendedRank(robot) {
-  let rank = recommendedRanks.get(robot);
-  if (rank === undefined) {
-    rank = computeRecommendedRank(robot);
-    recommendedRanks.set(robot, rank);
-  }
-  return rank;
-}
-
-function computeRecommendedRank(robot) {
-  const manufacturer = (robot.manufacturer || '').toLowerCase();
-  const model = (robot.model || '').toLowerCase();
-  const rank = RECOMMENDED_PRIORITY.findIndex((item) => {
-    const itemManufacturer = item.manufacturer.toLowerCase();
-    const itemModel = item.model?.toLowerCase();
-    return manufacturer === itemManufacturer && (!itemModel || model === itemModel);
-  });
-  return rank === -1 ? Number.POSITIVE_INFINITY : rank;
-}
-
-function compareNewest(a, b) {
-  const ya = parseInt(a.releaseDate, 10);
-  const yb = parseInt(b.releaseDate, 10);
-  const va = Number.isFinite(ya) ? ya : -1;
-  const vb = Number.isFinite(yb) ? yb : -1;
-  if (va !== vb) return vb - va;
-  return (b.__idx || 0) - (a.__idx || 0);
-}
-
 function renderCards() {
   const grid = document.getElementById('robotsGrid');
   const noResults = document.getElementById('noResults');
@@ -596,15 +635,11 @@ function renderCards() {
   const lang = currentLang;
   const tbl = (translations && translations[lang]) || {};
   const tFn = (key, fb) => tbl[key] || fb || key;
-  const catLabel = (cat) => tbl[`nav.${cat}`] || cat;
+  const catLabel = (cat) => tbl[`nav.${cat}`] || en[`nav.${cat}`] || cat;
 
   grid.innerHTML = pageRobots
     .map((robot, index) => {
-      const imgPath = robot.image
-        ? robot.image.startsWith('images/')
-          ? '/' + robot.image
-          : robot.image
-        : '/images/placeholder.svg';
+      const imgPath = resolveImagePath(robot.image);
       const isFav = favs.includes(robot.id);
       const price = formatPrice(robot.price, lang, tFn);
       const safeId = escapeHTML(robot.id);
@@ -625,8 +660,8 @@ function renderCards() {
       return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailFragment}" class="block no-underline">
       <div class="card-image">
         <span class="category-badge">${safeCatLabel}</span>
-        ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" loading="${imageLoading}"${imagePriority} />` : ''}
-        <img src="${safeImg}" alt="${safeModel} by ${safeManufacturer}" class="card-image-main" loading="${imageLoading}"${imagePriority} width="400" height="300" onerror="this.src='/images/image-not-found.webp';" />
+        ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" loading="${imageLoading}" />` : ''}
+        <img src="${safeImg}" alt="${safeModel} by ${safeManufacturer}" class="card-image-main" loading="${imageLoading}"${imagePriority} width="400" height="300" />
       </div>
       <div class="card-info">
         <h3>${safeModel}</h3>
@@ -640,14 +675,6 @@ function renderCards() {
     </div>`;
     })
     .join('');
-
-  grid.querySelectorAll('.favorite-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      if (window.__toggleFavorite) window.__toggleFavorite(btn.dataset.robotId);
-    });
-  });
 
   renderPagination(filteredRobots.length);
   document.dispatchEvent(new Event('robotCardsRendered'));
@@ -689,7 +716,7 @@ function renderPagination(total) {
   el.querySelectorAll('[data-page]').forEach((btn) => {
     btn.addEventListener('click', () => {
       currentPage = parseInt(btn.dataset.page, 10);
-      renderCards();
+      applyFilters();
       serializeStateToURL();
       const section = document.getElementById('filtersSection');
       if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -838,7 +865,5 @@ function resetFilters() {
   applyFilters();
   serializeStateToURL();
 }
-
-window.__refreshCatalog__ = () => renderCards();
 
 document.addEventListener('DOMContentLoaded', init);

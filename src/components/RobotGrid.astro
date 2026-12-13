@@ -3,9 +3,10 @@ import RobotCard from './RobotCard.astro';
 
 interface Props {
   robots: Record<string, string>[];
+  total: number;
 }
 
-const { robots } = Astro.props;
+const { robots, total } = Astro.props;
 ---
 
 <section class="py-8 md:py-12" aria-label="Robot catalog" id="robotGrid">
@@ -13,6 +14,7 @@ const { robots } = Astro.props;
     <h2 class="sr-only">Robot catalog</h2>
     <div
       id="robotsGrid"
+      data-total={total}
       class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
       role="list"
     >
@@ -26,6 +28,6 @@ const { robots } = Astro.props;
       </p>
     </div>
 
-    <div id="pagination" class="pagination"></div>
+    <nav id="pagination" class="pagination" aria-label="Catalog pages"></nav>
   </div>
 </section>

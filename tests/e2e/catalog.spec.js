@@ -67,3 +67,30 @@ test.describe('Catalog page', () => {
     expect(searchVal).toBe('');
   });
 });
+
+test('the first catalog page renders without downloading data and retries a failed filter load', async ({
+  page,
+}) => {
+  let requests = 0;
+  await page.route(/\/catalog-data\.js\?v=/, async (route) => {
+    requests++;
+    if (requests === 1) await route.abort();
+    else await route.continue();
+  });
+  await page.goto('/');
+  const cards = page.locator('#robotsGrid .robot-card');
+  await expect(cards).toHaveCount(24);
+  await expect(page.locator('#pagination')).toBeVisible();
+  expect(requests).toBe(0);
+  const firstModel = await cards.first().getAttribute('data-robot-id');
+
+  await page.locator('#sortFilter').selectOption('name');
+  await expect(page.locator('[data-catalog-retry]')).toBeVisible();
+  await page.locator('[data-catalog-retry]').click();
+  await expect(page.locator('#catalogStatus')).toBeHidden();
+  await expect(cards.first()).not.toHaveAttribute('data-robot-id', firstModel);
+  expect(requests).toBe(2);
+
+  await page.locator('#sortFilter').selectOption('recommended');
+  await expect(cards.first()).toHaveAttribute('data-robot-id', firstModel);
+});
