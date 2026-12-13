@@ -15,9 +15,13 @@ test.describe('Catalog page', () => {
     const searchInput = page.locator('#searchInput');
     await searchInput.fill('Atlas');
     const cards = page.locator('#robotsGrid .robot-card');
-    // Wait for the debounced search instead of a fixed delay (flaky on a busy runner).
-    await expect.poll(() => cards.count()).toBeLessThan(24);
+    await expect(page.locator('#productSearchStatus')).toHaveAttribute(
+      'data-search-state',
+      'ready',
+      { timeout: 15_000 },
+    );
     expect(await cards.count()).toBeGreaterThan(0);
+    expect(await cards.count()).toBeLessThan(24);
   });
 
   test('category pills filter by category', async ({ page, viewport }) => {
@@ -26,7 +30,6 @@ test.describe('Catalog page', () => {
     if (isMobile) {
       // Expanding a group keeps its subcategories available; View All selects it.
       await page.locator('#mobileMenuToggle').click();
-      await page.waitForTimeout(200);
       const humanoidBtn = page.locator('.mobile-nav-item[data-category="humanoid"]');
       await humanoidBtn.click();
       await expect(page.locator('#mobileDrawer')).toHaveClass(/active/);
@@ -38,11 +41,14 @@ test.describe('Catalog page', () => {
       await page.locator('.mega-view-all[data-category="humanoid"]').first().click();
     }
 
-    await page.waitForTimeout(200);
-    const categories = await page.locator('#robotsGrid .category-badge').allTextContents();
-    for (const cat of categories) {
-      expect(cat.toLowerCase()).toContain('humanoid');
-    }
+    await expect(page.locator('#heroTitle')).toHaveText('Humanoids', { timeout: 15_000 });
+    await expect(page.locator('#robotsGrid .robot-card').first()).toHaveAttribute(
+      'data-category',
+      'humanoid',
+    );
+    await expect(
+      page.locator('#robotsGrid .robot-card:not([data-category="humanoid"])'),
+    ).toHaveCount(0);
   });
 
   test('pagination works', async ({ page }) => {
@@ -50,21 +56,20 @@ test.describe('Catalog page', () => {
     await expect(pagination).toBeVisible();
     const nextBtn = pagination.locator('.pagination-btn').last();
     await nextBtn.click();
-    await page.waitForTimeout(200);
-    const info = await pagination.locator('.pagination-info').textContent();
-    expect(info).toContain('25');
+    await expect(pagination.locator('.pagination-info')).toHaveText(/^25-48 \/ /, {
+      timeout: 15_000,
+    });
   });
 
   test('reset filters clears all filters', async ({ page }) => {
     // Apply a filter first
     await page.locator('#searchInput').fill('Atlas');
-    await page.waitForTimeout(500);
+    await expect(page).toHaveURL(/q=atlas/);
     // Reset
     await page.locator('#advancedToggle').click();
     await page.locator('#resetFilters').click();
-    await page.waitForTimeout(200);
-    const searchVal = await page.locator('#searchInput').inputValue();
-    expect(searchVal).toBe('');
+    await expect(page.locator('#searchInput')).toHaveValue('');
+    await expect(page).not.toHaveURL(/q=/);
   });
 });
 
