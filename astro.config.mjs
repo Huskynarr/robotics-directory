@@ -3,11 +3,27 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { getAllBrands, isBrandIndexable } from './src/data/brands.js';
 import { ROBOT_ID_ALIASES } from './src/data/robot-id-aliases.js';
+import { SITE_URL } from './src/config/site.js';
+import { getSubcategoryRobots } from './src/data/category-counts.js';
+import {
+  getSubcategoryLandingPages,
+  getSubcategoryPath,
+  MIN_INDEXABLE_SUBCATEGORY_SIZE,
+} from './src/data/subcategory-seo.js';
 
 const nonIndexableBrandPaths = new Set(
   getAllBrands()
     .filter((brand) => !isBrandIndexable(brand))
     .map((brand) => `/brands/${brand.id}/`),
+);
+
+const nonIndexableSubcategoryPaths = new Set(
+  getSubcategoryLandingPages()
+    .filter(
+      ({ cat, sub }) =>
+        getSubcategoryRobots(cat.id, sub.id).length < MIN_INDEXABLE_SUBCATEGORY_SIZE,
+    )
+    .map(({ cat, sub }) => getSubcategoryPath(cat.id, sub.id)),
 );
 
 const redirects = {
@@ -25,7 +41,7 @@ const redirects = {
 };
 
 export default defineConfig({
-  site: 'https://robodirectory.huskynarr.de',
+  site: SITE_URL,
   output: 'static',
   redirects,
   integrations: [
@@ -34,6 +50,7 @@ export default defineConfig({
         const pathname = new URL(page).pathname;
         return (
           !nonIndexableBrandPaths.has(pathname) &&
+          !nonIndexableSubcategoryPaths.has(pathname) &&
           !Object.hasOwn(redirects, pathname.replace(/\/$/, ''))
         );
       },
@@ -41,7 +58,7 @@ export default defineConfig({
         models: (page) => (new URL(page.url).pathname.startsWith('/robot/') ? page : null),
         companies: (page) => {
           const pathname = new URL(page.url).pathname;
-          return pathname.startsWith('/brands/') && pathname !== '/brands/' ? page : null;
+          return /^\/brands\/[^/]+\/$/.test(pathname) ? page : null;
         },
       },
     }),

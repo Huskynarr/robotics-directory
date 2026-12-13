@@ -23,7 +23,11 @@ import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS } from '../../data/categor
 import { translations } from '../../data/translations.js';
 import { descriptions } from '../../data/descriptions.js';
 import { SITE_URL, SITE_NAME } from '../../config/site.js';
-import { buildRobotPageTitle, buildRobotPageDescription } from '../../utils/seo.js';
+import {
+  buildRobotPageTitle,
+  buildRobotPageDescription,
+  getRobotImageUrl,
+} from '../../utils/seo.js';
 import { getSubcategoryLandingPages } from '../../data/subcategory-seo.js';
 import { matchesSubcategoryFilter } from '../../data/subcategory-filters.js';
 import '../../styles/global.css';
@@ -56,10 +60,7 @@ const pageUrl = `${SITE_URL}/robot/${robot.id}/`;
 const pageTitle = buildRobotPageTitle(robot, catLabel);
 const pageDesc = buildRobotPageDescription(robot, catLabel);
 const catColor = CATEGORY_COLORS[robot.category] || '#2563eb';
-const ogImage =
-  robot.image && !robot.image.includes('image-not-found')
-    ? `${SITE_URL}${resolveImagePath(robot.image)}`
-    : undefined;
+const ogImage = getRobotImageUrl(robot.image);
 
 // Related robots: prefer same manufacturer, then same category by price proximity, max 4
 const ownPrice = getPriceValue(robot.price);

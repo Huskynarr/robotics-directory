@@ -1,5 +1,5 @@
-import { SITE_NAME } from '../config/site.js';
-import { getPriceValue } from './format.js';
+import { SITE_NAME, SITE_URL } from '../config/site.js';
+import { getPriceValue, resolveImagePath } from './format.js';
 
 const MAX_TITLE_LENGTH = 70;
 const MAX_DESCRIPTION_LENGTH = 160;
@@ -55,4 +55,17 @@ export function buildRobotPageDescription(robot, categoryLabel) {
   return truncateForSnippet(
     `${name} ${categoryLabel.toLowerCase()} by ${robot.manufacturer}: price, weight, battery life and full specifications. Compare it with similar robots.`,
   );
+}
+
+/** Share and sitemap metadata require an absolute URL for a real product image. */
+export function getRobotImageUrl(image) {
+  if (!image?.trim()) return undefined;
+  try {
+    const url = new URL(resolveImagePath(image), SITE_URL);
+    if (!['https:', 'http:'].includes(url.protocol)) return undefined;
+    if (/\/(image-not-found\.webp|placeholder\.svg)$/i.test(url.pathname)) return undefined;
+    return url.href;
+  } catch {
+    return undefined;
+  }
 }

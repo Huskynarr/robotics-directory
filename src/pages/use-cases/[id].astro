@@ -1,0 +1,117 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import LandingRobotGrid from '../../components/LandingRobotGrid.astro';
+import { SITE_NAME, SITE_URL } from '../../config/site.js';
+import { getAllRobots } from '../../data/robots.js';
+import { getSubcategoryRobots } from '../../data/category-counts.js';
+import { getSubcategoryLandingPages } from '../../data/subcategory-seo.js';
+import { getUseCaseDef, matchesSubcategoryFilter } from '../../data/subcategory-filters.js';
+import { USE_CASE_GUIDES } from '../../data/use-case-guides.js';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return USE_CASE_GUIDES.map((guide) => ({ params: { id: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { allRobots } = getAllRobots();
+const useCase = getUseCaseDef(guide.id);
+const matchingRobots = new Set(
+  allRobots.filter((robot) => matchesSubcategoryFilter(robot, useCase.filter)),
+);
+const subcategories = getSubcategoryLandingPages();
+const examples = new Set<Record<string, string>>();
+const types = guide.types.map((id: string) => {
+  const { cat, sub, slug, name } = subcategories.find((item) => item.sub.id === id);
+  const robots = getSubcategoryRobots(cat.id, sub.id);
+  const sample = robots
+    .filter((robot) => robot.image && matchingRobots.has(robot) && !examples.has(robot))
+    .slice(0, 2);
+  for (const robot of sample) examples.add(robot);
+  return { href: `/category/${cat.id}/${slug}/`, name, count: robots.length };
+});
+const description = guide.intro;
+const path = `/use-cases/${guide.id}/`;
+const canonical = new URL(path, SITE_URL).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: guide.title,
+  description,
+  url: canonical,
+};
+---
+
+<Base
+  title={`${guide.title} | ${SITE_NAME}`}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main">
+    <section class="border-b border-border bg-surface">
+      <div class="mx-auto max-w-7xl px-4 py-10 md:py-14">
+        <nav class="mb-5 text-sm" aria-label="Breadcrumb">
+          <a class="text-primary hover:underline" href="/">Home</a>
+          <span class="mx-2 text-text-muted" aria-hidden="true">/</span>
+          <span aria-current="page">{guide.title}</span>
+        </nav>
+        <h1 class="font-heading text-3xl font-bold md:text-4xl">{guide.title}</h1>
+        <p class="mt-4 max-w-2xl text-text-secondary leading-relaxed">{description}</p>
+        <a
+          class="mt-6 inline-flex rounded-lg bg-primary px-4 py-2.5 font-semibold text-white hover:bg-primary-dark"
+          href={`/?usecase=${guide.id}`}
+        >
+          Filter and compare {matchingRobots.size.toLocaleString('en')} models
+        </a>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-7xl px-4 py-8">
+      <section aria-labelledby="guide-types">
+        <h2 class="font-heading text-xl font-semibold" id="guide-types">Robot types</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {
+            types.map(({ name, href, count }) => (
+              <li>
+                <a
+                  class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-primary"
+                  href={href}
+                >
+                  <span class="block font-semibold text-text-base">{name}</span>
+                  <span class="text-sm text-text-muted">{count} models</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="my-8" aria-labelledby="guide-checklist">
+        <h2 class="font-heading text-xl font-semibold" id="guide-checklist">What to compare</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-text-secondary">
+          {guide.checks.map((check: string) => <li>{check}</li>)}
+        </ul>
+      </section>
+
+      {
+        examples.size > 0 && (
+          <section aria-labelledby="guide-models">
+            <h2 class="mb-4 font-heading text-xl font-semibold" id="guide-models">
+              Example models
+            </h2>
+            <LandingRobotGrid robots={[...examples]} />
+          </section>
+        )
+      }
+    </div>
+  </main>
+  <Footer />
+  <script>
+    import '../../scripts/i18n.js';
+    import '../../scripts/dark-mode.js';
+  </script>
+</Base>

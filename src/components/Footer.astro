@@ -3,6 +3,7 @@ import { translations } from '../data/translations.js';
 import { formatDeployTimestamp } from '../utils/format.js';
 import { CATEGORIES, CATEGORY_LABELS } from '../data/categories.js';
 import { getSubcategoryLandingPages } from '../data/subcategory-seo.js';
+import { USE_CASE_GUIDES } from '../data/use-case-guides.js';
 const t = translations.en;
 // Most-searched robot types, linked from every page so search engines find their landing pages.
 const POPULAR_SUBCATEGORIES = [
@@ -190,6 +191,26 @@ const buildTimestamp = new Date().toISOString();
                 class="text-sm text-text-secondary hover:text-primary transition-colors"
               >
                 {guide.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-use-cases" class="mb-8">
+      <h3 id="footer-use-cases" class="font-semibold text-sm text-text-base mb-3">
+        Robots by use case
+      </h3>
+      <ul class="flex flex-wrap gap-x-4 gap-y-2">
+        {
+          USE_CASE_GUIDES.map((guide) => (
+            <li>
+              <a
+                href={`/use-cases/${guide.id}/`}
+                class="text-sm text-text-secondary hover:text-primary transition-colors"
+              >
+                {guide.title}
               </a>
             </li>
           ))
