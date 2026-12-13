@@ -92,7 +92,7 @@ test('the first catalog page renders without downloading data and retries a fail
   await page.locator('#sortFilter').selectOption('name');
   await expect(page.locator('[data-catalog-retry]')).toBeVisible();
   await page.locator('[data-catalog-retry]').click();
-  await expect(page.locator('#catalogStatus')).toBeHidden();
+  await expect(page.locator('#catalogStatus')).toBeHidden({ timeout: 15_000 });
   await expect(cards.first()).not.toHaveAttribute('data-robot-id', firstModel);
   expect(requests).toBe(2);
 

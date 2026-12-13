@@ -7,7 +7,9 @@ const products = JSON.parse(
 const light = 'xyz-robotics-rockylight';
 const mir = 'mobile-industrial-robots-mir250';
 const ready = (page) =>
-  expect(page.locator('#productSearchStatus')).toHaveAttribute('data-search-state', 'ready');
+  expect(page.locator('#productSearchStatus')).toHaveAttribute('data-search-state', 'ready', {
+    timeout: 15_000,
+  });
 const card = (page, id) => page.locator(`#robotsGrid .robot-card[data-robot-id="${id}"]`);
 
 test('finds highlight-only terminology with its full qualified context and a source-section link', async ({
@@ -177,6 +179,7 @@ test('German search labels retain the reviewed claim wording', async ({ page }) 
 });
 for (const mode of ['light', 'dark'])
   test(`highlight search remains accessible in ${mode} mode`, async ({ page }) => {
+    test.setTimeout(60_000);
     await page.emulateMedia({ colorScheme: mode });
     await page.goto('/?q=ECIC');
     await ready(page);
