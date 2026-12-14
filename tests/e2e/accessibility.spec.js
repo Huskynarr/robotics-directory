@@ -5,6 +5,7 @@ const pages = [
   '/',
   '/finder/',
   '/stats/',
+  '/videos/',
   '/brands/',
   // Same template as every letter page; Q is small enough to audit quickly under parallel load.
   '/brands/letter/q/',

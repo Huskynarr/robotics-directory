@@ -1,6 +1,5 @@
 import { getAllRobots } from '../data/robots.js';
 import { CATEGORIES, CATEGORY_LABELS } from '../data/categories.js';
-import { getAllBrands, isBrandIndexable } from '../data/brands.js';
 import { getSubcategoryRobots } from '../data/category-counts.js';
 import { getSubcategoryLandingPages } from '../data/subcategory-seo.js';
 import { translations } from '../data/translations.js';
@@ -10,8 +9,7 @@ const plural = (label) => (label.endsWith('s') ? label : `${label}s`);
 
 /** llms.txt, generated at build time so the counts and links stay current. */
 export function buildLlmsTxt() {
-  const { allRobots } = getAllRobots();
-  const brands = getAllBrands().filter(isBrandIndexable);
+  const { allRobots, manufacturers } = getAllRobots();
   const languages = Object.keys(translations).length;
   const count = (predicate) => allRobots.filter(predicate).length;
 
@@ -28,13 +26,14 @@ export function buildLlmsTxt() {
 
   return `# ${SITE_NAME}
 
-> Free, open-source directory of ${allRobots.length.toLocaleString('en-US')} robots from ${brands.length.toLocaleString('en-US')} manufacturers across ${CATEGORIES.length} categories: humanoids, robot dogs, cleaning and lawn robots, robotic arms, commercial and educational robots. Every model has a specification page that links its official source where one exists, and the site offers search, filters, side-by-side comparison and a guided finder in ${languages} languages.
+> Free, open-source directory of ${allRobots.length.toLocaleString('en-US')} robots, systems and components from ${manufacturers.length.toLocaleString('en-US')} manufacturers across ${CATEGORIES.length} categories: humanoids, robot dogs, cleaning and lawn robots, robotic arms, commercial and educational robots. Every model has a specification page that links its official source where one exists, and the site offers search, filters, side-by-side comparison and a guided finder in ${languages} languages.
 
 ## Main Pages
 
 - [Homepage](${SITE_URL}/): Searchable, filterable catalog of all robots.
 - [Robot Finder](${SITE_URL}/finder/): Guided recommendation by purpose, budget and specs.
 - [Brands & Companies](${SITE_URL}/brands/): Manufacturer profiles with their product lines, also listed A–Z at ${SITE_URL}/brands/letter/a/ through /brands/letter/z/.
+- [Video demos](${SITE_URL}/videos/): Robot videos grouped by category with links to the models shown.
 - [Directory Statistics](${SITE_URL}/stats/): Category, price and manufacturer statistics.
 
 ## Categories
@@ -51,6 +50,7 @@ Each robot has a page at ${SITE_URL}/robot/<id>/ with manufacturer, price (with 
 
 ## Feeds & Data
 
+- [Catalog JSON Lines](${SITE_URL}/catalog.jsonl): One UTF-8 JSON object per model. Match by id, follow url and brandUrl for canonical pages, and use specs for measurements with units. Source type and checkedAt apply to reviewed highlights. Missing fields are unknown. Preserve currency, conditions and qualifiers when comparing prices.
 - [RSS: latest robots](${SITE_URL}/rss.xml)
 - [RSS per category](${SITE_URL}/feed/humanoid.xml): replace the category slug for others.
 - [Sitemap index](${SITE_URL}/sitemap-index.xml)
