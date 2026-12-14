@@ -8630,3 +8630,25 @@ Der Katalog enthält 6.266 Einträge, 2.831 Firmenprofile und 3.239
 Produkte mit datierten Primärquellen. Der Daten-Audit ergab 0 Fehler und
 3.200 Warnungen. Alle zehn Integrationstests für die Verzeichnisdaten
 bestanden, der wiederholte Import ergab 0 Ergänzungen.
+
+## Batches 332 und 333 · Grünpflege, Bildung und Drohnen · 2026-12-14
+
+- [Batch 332](../reports/competitor-batch-332-evidence.json) ergänzt
+  36 Modelle von Ambrogio, Belrobotics, Cramer und Honda. Die Angaben
+  zur Flächenleistung beschreiben Einsatzflächen. Lade- und Mähzeiten
+  sind separat ausgewiesen, sofern der Hersteller sie getrennt nennt.
+  Die britischen Honda-Preise und die Einstiegspreise von Belrobotics
+  stammen von den regionalen Produktseiten. Die widersprüchlichen
+  Korbgrößen des BP-1250 wurden ausgelassen.
+- [Batch 333](../reports/competitor-batch-333-evidence.json) ergänzt
+  25 Lernsysteme von WhalesBot und sechs Drohnen von ABZ Innovation.
+  Die Bezeichnung Eagle 2001 folgt der Produktbeschreibung, die
+  abweichende Schreibweise im Seitentitel ist vermerkt. Das bestehende
+  TR1-Modell ist dem neuen xLean-Profil zugeordnet.
+
+Die bisherigen Katalogadressen von Honda, Ambrogio, WhalesBot,
+ABZ Innovation und xLean führen zu den zusammengeführten Profilen.
+Der Katalog enthält 6.333 Einträge von 1.664 Herstellern, 2.832
+Firmenprofile und 3.306 Produkte mit datierten Primärquellen. Alle 838
+Unit-Tests bestanden. Der Daten-Audit ergab 0 Fehler und 3.267 Warnungen,
+der wiederholte Import 0 Ergänzungen.

@@ -38,6 +38,11 @@ const redirects = {
   '/brands/catalog-kubo-education-15053e87331f': '/brands/kubo-education/',
   '/brands/catalog-mecademic-1849f4f96590': '/brands/mecademic/',
   '/brands/catalog-indigo-europe-8301e774037a': '/brands/clevon/',
+  '/brands/catalog-honda-79f4f7589726': '/brands/honda-global/',
+  '/brands/catalog-ambrogio-e5b65758b4ba': '/brands/ambrogio/',
+  '/brands/catalog-whalesbot-5d556098a7e5': '/brands/whalesbot/',
+  '/brands/catalog-abz-innovation-a5d45c36b020': '/brands/abz-innovation/',
+  '/brands/catalog-xlean-02909acba63c': '/brands/xlean-robotics/',
 };
 
 export default defineConfig({
