@@ -8652,3 +8652,17 @@ Der Katalog enthält 6.333 Einträge von 1.664 Herstellern, 2.832
 Firmenprofile und 3.306 Produkte mit datierten Primärquellen. Alle 838
 Unit-Tests bestanden. Der Daten-Audit ergab 0 Fehler und 3.267 Warnungen,
 der wiederholte Import 0 Ergänzungen.
+
+## Batch 334 · Weinbau, Feldrobotik und Assistenz zu Hause · 2026-12-14
+
+Bakus S und L von VitiBot sind anhand der Durchfahrt und Spurweite
+unterschieden. EarthSense nennt für TerraSentia+ separate Nutz- und
+Anhängelasten. Das Einsatzjahr der dritten TerraMax-Generation dient
+nicht als Erscheinungsdatum der gesamten Baureihe. Die Laufzeit von
+Homebot Ones KOKO ist ein nutzungsabhängiger Höchstwert.
+[Quellenbelege](../reports/competitor-batch-334-evidence.json)
+
+Der Katalog enthält 6.338 Einträge von 1.667 Herstellern und 2.835
+Firmenprofile. 3.311 Einträge haben datierte Produktbelege. Der
+Daten-Audit ergab 0 Fehler und 3.272 Warnungen, der wiederholte
+Import 0 Ergänzungen.
