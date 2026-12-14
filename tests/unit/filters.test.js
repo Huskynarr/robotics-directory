@@ -19,6 +19,7 @@ const robots = [
 describe('robot measurement parsing', () => {
   it.each([
     ['90 min', 1.5],
+    ['15+ h (battery only)', 15],
     ['2.5 hours', 2.5],
     ['1 day', 24],
     ['3h+ unloaded', 3],
@@ -31,6 +32,10 @@ describe('robot measurement parsing', () => {
 
   it('normalizes grams and pounds to kilograms', () => {
     expect(parseWeightKg('3400 g')).toBe(3.4);
+    expect(parseWeightKg('1,050 g')).toBe(1.05);
+    expect(parseWeightKg('2,050 kg empty')).toBe(2050);
+    expect(parseWeightKg('2,5 kg')).toBe(2.5);
+    expect(parseWeightKg('0,125 kg')).toBe(0.125);
     expect(parseWeightKg('22 lbs')).toBeCloseTo(9.98, 1);
   });
 
