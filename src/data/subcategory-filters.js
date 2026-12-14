@@ -21,13 +21,15 @@ function parseNumber(raw) {
 }
 
 /**
- * Parse an age-range string like "4-8", "12-99", or "all" into { min, max }.
+ * Parse an age-range string like "4-8", "12+", or "all" into { min, max }.
  * Returns null if the input cannot be parsed.
  */
 function parseAgeRange(raw) {
   if (!raw || typeof raw !== 'string') return null;
   const trimmed = raw.trim().toLowerCase();
   if (trimmed === 'all') return { min: 0, max: 99 };
+  const minimum = trimmed.match(/^(\d+)\s*\+$/);
+  if (minimum) return { min: Number(minimum[1]), max: Infinity };
   const parts = trimmed.split('-');
   if (parts.length !== 2) return null;
   const min = parseInt(parts[0], 10);

@@ -3,6 +3,11 @@ import { getAllRobots } from '../data/robots.js';
 import { CATEGORIES } from '../data/categories.js';
 import { SITE_URL, SITE_NAME, SITE_AUTHOR, GOOGLE_VERIFICATION } from '../config/site.js';
 import { translations } from '../data/translations.js';
+// Same files the @fontsource CSS in global.css references, so the preload is reused.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+// Icon font: loaded without blocking render, like the CDN copy it replaces.
+import iconsCss from '@fortawesome/fontawesome-free/css/all.min.css?url';
+import spaceGroteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 
 const { allRobots } = getAllRobots();
 const supportedLanguages = Object.keys(translations);
@@ -87,45 +92,22 @@ const globalJsonLd = [
     {GOOGLE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />}
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://plausible.io https://logging.gardenpiratez.de"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://plausible.io; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https: data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://plausible.io https://logging.gardenpiratez.de"
     />
     <script
       defer
       fetchpriority="low"
       data-domain="robodirectory.huskynarr.de"
       src="https://plausible.io/js/script.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={spaceGroteskLatin} crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href={iconsCss}
       onload="this.onload=null;this.rel='stylesheet'"
     />
-    <noscript
-      ><link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      /></noscript
-    >
-    <link
-      rel="preload"
-      as="style"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      onload="this.onload=null;this.rel='stylesheet'"
-      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"
-      />
-    </noscript>
+    <noscript><link rel="stylesheet" href={iconsCss} /></noscript>
     <script
       type="application/ld+json"
       set:html={JSON.stringify(globalJsonLd).replace(/</g, '\\u003c')}

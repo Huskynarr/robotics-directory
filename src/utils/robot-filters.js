@@ -1,5 +1,9 @@
 function firstNumber(value) {
-  const match = String(value || '').match(/\d+(?:[.,]\d+)?/);
+  // The catalog uses English thousands separators alongside decimal commas.
+  const text = String(value || '').replace(/\b[1-9]\d{0,2}(?:,\d{3})+\b/g, (n) =>
+    n.replaceAll(',', ''),
+  );
+  const match = text.match(/\d+(?:[.,]\d+)?/);
   return match ? Number.parseFloat(match[0].replace(',', '.')) : null;
 }
 
@@ -15,7 +19,7 @@ export function parseWeightKg(value) {
 export function parseDurationHours(value) {
   // Numbers in voltage, capacity or mains-power descriptions are not endurance.
   const match = String(value || '').match(
-    /(\d+(?:[.,]\d+)?)(?:\s*[–—-]\s*\d+(?:[.,]\d+)?)?\s*(hours?|hrs?|h|minutes?|mins?|days?)\b/i,
+    /(\d+(?:[.,]\d+)?)(?:\s*[–—-]\s*\d+(?:[.,]\d+)?)?\s*\+?\s*(hours?|hrs?|h|minutes?|mins?|days?)\b/i,
   );
   if (!match) return null;
   const amount = Number.parseFloat(match[1].replace(',', '.'));

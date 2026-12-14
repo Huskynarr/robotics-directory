@@ -26,6 +26,19 @@ and [Tailwind CSS](https://tailwindcss.com/).
 - **28 UI languages** with client-side switching.
 - **Responsive** layout for all devices.
 
+## Catalog export and videos
+
+The static build publishes `/catalog.jsonl` as UTF-8 JSON Lines. Each line contains
+a stable model ID, its canonical URL, manufacturer profile URL, category, tags
+and the available specifications with their original units. Prices retain their
+currency and qualifiers. Missing fields are unknown. Where available, the sources
+and review dates document the product highlights. A review does not certify every
+CSV field or current availability.
+
+The statistics page links the download. The homepage search does not fetch it.
+The video gallery at `/videos/` groups shared demos and links every related model.
+It uses local product images and loads the external player only after a click.
+
 ## Tech Stack
 
 - **Astro** - static site generation

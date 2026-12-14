@@ -11,10 +11,15 @@ import CatalogData from '../components/CatalogData.astro';
 import { getAllRobots } from '../data/robots.js';
 import { CATEGORIES } from '../data/categories.js';
 import { SITE_URL, SITE_NAME } from '../config/site.js';
-import { resolveImagePath } from '../utils/format.js';
+import { compareRecommended, ROBOTS_PER_PAGE } from '../utils/catalog-sort.js';
 import '../styles/global.css';
 
 const { allRobots, manufacturers } = getAllRobots();
+
+const initialRobots = allRobots
+  .map((robot, __idx) => ({ ...robot, __idx }))
+  .sort(compareRecommended)
+  .slice(0, ROBOTS_PER_PAGE);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -25,7 +30,7 @@ const jsonLd = {
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: allRobots.length,
-    itemListElement: allRobots.slice(0, 50).map((robot, i) => ({
+    itemListElement: initialRobots.map((robot, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       url: `${SITE_URL}/robot/${robot.id}/`,
@@ -35,19 +40,18 @@ const jsonLd = {
 };
 ---
 
-<Base jsonLd={jsonLd} preloadImage={resolveImagePath(allRobots[0]?.image)}>
+<Base jsonLd={jsonLd}>
   <Header />
   <Hero />
   <main id="main">
     <SearchFilters manufacturers={manufacturers} />
-    <RobotGrid robots={allRobots.slice(0, 24)} />
+    <RobotGrid robots={initialRobots} total={allRobots.length} />
   </main>
   <CompareBar />
   <FavoritesDrawer />
   <Footer />
 
-  <!-- Embed data for client-side filtering -->
-  <CatalogData eager />
+  <CatalogData />
   <script is:inline>
     document.body.setAttribute('data-catalog-page', '');
   </script>

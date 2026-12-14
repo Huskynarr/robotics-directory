@@ -1,4 +1,27 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source('../');
+/* Self-hosted variable fonts; unicode-range subsets download only the scripts a page uses. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/space-grotesk/wght.css';
+
+/* Arial (or metric-compatible Liberation Sans) scaled to each web font's metrics, so the
+   swap when the web font arrives does not move text. Values from @capsizecss/metrics. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 109.69%;
+  ascent-override: 89.71%;
+  descent-override: 26.62%;
+  line-gap-override: 0%;
+}
 
 @variant dark (&:where(.dark, .dark *));
 
@@ -25,8 +48,9 @@
   --color-text-muted: #475569;
   --color-border: #e2e8f0;
 
-  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
-  --font-body: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Space Grotesk Fallback', sans-serif;
+  --font-body:
+    'Inter Variable', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /* Base styles */

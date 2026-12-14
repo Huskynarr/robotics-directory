@@ -1,6 +1,6 @@
 import { getAllRobots } from '../data/robots.js';
 import { SITE_URL } from '../config/site.js';
-import { resolveImagePath } from '../utils/format.js';
+import { getRobotImageUrl } from '../utils/seo.js';
 
 function xmlEscape(str) {
   return String(str)
@@ -11,28 +11,21 @@ function xmlEscape(str) {
     .replace(/'/g, '&apos;');
 }
 
-function toAbsolute(src) {
-  if (!src) return null;
-  if (/^https?:\/\//.test(src)) return src;
-  if (src.startsWith('/')) return `${SITE_URL}${src}`;
-  return `${SITE_URL}/${src}`;
-}
-
 export function GET() {
   const { allRobots } = getAllRobots();
   const entries = allRobots
-    .filter((r) => r.image && r.image !== 'images/image-not-found.webp')
-    .map((r) => {
-      const loc = `${SITE_URL}/robot/${r.id}/`;
-      const imgLoc = toAbsolute(resolveImagePath(r.image));
-      const title = `${r.manufacturer} ${r.model}`;
-      return `  <url>
+    .flatMap((robot) => {
+      const imgLoc = getRobotImageUrl(robot.image);
+      if (!imgLoc) return [];
+      const loc = `${SITE_URL}/robot/${robot.id}/`;
+      return [
+        `  <url>
     <loc>${xmlEscape(loc)}</loc>
     <image:image>
       <image:loc>${xmlEscape(imgLoc)}</image:loc>
-      <image:title>${xmlEscape(title)}</image:title>
     </image:image>
-  </url>`;
+  </url>`,
+      ];
     })
     .join('\n');
 

@@ -1,0 +1,174 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_URL, SITE_NAME } from '../config/site.js';
+import { getVideoGallery } from '../data/video-gallery.js';
+import { CATEGORY_LABELS } from '../data/categories.js';
+import { resolveImagePath } from '../utils/format.js';
+import '../styles/global.css';
+
+const { sections, modelCount, videoCount } = getVideoGallery();
+const canonical = `${SITE_URL}/videos/`;
+const title = 'Robot video demos';
+const description = `Watch ${videoCount} videos covering ${modelCount} robot models. Browse by category and open a model to check its specifications and sources.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: videoCount,
+    itemListElement: sections
+      .flatMap((section) => section.videos)
+      .map(({ id, robots }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: robots.map((r) => `${r.manufacturer} ${r.model}`).join(', '),
+        url: `https://www.youtube.com/watch?v=${id}`,
+      })),
+  },
+};
+---
+
+<Base
+  title={`${title} | ${SITE_NAME}`}
+  canonical={canonical}
+  description={description}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main">
+    <div class="border-b border-border bg-surface">
+      <div class="mx-auto max-w-7xl px-4 py-9">
+        <nav class="mb-5 text-sm" aria-label="Breadcrumb">
+          <a class="text-primary underline underline-offset-2" href="/">Home</a>
+          <span class="mx-2 text-text-muted" aria-hidden="true">/</span>
+          <span aria-current="page">Videos</span>
+        </nav>
+        <h1 class="font-heading text-3xl font-bold md:text-4xl">{title}</h1>
+        <p class="mt-3 max-w-2xl text-text-secondary leading-relaxed">{description}</p>
+        <nav class="mt-5 flex flex-wrap gap-2" aria-label="Video categories">
+          {
+            sections.map(({ id, videos }) => (
+              <a
+                class="rounded-lg border border-border px-3 py-2 text-sm font-medium hover:border-primary"
+                href={`#${id}`}
+              >
+                {CATEGORY_LABELS[id]}s{' '}
+                <span class="ml-1 text-text-secondary tabular-nums">{videos.length}</span>
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+    <div class="mx-auto max-w-7xl px-4 pb-12">
+      {
+        sections.map(({ id, videos }) => (
+          <section id={id} aria-labelledby={`heading-${id}`} class="scroll-mt-24 pt-9">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <h2 class="font-heading font-bold text-2xl" id={`heading-${id}`}>
+                {CATEGORY_LABELS[id]}s
+              </h2>
+              <a href={`/category/${id}/`} class="text-primary hover:underline text-sm font-medium">
+                All {CATEGORY_LABELS[id].toLowerCase()}s →
+              </a>
+            </div>
+            <div class="demo-grid">
+              {videos.map(({ id: videoId, robots }) => {
+                const first = robots[0];
+                const name = `${first.manufacturer} ${first.model}`;
+                const image = resolveImagePath(first.image);
+                const label =
+                  robots.length > 1 ? `${name} and ${robots.length - 1} other models` : name;
+                return (
+                  <article class="min-w-0 overflow-clip rounded-xl border border-border bg-surface">
+                    <div class="video-embed">
+                      <button
+                        class="video-facade"
+                        type="button"
+                        data-video-id={videoId}
+                        aria-label={`Play video for ${label}`}
+                      >
+                        <img
+                          src={image.startsWith('/images/') ? image : '/images/placeholder.svg'}
+                          width="400"
+                          height="300"
+                          loading="lazy"
+                          decoding="async"
+                          alt=""
+                        />
+                        <span class="video-facade-play" aria-hidden="true">
+                          <i class="fas fa-play" />
+                        </span>
+                      </button>
+                    </div>
+                    <h3 class="p-4 font-heading font-semibold">
+                      {robots.map((robot) => (
+                        <a class="block py-1 hover:underline" href={`/robot/${robot.id}/`}>
+                          <span class="text-text-secondary font-normal">{robot.manufacturer}</span>{' '}
+                          {robot.model}
+                        </a>
+                      ))}
+                    </h3>
+                    <footer class="px-4 pb-4 flex flex-wrap justify-between gap-3 text-sm text-primary">
+                      <a
+                        class="hover:underline"
+                        href={`https://www.youtube.com/watch?v=${videoId}`}
+                        aria-label={`Watch on YouTube — ${label}`}
+                      >
+                        Watch on YouTube ↗
+                      </a>
+                      {robots.length === 1 && first.website && (
+                        <a
+                          class="hover:underline"
+                          href={first.website}
+                          aria-label={`Source for ${name}`}
+                        >
+                          Source ↗
+                        </a>
+                      )}
+                    </footer>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/i18n.js';
+    import '../scripts/dark-mode.js';
+    import '../scripts/video-facade.js';
+  </script>
+</Base>
+<style>
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+  }
+  article {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow-wrap: anywhere;
+  }
+  .video-embed {
+    border: 0;
+    border-radius: 0;
+  }
+  .video-facade img {
+    object-fit: contain;
+    background: white;
+  }
+  .video-facade:focus-visible {
+    outline: 4px solid var(--color-primary);
+    outline-offset: -5px;
+  }
+</style>

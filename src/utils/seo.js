@@ -1,5 +1,5 @@
-import { SITE_NAME } from '../config/site.js';
-import { getPriceValue } from './format.js';
+import { SITE_NAME, SITE_URL } from '../config/site.js';
+import { getPriceValue, resolveImagePath } from './format.js';
 
 const MAX_TITLE_LENGTH = 70;
 const MAX_DESCRIPTION_LENGTH = 160;
@@ -55,4 +55,36 @@ export function buildRobotPageDescription(robot, categoryLabel) {
   return truncateForSnippet(
     `${name} ${categoryLabel.toLowerCase()} by ${robot.manufacturer}: price, weight, battery life and full specifications. Compare it with similar robots.`,
   );
+}
+
+/** Share and sitemap metadata require an absolute URL for a real product image. */
+export function getRobotImageUrl(image) {
+  if (!image?.trim()) return undefined;
+  try {
+    const url = new URL(resolveImagePath(image), SITE_URL);
+    if (!['https:', 'http:'].includes(url.protocol)) return undefined;
+    if (/\/(image-not-found\.webp|placeholder\.svg)$/i.test(url.pathname)) return undefined;
+    return url.href;
+  } catch {
+    return undefined;
+  }
+}
+
+// A reference article or syndicated announcement describes the product but
+// is not its official site. Use the same distinction for links and JSON-LD.
+const publishers = new Map([
+  ['thepaper.cn', 'The Paper'],
+  ['robotsguide.com', 'IEEE Robots Guide'],
+  ['spectrum.ieee.org', 'IEEE Spectrum'],
+  ['techcrunch.com', 'TechCrunch'],
+  ['prnewswire.com', 'PR Newswire'],
+  ['presseportal.de', 'Presseportal'],
+  ['globenewswire.com', 'GlobeNewswire'],
+]);
+
+export function getReferencePublisher(website) {
+  if (!website || !URL.canParse(website)) return null;
+  const host = new URL(website).hostname.replace(/^www\./, '');
+  if (host === 'wikipedia.org' || host.endsWith('.wikipedia.org')) return 'Wikipedia';
+  return publishers.get(host) ?? null;
 }

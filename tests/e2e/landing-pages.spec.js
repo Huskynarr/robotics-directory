@@ -27,3 +27,56 @@ test('menu subcategories are real links that still filter in place', async ({ pa
     '/category/outdoor/robotic-lawn-mowers/',
   );
 });
+
+test('category and subcategory pagination uses distinct canonical URLs and model links', async ({
+  page,
+}) => {
+  for (const path of ['/category/commercial/', '/category/commercial/logistics-delivery/']) {
+    await page.goto(path);
+    const models = page.locator('.landing-grid a');
+    await expect(models).toHaveCount(48);
+    const firstModel = await models.first().getAttribute('href');
+    await page.getByRole('link', { name: 'Next page', exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}2/$`));
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://robodirectory.huskynarr.de${path}2/`,
+    );
+    await expect(models.first()).not.toHaveAttribute('href', firstModel);
+    await expect(page.getByRole('link', { name: 'Previous page', exact: true })).toHaveAttribute(
+      'href',
+      path,
+    );
+  }
+});
+
+test('sitemaps and model metadata agree about published URLs', async ({ page, request }) => {
+  const pageSitemap = await (await request.get('/sitemap-pages-0.xml')).text();
+  expect(pageSitemap).toContain('/category/commercial/2/</loc>');
+  expect(pageSitemap).not.toContain('/category/commercial/passenger-mobility/');
+  const images = await (await request.get('/sitemap-images.xml')).text();
+  const path = '/robot/dreame-w10-pro/';
+  await page.goto(path);
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(new URL(image).hostname).toBe('global.dreametech.com');
+  expect(images).toContain(image);
+  const product = (await page.locator('script[type="application/ld+json"]').allTextContents())
+    .map((value) => JSON.parse(value))
+    .find((value) => value['@type'] === 'Product');
+  expect(product.image).toBe(image);
+});
+
+test('use-case guides link applications, model pages, and the matching catalog filters', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Robots for Schools and Coding', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Robots for Schools and Coding');
+  await expect(page.locator('.landing-grid a').first()).toHaveAttribute('href', /^\/robot\//);
+  await expect(
+    page.getByRole('link', { name: /Coding Robots for Education/ }).first(),
+  ).toHaveAttribute('href', '/category/educational/coding-robots/');
+  await page.getByRole('link', { name: /Filter and compare .* models/ }).click();
+  await expect(page).toHaveURL(/\?usecase=education$/);
+  await expect(page.locator('#activeFilters')).toContainText('Education');
+});

@@ -17,11 +17,10 @@ test.describe('All 9 categories filter correctly', () => {
     test(`category "${catId}" via URL shows only matching robots`, async ({ page }) => {
       await page.goto(`/?category=${catId}`);
       const cards = page.locator('#robotsGrid .robot-card');
-      await expect(cards.first()).toBeVisible();
-      const categories = await cards.evaluateAll((items) =>
-        items.map((item) => item.dataset.category),
-      );
-      expect(new Set(categories)).toEqual(new Set([catId]));
+      await expect(cards.first()).toHaveAttribute('data-category', catId, { timeout: 15_000 });
+      await expect(
+        page.locator(`#robotsGrid .robot-card:not([data-category="${catId}"])`),
+      ).toHaveCount(0);
     });
   }
 

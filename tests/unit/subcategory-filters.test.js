@@ -209,6 +209,16 @@ describe('tags-not-include', () => {
 
 // --- Age-range operators ---
 
+describe('minimum ages without an upper limit', () => {
+  it('uses the stated minimum and does not infer a maximum', () => {
+    const matches = (ageRange, op, value) =>
+      matchesSubcategoryFilter({ ageRange }, { field: 'ageRange', op, value });
+    expect(matches('8+', 'age-min-lte', 8)).toBe(true);
+    expect(matches('12+', 'age-min-gte', 12)).toBe(true);
+    expect(matches('8+', 'age-max-lte', 14)).toBe(false);
+  });
+});
+
 describe('age-min-lte', () => {
   it('matches when ageRange min <= value', () => {
     // petRobot ageRange "4-8", min=4, 4 <= 8 is true

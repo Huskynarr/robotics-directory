@@ -27,7 +27,9 @@ const { manufacturers } = Astro.props;
             data-i18n-placeholder="search.placeholder"
             placeholder={t['search.placeholder']}
             autocomplete="off"
-            aria-describedby="productSearchStatus"
+            aria-label={t['search.placeholder']}
+            data-i18n-aria="search.placeholder"
+            aria-describedby="catalogStatus productSearchStatus"
           />
         </div>
 
@@ -59,6 +61,13 @@ const { manufacturers } = Astro.props;
         </div>
       </div>
 
+      <div id="catalogStatus" class="mt-3 text-sm text-text-secondary" role="status" hidden>
+        <span data-catalog-loading hidden>Loading robot catalog…</span>
+        <span data-catalog-error hidden>
+          The robot catalog could not be loaded.
+          <button type="button" class="text-primary underline" data-catalog-retry>Try again</button>
+        </span>
+      </div>
       <div id="productSearchStatus" class="hidden mt-3 text-sm text-text-muted" role="status"></div>
 
       <div

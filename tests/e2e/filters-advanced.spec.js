@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 
+// The first filter interaction can fetch the catalog before rendering the new cards.
+const waitForCatalog = (page) =>
+  expect(page.locator('#robotsGrid')).toHaveAttribute('aria-busy', 'false', { timeout: 15_000 });
+
 test.describe('Advanced filters', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
@@ -30,16 +34,16 @@ test.describe('Advanced filters', () => {
     await page.locator('#advancedToggle').click();
     await page.waitForTimeout(300);
     await page.selectOption('#weightFilter', 'light');
-    await page.waitForTimeout(800);
-    // Check filtered count is less
-    const filteredCards = await page.locator('#robotsGrid .robot-card').count();
-    expect(filteredCards).toBeGreaterThan(0);
-    expect(filteredCards).toBeLessThan(initialTotal);
+    await waitForCatalog(page);
+    const filteredInfo = await page.locator('#pagination .pagination-info').textContent();
+    const filteredTotal = parseInt(filteredInfo.match(/\/\s*(\d+)/)?.[1] || '0');
+    expect(filteredTotal).toBeGreaterThan(0);
+    expect(filteredTotal).toBeLessThan(initialTotal);
   });
 
   test('sort by name works', async ({ page }) => {
     await page.selectOption('#sortFilter', 'name');
-    await page.waitForTimeout(500);
+    await waitForCatalog(page);
     const names = await page.locator('#robotsGrid .robot-card h3').allTextContents();
     expect(names.length).toBeGreaterThan(1);
     // Verify alphabetical ordering
@@ -51,7 +55,7 @@ test.describe('Advanced filters', () => {
   test('manufacturer filter works', async ({ page }) => {
     await page.locator('#advancedToggle').click();
     await page.selectOption('#manufacturerFilter', { index: 1 }); // first manufacturer
-    await page.waitForTimeout(500);
+    await waitForCatalog(page);
     const cards = page.locator('#robotsGrid .robot-card');
     const count = await cards.count();
     expect(count).toBeGreaterThan(0);
@@ -65,7 +69,7 @@ test.describe('Advanced filters', () => {
     await page.locator('#advancedToggle').click();
     const lowPill = page.locator('[data-price="low"]');
     await lowPill.click();
-    await page.waitForTimeout(500);
+    await waitForCatalog(page);
     await expect(lowPill).toHaveClass(/active/);
     const cards = page.locator('#robotsGrid .robot-card');
     const count = await cards.count();

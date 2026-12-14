@@ -10,7 +10,6 @@ function toggleFavorite(robotId) {
   saveToLocalStorage('robotFavorites', favorites);
   updateFavoritesUI();
   updateCardStates();
-  if (window.__refreshCatalog__) window.__refreshCatalog__();
 }
 
 let gridVersion = 0;
@@ -120,7 +119,6 @@ function init() {
       saveToLocalStorage('robotFavorites', favorites);
       updateFavoritesUI();
       updateCardStates();
-      if (window.__refreshCatalog__) window.__refreshCatalog__();
     });
   }
 

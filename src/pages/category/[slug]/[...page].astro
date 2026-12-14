@@ -1,30 +1,34 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
-import { getAllRobots } from '../../data/robots.js';
-import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS } from '../../data/categories.js';
-import { translations } from '../../data/translations.js';
-import LandingRobotGrid from '../../components/LandingRobotGrid.astro';
-import { getSubcategoryPath } from '../../data/subcategory-seo.js';
-import { SITE_URL, SITE_NAME } from '../../config/site.js';
-import '../../styles/global.css';
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import { getAllRobots } from '../../../data/robots.js';
+import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS } from '../../../data/categories.js';
+import { translations } from '../../../data/translations.js';
+import LandingPagination from '../../../components/LandingPagination.astro';
+import LandingRobotGrid from '../../../components/LandingRobotGrid.astro';
+import { getSubcategoryPath } from '../../../data/subcategory-seo.js';
+import { SITE_URL, SITE_NAME } from '../../../config/site.js';
+import '../../../styles/global.css';
 
-export function getStaticPaths() {
-  return CATEGORIES.map((cat) => ({ params: { slug: cat.id }, props: { cat } }));
+export function getStaticPaths({ paginate }) {
+  const { robotsByCategory } = getAllRobots();
+  return CATEGORIES.flatMap((cat) => {
+    const robots = robotsByCategory[cat.id];
+    return paginate(robots, { pageSize: 48, params: { slug: cat.id }, props: { cat, robots } });
+  });
 }
 
-const { cat } = Astro.props;
+const { cat, robots, page } = Astro.props;
 const t = translations.en;
-const { allRobots } = getAllRobots();
-const robots = allRobots.filter((r) => r.category === cat.id);
 const catColor = CATEGORY_COLORS[cat.id] || '#2563eb';
 const catIcon = cat.icon || 'fa-robot';
 const catLabel = CATEGORY_LABELS[cat.id] || cat.id;
 const catLabelPlural = catLabel.endsWith('s') ? catLabel : `${catLabel}s`;
 const manufacturers = [...new Set(robots.map((r) => r.manufacturer))].length;
-const pageUrl = `${SITE_URL}/category/${cat.id}/`;
-const pageTitle = `${catLabelPlural} - Browse ${robots.length} Models | ${SITE_NAME}`;
+const pageUrl = new URL(page.url.current.replace(/\/?$/, '/'), SITE_URL).href;
+const pageSuffix = page.currentPage > 1 ? ` · Page ${page.currentPage}` : '';
+const collectionTitle = `${catLabelPlural} - Browse ${robots.length} Models | ${SITE_NAME}`;
 const pageDesc = `Browse ${robots.length} ${catLabelPlural.toLowerCase()} from ${manufacturers} manufacturers. Compare specs, prices, images and find the right ${catLabel.toLowerCase()}. Free open-source robot database.`;
 
 const subcats = (cat.subcategories || []).map((sub) => ({
@@ -43,10 +47,9 @@ const jsonLd = [
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: robots.length,
-      // Capped: a list of thousands of entries only bloats the page.
-      itemListElement: robots.slice(0, 100).map((robot, i) => ({
+      itemListElement: page.data.map((robot, i) => ({
         '@type': 'ListItem',
-        position: i + 1,
+        position: page.start + i + 1,
         url: `${SITE_URL}/robot/${robot.id}/`,
         name: `${robot.manufacturer} ${robot.model}`,
       })),
@@ -63,7 +66,12 @@ const jsonLd = [
 ];
 ---
 
-<Base title={pageTitle} description={pageDesc} canonical={pageUrl} jsonLd={jsonLd}>
+<Base
+  title={collectionTitle + pageSuffix}
+  description={pageDesc + pageSuffix}
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
   <Header />
   <main id="main">
     <section
@@ -130,7 +138,8 @@ const jsonLd = [
     </section>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
-      <LandingRobotGrid robots={robots} />
+      <LandingRobotGrid robots={page.data} />
+      <LandingPagination page={page} />
 
       <div class="mt-10 flex flex-wrap items-center gap-4">
         <a
@@ -153,7 +162,7 @@ const jsonLd = [
   <Footer />
 
   <script>
-    import '../../scripts/i18n.js';
-    import '../../scripts/dark-mode.js';
+    import '../../../scripts/i18n.js';
+    import '../../../scripts/dark-mode.js';
   </script>
 </Base>

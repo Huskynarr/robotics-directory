@@ -158,8 +158,8 @@ include discontinued products, blocked manufacturer CDNs, ambiguous successor
 pages, and records whose available source does not expose an exact model image.
 They remain candidates for a later source-specific pass.
 
-- [Kuri cancellation (IEEE Spectrum)](https://spectrum.ieee.org/mayfield-robotics-shuts-down-kuri)
-- [Laundroid bankruptcy (TechCrunch)](https://techcrunch.com/2019/04/23/seven-dreamers-laundroid-bankruptcy/)
+- [Kuri cancellation (IEEE Spectrum)](https://spectrum.ieee.org/mayfield-robotics-cancels-kuri-social-home-robot)
+- [Laundroid bankruptcy (TechCrunch)](https://techcrunch.com/2019/04/23/the-company-behind-laundroid-files-for-bankruptcy/)
 
 The audit intentionally keeps unverified release years blank and retired product URLs empty when a
 domain has been repurposed. This prevents an apparently complete catalog from silently presenting
@@ -8612,3 +8612,80 @@ und Komponenten, davon 3.210 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.172 Warnungen.
 Der Seitentest prüfte 24 Produktseiten und sieben Firmenprofile auf
 Quellenlinks, Canonicals, Herstellerzuordnung und strukturierte Daten.
+
+## Batch 331 · Reinigung, Begleitroboter und industrielle Robotik · 2026-12-14
+
+Fünf Firmenprofile und 29 Produkte ergänzt. Die aktuellen Firmenlinks
+von BuyAndRentRobots dienen als Fundstellen. Datenblätter und
+Produktseiten der Anbieter belegen die Eigenschaften. Der ältere
+Verzeichnis-Snapshot bleibt als eigener Prüfstand erhalten.
+
+Bei JIAJINGCAT bezeichnet die Akkulaufzeit die Notstromversorgung.
+Minfu nennt für den TN70 Pro widersprüchliche Gewichte in kg und lb,
+deshalb ist der metrische Tabellenwert gekennzeichnet. Bei Wonik sind
+Arm- und Plattformnutzlast getrennt und fünf Allegro-Hände als
+Komponenten erfasst. [Quellenbelege](../reports/competitor-batch-331-evidence.json)
+
+Der Katalog enthält 6.266 Einträge, 2.831 Firmenprofile und 3.239
+Produkte mit datierten Primärquellen. Der Daten-Audit ergab 0 Fehler und
+3.200 Warnungen. Alle zehn Integrationstests für die Verzeichnisdaten
+bestanden, der wiederholte Import ergab 0 Ergänzungen.
+
+## Batches 332 und 333 · Grünpflege, Bildung und Drohnen · 2026-12-14
+
+- [Batch 332](../reports/competitor-batch-332-evidence.json) ergänzt
+  36 Modelle von Ambrogio, Belrobotics, Cramer und Honda. Die Angaben
+  zur Flächenleistung beschreiben Einsatzflächen. Lade- und Mähzeiten
+  sind separat ausgewiesen, sofern der Hersteller sie getrennt nennt.
+  Die britischen Honda-Preise und die Einstiegspreise von Belrobotics
+  stammen von den regionalen Produktseiten. Die widersprüchlichen
+  Korbgrößen des BP-1250 wurden ausgelassen.
+- [Batch 333](../reports/competitor-batch-333-evidence.json) ergänzt
+  25 Lernsysteme von WhalesBot und sechs Drohnen von ABZ Innovation.
+  Die Bezeichnung Eagle 2001 folgt der Produktbeschreibung, die
+  abweichende Schreibweise im Seitentitel ist vermerkt. Das bestehende
+  TR1-Modell ist dem neuen xLean-Profil zugeordnet.
+
+Die bisherigen Katalogadressen von Honda, Ambrogio, WhalesBot,
+ABZ Innovation und xLean führen zu den zusammengeführten Profilen.
+Der Katalog enthält 6.333 Einträge von 1.664 Herstellern, 2.832
+Firmenprofile und 3.306 Produkte mit datierten Primärquellen. Alle 838
+Unit-Tests bestanden. Der Daten-Audit ergab 0 Fehler und 3.267 Warnungen,
+der wiederholte Import 0 Ergänzungen.
+
+## Batch 334 · Weinbau, Feldrobotik und Assistenz zu Hause · 2026-12-14
+
+Bakus S und L von VitiBot sind anhand der Durchfahrt und Spurweite
+unterschieden. EarthSense nennt für TerraSentia+ separate Nutz- und
+Anhängelasten. Das Einsatzjahr der dritten TerraMax-Generation dient
+nicht als Erscheinungsdatum der gesamten Baureihe. Die Laufzeit von
+Homebot Ones KOKO ist ein nutzungsabhängiger Höchstwert.
+[Quellenbelege](../reports/competitor-batch-334-evidence.json)
+
+Der Katalog enthält 6.338 Einträge von 1.667 Herstellern und 2.835
+Firmenprofile. 3.311 Einträge haben datierte Produktbelege. Der
+Daten-Audit ergab 0 Fehler und 3.272 Warnungen, der wiederholte
+Import 0 Ergänzungen.
+
+## Batch 335 · Historische Quellen und Dreame Aqua20 · 2026-12-14
+
+Der Quellenabgleich schließt die vier offenen URL-Felder. Die Links führen zu
+[The Paper für Dogotix](https://www.thepaper.cn/newsDetail_forward_10116390),
+[IEEE für Kuri](https://robotsguide.com/robots/kuri),
+[TechCrunch für Laundroid](https://techcrunch.com/2019/04/23/the-company-behind-laundroid-files-for-bankruptcy/)
+und der [CES-Mitteilung von Heisenberg Robotics](https://www.prnewswire.com/news-releases/heisenberg-robotics-debuts-lawnmeister-autonomous-all-in-one-lawn-care-robot-at-ces-2023-301718565.html).
+Die beiden Berichte zum DG-160A bestätigen September 2020 und 14 kg Nutzlast.
+Die abweichenden Angaben zu Gewicht und Drehmoment sind im
+[Prüfbericht](../reports/competitor-batch-335-evidence.json) festgehalten.
+
+Die deutsche [Dreame-Produktseite](https://de.dreametech.com/products/dreame-aqua20-pro-ultra-roller-x-complete-schwarz-saugroboter)
+ergänzt die [Markteinführung im September 2026](https://www.presseportal.de/pm/173033/6345140).
+Die Maße berücksichtigen beide Sensorpositionen. Gewicht und Tanks beziehen
+sich auf den Roboter ohne Basisstation.
+
+Der Daten-Audit meldet bei 6.338 Einträgen 0 Fehler und 3.266 Warnungen.
+3.252 Jahre bleiben offen. Davon sind 1.051 bereits als unbelegt, drei als
+Planung und eines als widersprüchlich dokumentiert. Für die übrigen 2.197
+liegt keine strukturierte Jahresprüfung vor. Die 14 Bildgruppen bleiben
+sichtbar, weil auch verschiedene Ausstattungsvarianten dasselbe Foto
+verwenden können. Das Importwerkzeug meldet 0 neue Einträge.

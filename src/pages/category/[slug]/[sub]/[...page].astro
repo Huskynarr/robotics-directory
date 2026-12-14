@@ -1,42 +1,44 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Header from '../../../components/Header.astro';
-import Footer from '../../../components/Footer.astro';
-import LandingRobotGrid from '../../../components/LandingRobotGrid.astro';
-import { getSubcategoryRobots } from '../../../data/category-counts.js';
-import { CATEGORY_LABELS, CATEGORY_COLORS } from '../../../data/categories.js';
+import Base from '../../../../layouts/Base.astro';
+import Header from '../../../../components/Header.astro';
+import Footer from '../../../../components/Footer.astro';
+import LandingPagination from '../../../../components/LandingPagination.astro';
+import LandingRobotGrid from '../../../../components/LandingRobotGrid.astro';
+import { getSubcategoryRobots } from '../../../../data/category-counts.js';
+import { CATEGORY_LABELS, CATEGORY_COLORS } from '../../../../data/categories.js';
 import {
   getSubcategoryLandingPages,
   getSubcategoryPath,
   MIN_INDEXABLE_SUBCATEGORY_SIZE,
   SUBCATEGORY_SEO,
-} from '../../../data/subcategory-seo.js';
-import { getBrandForManufacturer, isBrandIndexable } from '../../../data/brands.js';
-import { translations } from '../../../data/translations.js';
-import { formatPrice, getPriceValue } from '../../../utils/format.js';
-import { SITE_URL, SITE_NAME } from '../../../config/site.js';
-import '../../../styles/global.css';
+} from '../../../../data/subcategory-seo.js';
+import { getBrandForManufacturer, isBrandIndexable } from '../../../../data/brands.js';
+import { translations } from '../../../../data/translations.js';
+import { getStructuredOffer } from '../../../../utils/format.js';
+import { SITE_URL, SITE_NAME } from '../../../../config/site.js';
+import '../../../../styles/global.css';
 
-export function getStaticPaths() {
-  return getSubcategoryLandingPages().map(({ cat, sub, slug }) => ({
-    params: { slug: cat.id, sub: slug },
-    props: { cat, sub },
-  }));
+export function getStaticPaths({ paginate }) {
+  return getSubcategoryLandingPages().flatMap(({ cat, sub, slug }) => {
+    // Preserve catalog order within each group and show models with photos first.
+    const all = getSubcategoryRobots(cat.id, sub.id);
+    const hasPhoto = (robot) => !!robot.image && !robot.image.includes('image-not-found');
+    const robots = [...all].sort((a, b) => Number(hasPhoto(b)) - Number(hasPhoto(a)));
+    return paginate(robots, {
+      pageSize: 48,
+      params: { slug: cat.id, sub: slug },
+      props: { cat, sub, robots },
+    });
+  });
 }
 
-const { cat, sub } = Astro.props;
+const { cat, sub, robots, page } = Astro.props;
 const t = translations.en;
 const seo = SUBCATEGORY_SEO[sub.id];
-const robots = getSubcategoryRobots(cat.id, sub.id)
-  // Models with a real photo first; the original catalog order is kept otherwise.
-  .map((robot, index) => ({ robot, index, hasImage: !robot.image?.includes('image-not-found') }))
-  .sort((a, b) => Number(b.hasImage) - Number(a.hasImage) || a.index - b.index)
-  .map(({ robot }) => robot);
 
 const catColor = CATEGORY_COLORS[cat.id] || '#2563eb';
 const catLabel = CATEGORY_LABELS[cat.id] || cat.id;
 const catLabelPlural = catLabel.endsWith('s') ? catLabel : `${catLabel}s`;
-const pageUrl = `${SITE_URL}${getSubcategoryPath(cat.id, sub.id)}`;
 const detail = t[sub.detailKey];
 
 // Manufacturers ranked by number of models, linked to their brand profiles.
@@ -52,21 +54,31 @@ const topManufacturers = [...manufacturerCounts.entries()]
     return { name, count, href: brand && isBrandIndexable(brand) ? `/brands/${brand.id}/` : null };
   });
 
-// Price span over models with a plain numeric list price.
-const priced = robots
-  .map((robot) => ({ robot, value: getPriceValue(robot.price) }))
-  .filter(({ value }) => Number.isFinite(value) && value > 0)
-  .sort((a, b) => a.value - b.value);
-const fmt = (robot: Record<string, string>) => formatPrice(robot.price, 'en', (k, fb) => fb || k);
-const priceSpan =
-  priced.length >= 2 ? `${fmt(priced[0].robot)} – ${fmt(priced[priced.length - 1].robot)}` : null;
+// Keep list price ranges in their original currencies.
+const pricesByCurrency = new Map<string, number[]>();
+for (const robot of robots) {
+  const offer = getStructuredOffer(robot.price);
+  if (!offer) continue;
+  const prices = pricesByCurrency.get(offer.priceCurrency) || [];
+  prices.push(offer.price);
+  pricesByCurrency.set(offer.priceCurrency, prices);
+}
+const priceSpans = [...pricesByCurrency].flatMap(([currency, prices]) => {
+  const low = Math.min(...prices);
+  const high = Math.max(...prices);
+  if (low === high) return [];
+  const format = (price: number) => price.toLocaleString('en', { maximumFractionDigits: 2 });
+  return [`${currency} ${format(low)}–${format(high)}`];
+});
 
 const manufacturerTotal = manufacturerCounts.size;
 const leaders = topManufacturers
   .slice(0, 3)
   .map((m) => m.name)
   .join(', ');
-const pageTitle = [
+const pageUrl = new URL(page.url.current.replace(/\/?$/, '/'), SITE_URL).href;
+const pageSuffix = page.currentPage > 1 ? ` · Page ${page.currentPage}` : '';
+const collectionTitle = [
   `${seo.name}: Compare ${robots.length} Models | ${SITE_NAME}`,
   `${seo.name}: Compare ${robots.length} Models`,
 ].find((title, index, list) => title.length <= 70 || index === list.length - 1);
@@ -87,9 +99,9 @@ const jsonLd = [
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: robots.length,
-      itemListElement: robots.slice(0, 100).map((robot, i) => ({
+      itemListElement: page.data.map((robot, i) => ({
         '@type': 'ListItem',
-        position: i + 1,
+        position: page.start + i + 1,
         url: `${SITE_URL}/robot/${robot.id}/`,
         name: `${robot.manufacturer} ${robot.model}`,
       })),
@@ -113,8 +125,8 @@ const jsonLd = [
 ---
 
 <Base
-  title={pageTitle}
-  description={pageDesc}
+  title={collectionTitle + pageSuffix}
+  description={pageDesc + pageSuffix}
   canonical={pageUrl}
   jsonLd={jsonLd}
   noindex={robots.length < MIN_INDEXABLE_SUBCATEGORY_SIZE}
@@ -160,7 +172,7 @@ const jsonLd = [
             </h1>
             <p class="text-white/60 mt-1">
               {robots.length} models · {manufacturerTotal} manufacturers{
-                priceSpan && ` · ${priceSpan}`
+                priceSpans.length > 0 && ` · List prices ${priceSpans.join(' · ')}`
               }
             </p>
           </div>
@@ -223,7 +235,8 @@ const jsonLd = [
       }
 
       <h2 class="sr-only">All {seo.name.toLowerCase()}</h2>
-      <LandingRobotGrid robots={robots} />
+      <LandingRobotGrid robots={page.data} />
+      <LandingPagination page={page} />
 
       <div class="mt-10 flex flex-wrap items-center gap-4">
         <a
@@ -246,7 +259,7 @@ const jsonLd = [
   <Footer />
 
   <script>
-    import '../../../scripts/i18n.js';
-    import '../../../scripts/dark-mode.js';
+    import '../../../../scripts/i18n.js';
+    import '../../../../scripts/dark-mode.js';
   </script>
 </Base>
