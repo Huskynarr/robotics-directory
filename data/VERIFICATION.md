@@ -8612,3 +8612,21 @@ und Komponenten, davon 3.210 mit Primärquellen. Der Import-Dry-Run ergab
 ergab 0 Fehler und 3.172 Warnungen.
 Der Seitentest prüfte 24 Produktseiten und sieben Firmenprofile auf
 Quellenlinks, Canonicals, Herstellerzuordnung und strukturierte Daten.
+
+## Batch 331 · Reinigung, Begleitroboter und industrielle Robotik · 2026-12-14
+
+Fünf Firmenprofile und 29 Produkte ergänzt. Die aktuellen Firmenlinks
+von BuyAndRentRobots dienen als Fundstellen. Datenblätter und
+Produktseiten der Anbieter belegen die Eigenschaften. Der ältere
+Verzeichnis-Snapshot bleibt als eigener Prüfstand erhalten.
+
+Bei JIAJINGCAT bezeichnet die Akkulaufzeit die Notstromversorgung.
+Minfu nennt für den TN70 Pro widersprüchliche Gewichte in kg und lb,
+deshalb ist der metrische Tabellenwert gekennzeichnet. Bei Wonik sind
+Arm- und Plattformnutzlast getrennt und fünf Allegro-Hände als
+Komponenten erfasst. [Quellenbelege](../reports/competitor-batch-331-evidence.json)
+
+Der Katalog enthält 6.266 Einträge, 2.831 Firmenprofile und 3.239
+Produkte mit datierten Primärquellen. Der Daten-Audit ergab 0 Fehler und
+3.200 Warnungen. Alle zehn Integrationstests für die Verzeichnisdaten
+bestanden, der wiederholte Import ergab 0 Ergänzungen.
