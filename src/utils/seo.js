@@ -69,3 +69,22 @@ export function getRobotImageUrl(image) {
     return undefined;
   }
 }
+
+// A reference article or syndicated announcement describes the product but
+// is not its official site. Use the same distinction for links and JSON-LD.
+const publishers = new Map([
+  ['thepaper.cn', 'The Paper'],
+  ['robotsguide.com', 'IEEE Robots Guide'],
+  ['spectrum.ieee.org', 'IEEE Spectrum'],
+  ['techcrunch.com', 'TechCrunch'],
+  ['prnewswire.com', 'PR Newswire'],
+  ['presseportal.de', 'Presseportal'],
+  ['globenewswire.com', 'GlobeNewswire'],
+]);
+
+export function getReferencePublisher(website) {
+  if (!website || !URL.canParse(website)) return null;
+  const host = new URL(website).hostname.replace(/^www\./, '');
+  if (host === 'wikipedia.org' || host.endsWith('.wikipedia.org')) return 'Wikipedia';
+  return publishers.get(host) ?? null;
+}

@@ -158,8 +158,8 @@ include discontinued products, blocked manufacturer CDNs, ambiguous successor
 pages, and records whose available source does not expose an exact model image.
 They remain candidates for a later source-specific pass.
 
-- [Kuri cancellation (IEEE Spectrum)](https://spectrum.ieee.org/mayfield-robotics-shuts-down-kuri)
-- [Laundroid bankruptcy (TechCrunch)](https://techcrunch.com/2019/04/23/seven-dreamers-laundroid-bankruptcy/)
+- [Kuri cancellation (IEEE Spectrum)](https://spectrum.ieee.org/mayfield-robotics-cancels-kuri-social-home-robot)
+- [Laundroid bankruptcy (TechCrunch)](https://techcrunch.com/2019/04/23/the-company-behind-laundroid-files-for-bankruptcy/)
 
 The audit intentionally keeps unverified release years blank and retired product URLs empty when a
 domain has been repurposed. This prevents an apparently complete catalog from silently presenting
@@ -8666,3 +8666,26 @@ Der Katalog enthält 6.338 Einträge von 1.667 Herstellern und 2.835
 Firmenprofile. 3.311 Einträge haben datierte Produktbelege. Der
 Daten-Audit ergab 0 Fehler und 3.272 Warnungen, der wiederholte
 Import 0 Ergänzungen.
+
+## Batch 335 · Historische Quellen und Dreame Aqua20 · 2026-12-14
+
+Der Quellenabgleich schließt die vier offenen URL-Felder. Die Links führen zu
+[The Paper für Dogotix](https://www.thepaper.cn/newsDetail_forward_10116390),
+[IEEE für Kuri](https://robotsguide.com/robots/kuri),
+[TechCrunch für Laundroid](https://techcrunch.com/2019/04/23/the-company-behind-laundroid-files-for-bankruptcy/)
+und der [CES-Mitteilung von Heisenberg Robotics](https://www.prnewswire.com/news-releases/heisenberg-robotics-debuts-lawnmeister-autonomous-all-in-one-lawn-care-robot-at-ces-2023-301718565.html).
+Die beiden Berichte zum DG-160A bestätigen September 2020 und 14 kg Nutzlast.
+Die abweichenden Angaben zu Gewicht und Drehmoment sind im
+[Prüfbericht](../reports/competitor-batch-335-evidence.json) festgehalten.
+
+Die deutsche [Dreame-Produktseite](https://de.dreametech.com/products/dreame-aqua20-pro-ultra-roller-x-complete-schwarz-saugroboter)
+ergänzt die [Markteinführung im September 2026](https://www.presseportal.de/pm/173033/6345140).
+Die Maße berücksichtigen beide Sensorpositionen. Gewicht und Tanks beziehen
+sich auf den Roboter ohne Basisstation.
+
+Der Daten-Audit meldet bei 6.338 Einträgen 0 Fehler und 3.266 Warnungen.
+3.252 Jahre bleiben offen. Davon sind 1.051 bereits als unbelegt, drei als
+Planung und eines als widersprüchlich dokumentiert. Für die übrigen 2.197
+liegt keine strukturierte Jahresprüfung vor. Die 14 Bildgruppen bleiben
+sichtbar, weil auch verschiedene Ausstattungsvarianten dasselbe Foto
+verwenden können. Das Importwerkzeug meldet 0 neue Einträge.

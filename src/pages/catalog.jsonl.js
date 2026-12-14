@@ -2,6 +2,7 @@ import { SITE_URL } from '../config/site.js';
 import { getAllBrands } from '../data/brands.js';
 import { getProductInsights } from '../data/product-insights.js';
 import { getAllRobots } from '../data/robots.js';
+import { getReferencePublisher } from '../utils/seo.js';
 import { extractYouTubeId } from '../utils/format.js';
 
 // Use the same manufacturer mappings and public IDs as the HTML pages. Evidence
@@ -40,6 +41,7 @@ export function* catalogRecords() {
       url: `${SITE_URL}/robot/${id}/`,
       brandUrl: profiles.get(manufacturer),
       website: website || undefined,
+      referencePublisher: getReferencePublisher(website) || undefined,
       price: price || undefined,
       releaseDate: releaseDate || undefined,
       description: description || undefined,

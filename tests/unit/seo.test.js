@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   buildRobotPageDescription,
   buildRobotPageTitle,
+  getReferencePublisher,
   getRobotDisplayName,
   truncateForSnippet,
 } from '../../src/utils/seo.js';
@@ -15,6 +16,19 @@ import { buildLlmsTxt } from '../../src/pages/llms.txt.js';
 import { getAllRobots } from '../../src/data/robots.js';
 
 describe('robot page search metadata', () => {
+  it('distinguishes reference publishers from product sites by hostname', () => {
+    expect(getReferencePublisher('https://www.thepaper.cn/newsDetail_forward_10116390')).toBe(
+      'The Paper',
+    );
+    expect(getReferencePublisher('https://robotsguide.com/robots/kuri')).toBe('IEEE Robots Guide');
+    expect(getReferencePublisher('https://techcrunch.com/2019/')).toBe('TechCrunch');
+    expect(getReferencePublisher('https://www.prnewswire.com/news-releases/')).toBe('PR Newswire');
+    expect(getReferencePublisher('https://ja.wikipedia.org/wiki/Robot')).toBe('Wikipedia');
+    expect(getReferencePublisher('https://example.com/techcrunch.com')).toBeNull();
+    expect(getReferencePublisher('https://techcrunch.com.example.com/')).toBeNull();
+    expect(getReferencePublisher('')).toBeNull();
+  });
+
   it('does not repeat a maker name that the model already carries', () => {
     expect(getRobotDisplayName({ manufacturer: 'Figure', model: 'Figure 03' })).toBe('Figure 03');
     expect(getRobotDisplayName({ manufacturer: 'Unitree', model: 'G1' })).toBe('Unitree G1');
@@ -40,7 +54,9 @@ describe('robot page search metadata', () => {
       },
       'Commercial Robot',
     );
-    expect(long).toBe('Shenzhen Example Intelligent Technology Ultra Long Model Name X1000 Pro Specs');
+    expect(long).toBe(
+      'Shenzhen Example Intelligent Technology Ultra Long Model Name X1000 Pro Specs',
+    );
     expect(long).toContain('Ultra Long Model Name X1000 Pro');
   });
 

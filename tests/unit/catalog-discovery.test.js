@@ -24,6 +24,12 @@ describe('catalog discovery', () => {
           row.brandUrl?.startsWith(`${SITE_URL}/brands/`),
       ),
     ).toBe(true);
+    const kuri = records.find((row) => row.id === 'mayfield-robotics-kuri');
+    expect(kuri).toMatchObject({
+      website: 'https://robotsguide.com/robots/kuri',
+      referencePublisher: 'IEEE Robots Guide',
+    });
+    expect(kuri).not.toHaveProperty('sources');
     const mower = records.find((row) => row.id === 'honda-miimo-1500-live');
     expect(mower).toMatchObject({
       brandUrl: `${SITE_URL}/brands/honda-global/`,

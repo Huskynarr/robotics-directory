@@ -2,7 +2,7 @@
 import { CATEGORY_LABELS } from '../data/categories.js';
 import { SITE_URL } from '../config/site.js';
 import { extractYouTubeId, getStructuredOffer } from '../utils/format.js';
-import { getRobotDisplayName, getRobotImageUrl } from '../utils/seo.js';
+import { getReferencePublisher, getRobotDisplayName, getRobotImageUrl } from '../utils/seo.js';
 
 interface Props {
   robot: Record<string, string>;
@@ -31,7 +31,11 @@ const jsonLd: Record<string, unknown> = {
   url,
 };
 if (imageUrl) jsonLd.image = imageUrl;
-if (robot.website) jsonLd.sameAs = robot.website;
+if (getReferencePublisher(robot.website)) {
+  jsonLd.subjectOf = { '@type': 'WebPage', url: robot.website };
+} else if (robot.website) {
+  jsonLd.sameAs = robot.website;
+}
 
 // Expose key specs as structured product properties
 const SPEC_PROPS: Array<{ key: string; name: string }> = [
