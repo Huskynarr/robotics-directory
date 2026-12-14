@@ -38,7 +38,9 @@ test.describe('Mega menu - desktop', () => {
     if (viewport.width < 768) return;
     await page.locator('[data-megatab="quadruped"]').click();
     await page.locator('.mega-view-all[data-category="quadruped"]').click();
-    await page.waitForTimeout(300);
+    await expect(page.locator('#robotsGrid .category-badge').first()).toContainText(/quadruped/i, {
+      timeout: 15_000,
+    });
     const badges = await page.locator('#robotsGrid .category-badge').allTextContents();
     for (const badge of badges) {
       expect(badge.toLowerCase()).toContain('quadruped');

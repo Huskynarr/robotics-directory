@@ -851,7 +851,11 @@ for (const [subcategory, product, otherProduct, search] of [
       await page.locator(`#megaMenu [data-subcategory="${subcategory}"]`).click();
     }
     await expect(page).toHaveURL(new RegExp(`sub=${subcategory}`));
-    await expect(page.locator('#robotsGrid .robot-card').first()).toBeVisible();
+    await expect(page.locator('#robotsGrid .robot-card').first()).toHaveAttribute(
+      'data-category',
+      category,
+      { timeout: 15_000 },
+    );
     const shownCategories = await page
       .locator('#robotsGrid .robot-card')
       .evaluateAll((cards) => cards.map((card) => card.dataset.category));

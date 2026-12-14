@@ -159,8 +159,8 @@ function syncDOMToState() {
   const sf = document.getElementById('sortFilter');
   if (sf) sf.value = currentSort;
 
-  document.querySelectorAll('[data-category]').forEach((b) => {
-    if (b.tagName !== 'A') b.classList.toggle('active', b.dataset.category === currentCategory);
+  document.querySelectorAll('button[data-category]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.category === currentCategory);
   });
 
   document.querySelectorAll('.mobile-nav-item').forEach((b) => {
@@ -251,8 +251,8 @@ function init() {
     });
   }
 
-  document.querySelectorAll('[data-category]').forEach((btn) => {
-    if (btn.tagName === 'A') return; // skip link cards
+  // Server-rendered cards also have data-category. Only filter controls handle category clicks.
+  document.querySelectorAll('button[data-category]').forEach((btn) => {
     // Skip mega-tab buttons with megatab (handled by mega-menu.js)
     if (btn.dataset.megatab) return;
     if (btn.classList.contains('mobile-accordion-trigger')) return;
@@ -264,8 +264,8 @@ function init() {
       currentPage = 1;
       document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
 
-      document.querySelectorAll('[data-category]').forEach((b) => {
-        if (b.tagName !== 'A') b.classList.toggle('active', b.dataset.category === currentCategory);
+      document.querySelectorAll('button[data-category]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.category === currentCategory);
       });
       document.querySelectorAll('.mobile-nav-item').forEach((b) => {
         b.classList.toggle('active', b.dataset.category === currentCategory);
@@ -289,8 +289,8 @@ function init() {
         currentUseCase = val;
         currentCategory = 'all';
         currentSubcategory = null;
-        document.querySelectorAll('[data-category]').forEach((b) => {
-          if (b.tagName !== 'A') b.classList.toggle('active', b.dataset.category === 'all');
+        document.querySelectorAll('button[data-category]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.category === 'all');
         });
         document.querySelectorAll('.mobile-nav-item').forEach((b) => {
           b.classList.toggle('active', b.dataset.category === 'all');
@@ -379,8 +379,8 @@ function init() {
     currentPage = 1;
     document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
 
-    document.querySelectorAll('[data-category]').forEach((b) => {
-      if (b.tagName !== 'A') b.classList.toggle('active', b.dataset.category === currentCategory);
+    document.querySelectorAll('button[data-category]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.category === currentCategory);
     });
     document.querySelectorAll('.mobile-nav-item').forEach((b) => {
       b.classList.toggle('active', b.dataset.category === currentCategory);
@@ -801,8 +801,8 @@ function updateActiveChips() {
       } else if (type === 'category') {
         currentCategory = 'all';
         currentSubcategory = null;
-        document.querySelectorAll('[data-category]').forEach((b) => {
-          if (b.tagName !== 'A') b.classList.toggle('active', b.dataset.category === 'all');
+        document.querySelectorAll('button[data-category]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.category === 'all');
         });
         updateMegaTabActiveStates();
       } else if (type === 'subcategory') {
@@ -850,8 +850,8 @@ function resetFilters() {
   const sf = document.getElementById('sortFilter');
   if (sf) sf.value = DEFAULT_SORT;
 
-  document.querySelectorAll('[data-category]').forEach((b) => {
-    if (b.tagName !== 'A') b.classList.toggle('active', b.dataset.category === 'all');
+  document.querySelectorAll('button[data-category]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.category === 'all');
   });
   document.querySelectorAll('[data-price]').forEach((b) => b.classList.remove('active'));
   document.querySelectorAll('[data-size]').forEach((b) => b.classList.remove('active'));

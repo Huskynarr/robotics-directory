@@ -16,7 +16,7 @@ async function compare(page) {
       ]),
     );
   });
-  await page.goto(`${brand}?lang=de`);
+  await page.goto(`${brand}?lang=de`, { waitUntil: 'domcontentloaded' });
   await page.locator('#compareBarBtn').click();
   await expect(page.locator('[data-comparison-state="ready"]')).toBeVisible();
   return page.locator('#compareTableContainer');
@@ -24,7 +24,7 @@ async function compare(page) {
 test('company page keeps legacy models and all three newly evidenced configurations', async ({
   page,
 }) => {
-  await page.goto(brand);
+  await page.goto(brand, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('main .robot-card')).toHaveCount(23);
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText('M20_Piper');
   for (const id of ['lite3-venture', 'lite3-edu', 'dr02-standard'])
@@ -143,7 +143,9 @@ for (const theme of ['light', 'dark'])
     test(`accessible ${theme} ${route}`, async ({ page }) => {
       await page.addInitScript((theme) => localStorage.setItem('theme', theme), theme);
       if (route === 'comparison') await compare(page);
-      else await page.goto(route);
+      else await page.goto(route, { waitUntil: 'domcontentloaded' });
+      // Audit the rendered page without waiting for third-party image servers.
+      await page.evaluate(() => document.fonts.ready.then(() => true));
       const scan = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze();

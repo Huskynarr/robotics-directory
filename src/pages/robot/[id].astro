@@ -462,7 +462,7 @@ const quickSpecs = [
       <!-- Tags -->
       {
         robot.tagsArray && robot.tagsArray.length > 0 && (
-          <div class="flex flex-wrap gap-2 mb-8">
+          <div data-robot-tags class="flex flex-wrap gap-2 mb-8">
             {robot.tagsArray.map((tag) => (
               <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface border border-border text-text-secondary">
                 {tag}

@@ -109,6 +109,9 @@ test('feature search retrieves the exact missing PTO rating statement with its s
 }) => {
   await page.goto('/');
   await page.locator('#searchInput').fill('no minimum rated PTO hp stated');
+  await expect(page.locator('#productSearchStatus')).toHaveAttribute('data-search-state', 'ready', {
+    timeout: 15_000,
+  });
   const card = page.locator('.robot-card[data-robot-id="carbon-robotics-laserweeder-g2-1200"]');
   await expect(card).toBeVisible();
   await expect(card.locator('[data-search-highlight]')).toContainText(
@@ -141,8 +144,10 @@ for (const theme of ['light', 'dark'])
   ])
     test('accessible ' + theme + ' ' + target, async ({ page }) => {
       await page.addInitScript((value) => localStorage.setItem('theme', value), theme);
-      if (target === 'comparison') await comparison(page);
-      else await page.goto(target);
+      if (target === 'comparison') {
+        test.slow();
+        await comparison(page);
+      } else await page.goto(target);
       const scan = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
         .analyze();

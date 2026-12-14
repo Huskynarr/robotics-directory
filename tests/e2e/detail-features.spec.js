@@ -9,14 +9,13 @@ test.describe('Detail page - new features', () => {
   });
 
   test('shows tags on detail page', async ({ page }) => {
-    // Find a robot with tags by going through the catalog
     await page.goto('/');
-    // Click on first robot card to get to a detail page
     const firstCard = page.locator('#robotsGrid .robot-card').first();
-    await firstCard.click();
-    await page.waitForTimeout(300);
-    // Should be on a detail page
+    const id = await firstCard.getAttribute('data-robot-id');
+    await firstCard.getByRole('link').click();
+    await expect(page).toHaveURL(new URL(`/robot/${id}/`, page.url()).href);
     await expect(page.locator('.detail-header')).toBeVisible();
+    await expect(page.locator('[data-robot-tags] > span').first()).toBeVisible();
   });
 
   test('category breadcrumb links to the category page', async ({ page }) => {

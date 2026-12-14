@@ -40,8 +40,7 @@ test.describe('Favorites system', () => {
 
     // Should show at least one favorited robot
     const favCards = page.locator('#favoritesGrid .robot-card, #favoritesGrid a');
-    const count = await favCards.count();
-    expect(count).toBeGreaterThan(0);
+    await expect(favCards.first()).toBeVisible({ timeout: 15_000 });
   });
 
   test('favorites count badge updates', async ({ page, viewport }) => {
