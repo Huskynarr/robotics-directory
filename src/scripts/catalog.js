@@ -10,7 +10,11 @@ import {
   getSubcategoryDef,
   getUseCaseDef,
 } from '../data/subcategory-filters.js';
-import { applyAdvancedRobotFilters, parseWeightKg } from '../utils/robot-filters.js';
+import {
+  applyAdvancedRobotFilters,
+  matchesPriceFilter,
+  parseWeightKg,
+} from '../utils/robot-filters.js';
 import { CATEGORIES } from '../data/categories.js';
 import { en } from '../data/translations-en.js';
 import { compareNewest, compareRecommended, ROBOTS_PER_PAGE } from '../utils/catalog-sort.js';
@@ -521,20 +525,7 @@ function applyFilters() {
   }
 
   if (currentPrice) {
-    robots = robots.filter((r) => {
-      const price = parseFloat((r.price || '').replace(/[^\d.-]/g, ''));
-      if (isNaN(price)) return currentPrice === 'request';
-      switch (currentPrice) {
-        case 'low':
-          return price < 5000;
-        case 'medium':
-          return price >= 5000 && price <= 50000;
-        case 'high':
-          return price > 50000;
-        default:
-          return true;
-      }
-    });
+    robots = robots.filter((robot) => matchesPriceFilter(robot.price, currentPrice));
   }
 
   if (currentSize) {

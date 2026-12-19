@@ -152,7 +152,7 @@ export function getPriceValue(price) {
   if (!price || typeof price !== 'string') return Infinity;
   if (/not disclosed|on request|prototype|discontinued/i.test(price)) return Infinity;
   const amount = price.match(
-    /[$€]\s*(\d+(?:,\d{3})*(?:\.\d+)?)|(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:USD|EUR)\b/i,
+    /(?:[$€]|\b(?:USD|EUR)\b)\s*(\d+(?:,\d{3})*(?:\.\d+)?)|(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:USD|EUR)\b/i,
   );
   const leading = price.match(/^~?\s*(\d+(?:,\d{3})*(?:\.\d+)?)/);
   const range = /^~?\s*\d+(?:,\d{3})*(?:\.\d+)?\s*(?:[-–—]|to)\s*\d/i.test(price);

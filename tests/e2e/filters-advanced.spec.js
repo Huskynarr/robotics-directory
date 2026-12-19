@@ -113,3 +113,13 @@ test.describe('Advanced filters', () => {
     await expect(noResults).toBeVisible();
   });
 });
+
+test('budget filters separate the launch price from the announcement date', async ({ page }) => {
+  await page.goto('/?mfr=Hypershell&price=low');
+  const model = page.locator('#robotsGrid [data-robot-id="hypershell-x-ultra-s"].robot-card');
+  await expect(model).toBeVisible({ timeout: 15_000 });
+  await expect(model.locator('.price')).toContainText('1999 USD launch MSRP; May 20, 2026');
+  await page.goto('/?mfr=Hypershell&price=high');
+  await waitForCatalog(page);
+  await expect(model).toHaveCount(0);
+});
