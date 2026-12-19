@@ -233,7 +233,7 @@ async function renderCompareTable() {
 
   container.innerHTML = `<p role="status" class="mb-4 text-sm text-text-muted" data-comparison-state="loading">${escapeHTML(t('compare.loadingSources', 'Loading product sources…'))}</p>${renderTable()}`;
   try {
-    const evidence = await loadProductEvidence();
+    const evidence = await loadProductEvidence(robots);
     if (version !== renderVersion) return;
     container.innerHTML = `<p class="mb-4 text-sm text-text-muted" data-comparison-state="ready">${escapeHTML(t('compare.evidenceScope', 'Sources support the listed claims and marked fields. Other specifications, availability and performance are not certified.'))}</p>${renderTable(evidence)}`;
   } catch {

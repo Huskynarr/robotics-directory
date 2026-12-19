@@ -15,8 +15,13 @@ import { CATEGORIES } from '../data/categories.js';
 import { en } from '../data/translations-en.js';
 import { compareNewest, compareRecommended, ROBOTS_PER_PAGE } from '../utils/catalog-sort.js';
 import { loadArrayFromLocalStorage } from './storage.js';
-import { loadProductEvidence } from '../utils/load-product-evidence.js';
-import { getRobotSearchMatch } from '../utils/robot-search.js';
+import { loadSearchHighlights } from '../utils/load-product-evidence.js';
+import {
+  matchRobotSearch,
+  normalizeRobotSearch,
+  prepareCatalogSearch,
+  prepareHighlightSearch,
+} from '../utils/robot-search.js';
 
 const DEFAULT_SORT = 'recommended';
 let allRobots;
@@ -31,19 +36,22 @@ let currentManufacturer = '';
 let currentPrice = '';
 let currentSort = DEFAULT_SORT;
 let currentSearch = '';
+let normalizedSearch = '';
 let currentSize = '';
 let advancedFilters = { weight: '', battery: '', ipRating: '', video: '' };
 let currentLang = 'en';
 let searchTimeout = null;
-let productEvidence;
+let searchHighlights;
 let productSearchState = 'idle';
+let catalogSearchState = 'idle';
 
 function startProductSearch() {
   if (productSearchState !== 'idle') return;
   productSearchState = 'loading';
-  loadProductEvidence()
-    .then((evidence) => {
-      productEvidence = evidence.products;
+  loadSearchHighlights()
+    .then(async (highlights) => {
+      await prepareHighlightSearch(highlights);
+      searchHighlights = highlights;
       productSearchState = 'ready';
       if (currentSearch && allRobots) applyFilters();
     })
@@ -54,23 +62,21 @@ function startProductSearch() {
 }
 
 function updateProductSearchStatus() {
+  const state = catalogSearchState === 'loading' ? 'loading' : productSearchState;
   document
     .getElementById('robotsGrid')
-    ?.setAttribute(
-      'aria-busy',
-      String(catalogLoading || (!!currentSearch && productSearchState === 'loading')),
-    );
+    ?.setAttribute('aria-busy', String(catalogLoading || (!!currentSearch && state === 'loading')));
   const status = document.getElementById('productSearchStatus');
   if (!status) return;
-  const visible = currentSearch && ['loading', 'error'].includes(productSearchState);
+  const visible = currentSearch && ['loading', 'error'].includes(state);
   status.classList.toggle('hidden', !visible);
-  status.dataset.searchState = currentSearch ? productSearchState : 'idle';
+  status.dataset.searchState = currentSearch ? state : 'idle';
   if (!visible) {
     status.textContent = '';
     return;
   }
   const table = window.__I18N__?.translations?.[currentLang] || {};
-  if (productSearchState === 'loading') {
+  if (state === 'loading') {
     status.textContent = table['search.loadingHighlights'] || 'Searching product highlights…';
   } else {
     status.innerHTML = `${escapeHTML(table['search.highlightsFailed'] || 'Product highlights could not be searched. Results currently use names, descriptions and tags.')} <button type="button" class="text-primary underline" data-search-retry>${escapeHTML(table['search.retryHighlights'] || 'Retry product search')}</button>`;
@@ -470,12 +476,24 @@ function applyFilters() {
     }
     return;
   }
-  let robots = [...allRobots];
+  let robots = allRobots;
+  normalizedSearch = normalizeRobotSearch(currentSearch);
 
   if (currentSearch) {
     startProductSearch();
+    if (catalogSearchState !== 'ready') {
+      if (catalogSearchState === 'idle') {
+        catalogSearchState = 'loading';
+        prepareCatalogSearch(allRobots).then(() => {
+          catalogSearchState = 'ready';
+          if (currentSearch) applyFilters();
+        });
+      }
+      updateProductSearchStatus();
+      return;
+    }
     robots = robots.filter((robot) =>
-      getRobotSearchMatch(robot, currentSearch, productEvidence?.[robot.id]),
+      matchRobotSearch(robot, normalizedSearch, searchHighlights?.[robot.id]),
     );
   }
   updateProductSearchStatus();
@@ -541,6 +559,7 @@ function applyFilters() {
 
   robots = applyAdvancedRobotFilters(robots, advancedFilters);
 
+  if (robots === allRobots) robots = [...robots];
   if (currentSort === 'recommended') {
     robots.sort(compareRecommended);
   } else if (currentSort === 'newest') {
@@ -613,8 +632,17 @@ function renderCards() {
   if (!grid) return;
 
   const totalPages = Math.ceil(filteredRobots.length / ROBOTS_PER_PAGE);
-  if (currentPage > totalPages) currentPage = totalPages;
-  if (currentPage < 1) currentPage = 1;
+  // A deep link may target a page that only exists once highlights have loaded.
+  if (currentPage > totalPages && currentPage > 1) {
+    if (currentSearch && productSearchState === 'loading') {
+      grid.replaceChildren();
+      noResults?.classList.add('hidden');
+      renderPagination(0);
+      return;
+    }
+    currentPage = Math.max(1, totalPages);
+    serializeStateToURL(true);
+  }
 
   if (filteredRobots.length === 0) {
     grid.innerHTML = '';
@@ -653,7 +681,7 @@ function renderCards() {
       const imageLoading = isLcpCandidate ? 'eager' : 'lazy';
       const imagePriority = isLcpCandidate ? ' fetchpriority="high"' : '';
       const searchMatch =
-        currentSearch && getRobotSearchMatch(robot, currentSearch, productEvidence?.[robot.id]);
+        currentSearch && matchRobotSearch(robot, normalizedSearch, searchHighlights?.[robot.id]);
       const highlightMatch = searchMatch?.kind === 'highlight' ? searchMatch.highlight : null;
       const detailFragment = highlightMatch ? '#product-highlights' : '';
 
