@@ -4,10 +4,12 @@ import { translations } from '../data/translations.js';
 
 interface Props {
   robot: Record<string, string>;
-  eager?: boolean;
+  index: number;
 }
 
-const { robot, eager = false } = Astro.props;
+const { robot, index } = Astro.props;
+// The widest layout shows four cards in the first row. Only boost the first image.
+const eager = index < 4;
 const t = translations.en;
 const imagePath = resolveImagePath(robot.image);
 const formattedPrice = formatPrice(robot.price, 'en', (k, fb) => fb || k);
@@ -27,6 +29,8 @@ const detailUrl = `/robot/${robot.id}/`;
             alt=""
             class="card-image-backdrop"
             aria-hidden="true"
+            width="400"
+            height="300"
             loading={eager ? 'eager' : 'lazy'}
           />
         )
@@ -36,7 +40,7 @@ const detailUrl = `/robot/${robot.id}/`;
         alt={`${robot.model} by ${robot.manufacturer}`}
         class="card-image-main"
         loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
+        fetchpriority={index === 0 ? 'high' : undefined}
         width="400"
         height="300"
       />

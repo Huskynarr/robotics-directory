@@ -674,9 +674,8 @@ function renderCards() {
       const safeImg = escapeHTML(imgPath);
       const safePrice = escapeHTML(price);
       const safeCatLabel = escapeHTML(catLabel(robot.category));
-      const isLcpCandidate = start === 0 && index === 0;
-      const imageLoading = isLcpCandidate ? 'eager' : 'lazy';
-      const imagePriority = isLcpCandidate ? ' fetchpriority="high"' : '';
+      const imageLoading = index < 4 ? 'eager' : 'lazy';
+      const imagePriority = index === 0 ? ' fetchpriority="high"' : '';
       const searchMatch =
         currentSearch && matchRobotSearch(robot, normalizedSearch, searchHighlights?.[robot.id]);
       const highlightMatch = searchMatch?.kind === 'highlight' ? searchMatch.highlight : null;
@@ -685,7 +684,7 @@ function renderCards() {
       return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailFragment}" class="block no-underline">
       <div class="card-image">
         <span class="category-badge">${safeCatLabel}</span>
-        ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" loading="${imageLoading}" />` : ''}
+        ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" width="400" height="300" loading="${imageLoading}" />` : ''}
         <img src="${safeImg}" alt="${safeModel} by ${safeManufacturer}" class="card-image-main" loading="${imageLoading}"${imagePriority} width="400" height="300" />
       </div>
       <div class="card-info">

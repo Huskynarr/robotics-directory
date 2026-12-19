@@ -18,7 +18,7 @@ const { robots, total } = Astro.props;
       class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
       role="list"
     >
-      {robots.map((robot, index) => <RobotCard robot={robot} eager={index === 0} />)}
+      {robots.map((robot, index) => <RobotCard robot={robot} index={index} />)}
     </div>
 
     <div id="noResults" class="hidden text-center py-16">
