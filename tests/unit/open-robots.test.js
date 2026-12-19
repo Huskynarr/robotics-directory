@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { getAllRobots } from '../../src/data/robots.js';
 import { getCatalogScript } from '../../src/data/catalog-script.js';
 import { projects, repositories, exportProject } from '../../src/data/open-robots.js';
+import { buildCostsDe, projectNotesDe } from '../../src/data/open-robots-de.js';
 import { hardwareUse, matchesSource } from '../../src/utils/open-robots.js';
 import { applyAdvancedRobotFilters } from '../../src/utils/robot-filters.js';
 import { projectRepositories, syncRepositories } from '../../scripts/sync-open-robots.mjs';
@@ -13,6 +14,16 @@ const { allRobots, robotsByCategory } = getAllRobots();
 const byId = new Map(allRobots.map((r) => [r.id, r]));
 
 describe('open robot evidence', () => {
+  it('keeps German notes and parts estimates in sync with the reviewed projects', () => {
+    expect(Object.keys(projectNotesDe).sort()).toEqual(Object.keys(projects).sort());
+    const priced = Object.keys(projects).filter((id) => projects[id].buildCost);
+    expect(Object.keys(buildCostsDe).sort()).toEqual(priced.sort());
+    for (const id of priced) {
+      expect(byId.get(id).openProject.buildCostDe).toBe(buildCostsDe[id]);
+    }
+    expect(getCatalogScript().body).not.toContain(projectNotesDe['the-robot-studio-so-101']);
+  });
+
   it('covers the historical labels and every new project has a real catalog model and source', () => {
     const legacy = Object.keys(robotsByCategory).flatMap((category) =>
       parseCSV(readFileSync(`data/${category}.csv`, 'utf8'))
@@ -73,6 +84,23 @@ describe('open robot evidence', () => {
 });
 
 describe('GitHub refresh', () => {
+  it.each([403, 429])(
+    'stops at HTTP %i when rate limited and keeps dated snapshots',
+    async (status) => {
+      const snapshot = { checkedAt: '2026-01-01', pushedAt: '2025-11-02', archived: true };
+      const previous = { 'one/test': snapshot, 'two/test': snapshot };
+      const request = vi
+        .fn()
+        .mockResolvedValue(new Response('', { status, headers: { 'x-ratelimit-remaining': '0' } }));
+      const { next, failures } = await syncRepositories(Object.keys(previous), previous, {
+        request,
+      });
+      expect(request).toHaveBeenCalledTimes(1);
+      expect(next).toEqual(previous);
+      expect(failures).toHaveLength(2);
+    },
+  );
+
   it('updates activity only and keeps the previous date on failures', async () => {
     const old = { checkedAt: '2026-01-01', pushedAt: '2025-11-02', archived: false };
     const request = vi

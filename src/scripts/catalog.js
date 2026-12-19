@@ -1,3 +1,4 @@
+import { SOURCE_FILTERS, PROJECT_FILTERS, projectBadge } from '../utils/open-robots.js';
 import { ROBOT_FORMS } from '../data/robot-forms.js';
 import {
   escapeHTML,
@@ -43,7 +44,15 @@ let currentSort = DEFAULT_SORT;
 let currentSearch = '';
 let normalizedSearch = '';
 let currentSize = '';
-const emptyAdvancedFilters = { form: '', weight: '', battery: '', ipRating: '', video: '' };
+const emptyAdvancedFilters = {
+  source: '',
+  project: '',
+  form: '',
+  weight: '',
+  battery: '',
+  ipRating: '',
+  video: '',
+};
 const advancedFilterIds = Object.keys(emptyAdvancedFilters).map((key) => key + 'Filter');
 let advancedFilters = { ...emptyAdvancedFilters };
 let currentLang = 'en';
@@ -125,11 +134,9 @@ function serializeStateToURL(replace = false) {
   if (currentPrice) params.set('price', currentPrice);
   if (currentSize) params.set('size', currentSize);
 
-  if (advancedFilters.form) params.set('form', advancedFilters.form);
-  if (advancedFilters.weight) params.set('weight', advancedFilters.weight);
-  if (advancedFilters.battery) params.set('battery', advancedFilters.battery);
-  if (advancedFilters.ipRating) params.set('ipRating', advancedFilters.ipRating);
-  if (advancedFilters.video) params.set('video', advancedFilters.video);
+  for (const [key, value] of Object.entries(advancedFilters)) {
+    if (value) params.set(key, value);
+  }
 
   const qs = params.toString();
   const url = qs ? '?' + qs : window.location.pathname;
@@ -156,6 +163,10 @@ function restoreStateFromURL() {
   const page = parseInt(params.get('page'), 10);
   currentPage = page && page > 0 ? page : 1;
 
+  const source = params.get('source');
+  const project = params.get('project');
+  advancedFilters.source = SOURCE_FILTERS.includes(source) ? source : '';
+  advancedFilters.project = PROJECT_FILTERS.includes(project) ? project : '';
   const form = params.get('form');
   advancedFilters.form = Object.hasOwn(ROBOT_FORMS, form) ? form : '';
   advancedFilters.weight = params.get('weight') || '';
@@ -633,9 +644,12 @@ function renderCards() {
       const searchMatch =
         currentSearch && matchRobotSearch(robot, normalizedSearch, searchHighlights?.[robot.id]);
       const highlightMatch = searchMatch?.kind === 'highlight' ? searchMatch.highlight : null;
+      const badge = projectBadge(robot.openProject);
+      const detailLanguage =
+        robot.openProject && lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : '';
       const detailFragment = highlightMatch ? '#product-highlights' : '';
 
-      return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailFragment}" class="block no-underline">
+      return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailLanguage}${detailFragment}" class="block no-underline">
       <div class="card-image">
         <span class="category-badge">${safeCatLabel}</span>
         ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" width="400" height="300" loading="${imageLoading}" />` : ''}
@@ -645,6 +659,7 @@ function renderCards() {
         <h3>${safeModel}</h3>
         <p class="manufacturer">${safeManufacturer}</p>
         <p class="price">${safePrice}</p>
+        ${badge ? `<span class="project-badge" data-i18n="${badge}">${escapeHTML(tFn(badge, en[badge]))}</span>` : ''}
         ${highlightMatch ? `<p class="mt-2 text-xs text-text-secondary break-words" data-search-highlight><span class="font-semibold">${escapeHTML(tFn('search.highlightMatch', 'Match in product highlights'))}:</span> ${escapeHTML(highlightMatch)}</p>` : ''}
       </div>
     </a>
@@ -766,6 +781,8 @@ function updateActiveChips() {
     chips.push({ label: sizeLabel, type: 'size' });
   }
   const advKeyMap = {
+    source: 'filters.source',
+    project: 'filters.project',
     form: 'filters.form',
     weight: 'spec.weight',
     battery: 'spec.batteryLife',

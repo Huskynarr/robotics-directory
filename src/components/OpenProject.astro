@@ -1,0 +1,156 @@
+---
+import { projects, repositories, projectReviewDate } from '../data/open-robots.js';
+import { projectNotesDe, buildCostsDe } from '../data/open-robots-de.js';
+import { en } from '../data/translations-en.js';
+import { hardwareUse } from '../utils/open-robots.js';
+
+const { robotId } = Astro.props;
+const project = projects[robotId];
+const terms = 'open.' + hardwareUse(project.hardware);
+const entries = Object.entries(project.resources || {});
+// Group labels for a single destination, e.g. motors and sensors in one BOM.
+const resources = [...new Set(entries.map(([, link]) => link))].map((link) => ({
+  link,
+  labels: entries.filter(([, url]) => url === link).map(([key]) => 'open.' + key),
+}));
+const specs = [
+  ['open.hardware', project.hardware],
+  ['open.software', project.software],
+  ['open.terms', null, [terms]],
+  ['open.languages', project.languages?.join(', ')],
+  ['open.support', null, project.support?.map((v) => 'filters.project.' + v)],
+  ['open.modes', null, project.modes?.map((v) => 'filters.project.' + v)],
+  ['open.difficulty', null, project.difficulty && ['open.' + project.difficulty]],
+  ['open.buildCost', project.buildCost],
+].filter(
+  ([key, value, labels]) => value || labels || key === 'open.hardware' || key === 'open.software',
+);
+---
+
+<section
+  id="open-project"
+  class="rounded-2xl border border-border bg-surface p-5 md:p-7 mb-8 scroll-mt-32"
+  aria-labelledby="open-heading"
+>
+  <div class="flex flex-wrap gap-2 items-center justify-between">
+    <h2 class="font-heading text-xl font-bold" id="open-heading" data-i18n="open.details">
+      {en['open.details']}
+    </h2>
+    <span class="inline-flex gap-1 text-sm text-text-secondary"
+      ><span data-i18n="open.checked">{en['open.checked']}</span>
+      <time datetime={projectReviewDate}>{projectReviewDate}</time></span
+    >
+  </div>
+  <p class="mt-3 leading-relaxed max-w-3xl" lang="en" data-project-de={projectNotesDe[robotId]}>
+    {project.scope}
+  </p>
+  <dl class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      specs.map(([key, value, labels]) => (
+        <div class="rounded-xl bg-bg p-4 min-w-0">
+          <dt class="text-sm text-text-secondary" data-i18n={key}>
+            {en[key]}
+          </dt>
+          <dd
+            class="mt-1 font-semibold [overflow-wrap:anywhere]"
+            data-project-de={key === 'open.buildCost' ? buildCostsDe[robotId] : undefined}
+          >
+            {value ||
+              (labels || ['open.unknown']).map((item, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <span data-i18n={item}>{en[item]}</span>
+                </>
+              ))}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    resources.length > 0 && (
+      <div class="mt-6">
+        <h3 class="font-heading font-bold" data-i18n="open.resources">
+          {en['open.resources']}
+        </h3>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {resources.map(({ link, labels }) => (
+            <li>
+              <a
+                href={link}
+                class="min-h-12 inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border font-semibold text-sm text-primary hover:underline"
+              >
+                <span>
+                  {labels.map((label, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <span data-i18n={label}>{en[label]}</span>
+                    </>
+                  ))}
+                </span>
+                <i aria-hidden="true" class="fas fa-arrow-up-right-from-square" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
+    project.repositories && (
+      <div class="mt-6">
+        <h3 class="font-heading font-bold" data-i18n="open.repo">
+          {en['open.repo']}
+        </h3>
+        <ul class="mt-1 divide-y divide-border">
+          {project.repositories.map((name) => {
+            const activity = repositories[name];
+            return (
+              <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+                <a
+                  class="text-primary font-semibold hover:underline [overflow-wrap:anywhere]"
+                  href={'https://github.com/' + name}
+                >
+                  <i aria-hidden="true" class="fab fa-github mr-2" />
+                  {name}
+                </a>
+                <span class="inline-flex flex-wrap gap-1 text-sm text-text-secondary">
+                  {activity.archived && (
+                    <strong class="mr-2" data-i18n="open.archived">
+                      {en['open.archived']}
+                    </strong>
+                  )}
+                  <span data-i18n="open.pushed">{en['open.pushed']}</span>
+                  <time datetime={activity.pushedAt}>{activity.pushedAt}</time> ·
+                  <span data-i18n="open.checked">{en['open.checked']}</span>
+                  <time datetime={activity.checkedAt}>{activity.checkedAt}</time>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )
+  }
+  <div class="flex flex-wrap gap-x-6 gap-y-2 mt-4 font-semibold text-sm">
+    {
+      project.source && (
+        <a class="text-primary underline" href={project.source} data-i18n="open.source">
+          {en['open.source']}
+        </a>
+      )
+    }
+    <a
+      class="text-primary underline"
+      data-keep-language
+      href="/open-source-robots/#method"
+      data-i18n="open.how">{en['open.how']}</a
+    >
+    <a
+      class="text-primary underline"
+      data-keep-language
+      href="/open-source-robots/"
+      data-i18n="open.title">{en['open.title']}</a
+    >
+  </div>
+</section>

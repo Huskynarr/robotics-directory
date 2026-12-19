@@ -46,3 +46,8 @@ export function matchesProject(project, filter) {
     project?.files?.includes(filter),
   );
 }
+
+export function projectBadge(project) {
+  const match = ['both', 'hardware', 'software'].find((key) => matchesSource(project, key));
+  return match && `filters.source.${match}`;
+}

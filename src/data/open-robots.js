@@ -1,6 +1,9 @@
-import review from '../../data/open-robots/projects.json' with { type: 'json' };
-import activity from '../../data/open-robots/repositories.json' with { type: 'json' };
+import { readFileSync } from 'node:fs';
+import { buildCostsDe } from './open-robots-de.js';
 import { matchesSource } from '../utils/open-robots.js';
+
+const review = JSON.parse(readFileSync('data/open-robots/projects.json', 'utf8'));
+const activity = JSON.parse(readFileSync('data/open-robots/repositories.json', 'utf8'));
 
 export const projectReviewDate = review.checkedAt;
 export const projects = review.projects;
@@ -13,7 +16,17 @@ export function projectSummary(id) {
   const { hardware, software, modes, support, difficulty, buildCost, languages, resources } =
     project;
   const files = Object.keys(resources || {}).filter((key) => key === 'print' || key === 'bom');
-  return { hardware, software, modes, support, difficulty, buildCost, languages, files };
+  return {
+    hardware,
+    software,
+    modes,
+    support,
+    difficulty,
+    buildCost,
+    buildCostDe: buildCostsDe[id],
+    languages,
+    files,
+  };
 }
 
 export function projectTags(project) {

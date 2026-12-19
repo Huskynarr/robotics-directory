@@ -1,6 +1,7 @@
 ---
 import { translations } from '../data/translations.js';
 import { CATEGORIES, USE_CASES } from '../data/categories.js';
+import { SOURCE_FILTERS, PROJECT_FILTERS } from '../utils/open-robots.js';
 import { ROBOT_FORMS } from '../data/robot-forms.js';
 const t = translations.en;
 
@@ -172,6 +173,43 @@ const { manufacturers } = Astro.props;
               }
             </div>
           </fieldset>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] items-end gap-4 mb-5">
+          {
+            Object.entries({ source: SOURCE_FILTERS, project: PROJECT_FILTERS }).map(
+              ([name, options]) => (
+                <label
+                  for={name + 'Filter'}
+                  class="min-w-0 text-xs font-bold text-text-secondary uppercase tracking-wider"
+                >
+                  <span data-i18n={`filters.${name}`}>{t[`filters.${name}`]}</span>
+                  <select
+                    name={name}
+                    id={name + 'Filter'}
+                    class="form-control form-select mt-2 w-full min-w-0 rounded-lg px-3 py-2.5"
+                  >
+                    <option value="" data-i18n="filters.all">
+                      {t['filters.all']}
+                    </option>
+                    {options.map((value) => (
+                      <option value={value} data-i18n={`filters.${name}.${value}`}>
+                        {t[`filters.${name}.${value}`]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ),
+            )
+          }
+          <a
+            class="inline-flex items-center gap-2 min-h-12 font-semibold text-sm text-primary hover:underline"
+            data-keep-language
+            href="/open-source-robots/"
+          >
+            <span data-i18n="open.title">{t['open.title']}</span><i
+              class="fas fa-arrow-right"
+              aria-hidden="true"></i>
+          </a>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <fieldset>
