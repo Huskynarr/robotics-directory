@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Refresh the public repository activity every Monday at 04:23 UTC.
+    - cron: '23 4 * * 1'
 
 # Runs on the self-hosted server runner (the account stays on the Free plan).
 # pull_request is intentionally not a trigger: fork PRs must never execute on the server.
@@ -33,6 +36,14 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # Keep the reviewed licence data in git. Only activity is refreshed in
+      # the build workspace. Failed lookups retain their dated snapshot.
+      - name: Refresh open robot repository activity
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm sync:open-robots
 
       - name: Check formatting
         run: pnpm format:check
