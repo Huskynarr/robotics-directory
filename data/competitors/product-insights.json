@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "products": [
     {
       "robotId": "kuka-lbr-iiwa-7-r800",
@@ -14662,7 +14662,8 @@
         "Dimensions are 760 × 640 × 1225–1795 mm. Four steering wheels support Ackermann steering, in-place rotation and omnidirectional lateral motion.",
         "The dedicated page states full-machine IP42. Sub-millimeter assembly positioning does not establish an exact numeric pose-repeatability rating.",
         "The brochure names Jetson T5000 with 2070 TFLOPS (FP4), plus multiple cameras, LiDAR and ultrasonic sensors. This precision-specific compute figure is not silently converted to TOPS.",
-        "The July 2026 manufacturer release reports a defined tablet-line deployment at Longcheer with roughly 3000 units per shift and over 64 cumulative hours. These are reported deployment outcomes, not battery life, G2 Max throughput or independent testing."
+        "The July 2026 manufacturer release reports a defined tablet-line deployment at Longcheer with roughly 3000 units per shift and over 64 cumulative hours. These are reported deployment outcomes, not battery life, G2 Max throughput or independent testing.",
+        "AGIBOT reports that G2 handles tablet multimedia testing at Longcheer in Nanchang using dual-arm force control."
       ],
       "sources": [
         {
@@ -14682,6 +14683,12 @@
           "type": "manufacturer",
           "url": "https://www.agibot.com/article/231/detail/85.html",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "Agibot — G2 product information",
+          "url": "https://www.agibot.com/news/agibot-wins-unido-award-for-embodied-ai-in-manuf-7j2cwx",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -16697,7 +16704,8 @@
       "highlights": [
         "Semi-humanoid mobile manipulator combines dual arms with an omnidirectional wheeled chassis",
         "NVIDIA Jetson Orin and RK3588 computing, SDKs and APIs support custom application development",
-        "End effectors, sensors and delivered functions depend on configuration; some advertised features are not yet available"
+        "End effectors, sensors and delivered functions depend on configuration; some advertised features are not yet available",
+        "The current D7 overview lists up to 20 kg combined. An earlier launch release quotes 14 kg. Confirm rated and peak limits for the selected setup."
       ],
       "sources": [
         {
@@ -16705,6 +16713,12 @@
           "type": "manufacturer",
           "url": "https://www.pudurobotics.com/en/products/d7",
           "checkedAt": "2026-11-01"
+        },
+        {
+          "name": "Pudu Robotics — Pudu D7 product information",
+          "url": "https://www.pudurobotics.com/en/news/pudu-d7-industrial-humanoid-robot-launch",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -35384,7 +35398,8 @@
       "highlights": [
         "The product section distinguishes bipedal and wheeled configurations. LED mouth, coordinated lighting, speech/listening and a chest display communicate status; dexterous manipulation wording does not establish a finger count, manipulation payload or current general-purpose capability.",
         "The stated 7x22 operating objective relies on swappable batteries, opportunity charging and tethering. It is not 22-hour single-battery endurance. The 90%+ energy-efficiency claim concerns the actuator platform, not whole-robot battery efficiency, runtime or a measured speed.",
-        "Artemis coordinates perception, planning, controls, safety and interaction; Fleet Connect supplies monitoring and orchestration. Configurable perimeter/impact-zone descriptions and foundation-model partnerships are not whole-robot safety certification or included universal autonomous workflows."
+        "Artemis coordinates perception, planning, controls, safety and interaction; Fleet Connect supplies monitoring and orchestration. Configurable perimeter/impact-zone descriptions and foundation-model partnerships are not whole-robot safety certification or included universal autonomous workflows.",
+        "Apptronik presented both wheeled and bipedal configurations of Apollo 2 at Robot Park in Austin."
       ],
       "sources": [
         {
@@ -35398,6 +35413,12 @@
           "type": "manufacturer",
           "url": "https://apptronik.com/",
           "checkedAt": "2026-11-03"
+        },
+        {
+          "name": "Apptronik — Apollo 2 product information",
+          "url": "https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -80110,7 +80131,8 @@
       "model": "HMND 01 Alpha Wheeled",
       "highlights": [
         "The wheeled platform is 220 cm tall and weighs 300 kg according to the product page.",
-        "Humanoid documents a proof of concept at the Ford Innovation Centre in Cologne with tote transfer and dual-arm handling."
+        "Humanoid documents a proof of concept at the Ford Innovation Centre in Cologne with tote transfer and dual-arm handling.",
+        "Siemens reports a factory test of the wheeled Alpha in Erlangen for autonomous logistics tasks."
       ],
       "sources": [
         {
@@ -80130,6 +80152,12 @@
           "url": "https://thehumanoid.ai/humanoid-secures-partnership-with-bosch-following-a-successful-poc/",
           "checkedAt": "2026-12-03",
           "type": "manufacturer"
+        },
+        {
+          "name": "Siemens — HMND 01 Alpha Wheeled deployment",
+          "url": "https://press.siemens.com/global/en/pressrelease/siemens-and-humanoid-bring-physical-ai-factory-floor-deploying-humanoids-industrial",
+          "type": "deployment",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -80584,7 +80612,8 @@
       "model": "Galbot S1",
       "highlights": [
         "The S1 2.0.0 manual rates 15 kg per arm and 30 kg total.",
-        "Two seven-axis arms, the neck and one lift axis are included in the quoted 17 degrees of freedom."
+        "Two seven-axis arms, the neck and one lift axis are included in the quoted 17 degrees of freedom.",
+        "The current S1 product page advertises a maximum combined load of 50 kg. The S1 2.0.0 manual rates 30 kg total. Verify the configuration and load definition before comparison."
       ],
       "sources": [
         {
@@ -80592,6 +80621,12 @@
           "url": "https://developer.galbot.com/docs/s1/2.0.0/en/s1/",
           "checkedAt": "2026-12-03",
           "type": "manufacturer"
+        },
+        {
+          "name": "Galbot — Galbot S1 product information",
+          "url": "https://galbot.com/s1/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -82958,6 +82993,404 @@
           "url": "https://www.presseportal.de/pm/173033/6345140",
           "checkedAt": "2026-12-14",
           "type": "manufacturer"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "x-humanoid-tianyi-3-0",
+      "manufacturer": "X-Humanoid",
+      "model": "Tianyi 3.0",
+      "highlights": [
+        "X-Humanoid lists the Tianyi 3.0 unveiling in its Beijing ecosystem conference programme."
+      ],
+      "sources": [
+        {
+          "name": "X-Humanoid — Tianyi 3.0 product information",
+          "url": "https://www.x-humanoid.com/ecology-conference",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "wirobotics-allex-02",
+      "manufacturer": "WIRobotics",
+      "model": "ALLEX-02",
+      "highlights": [
+        "Each wheel is driven and steered independently. The 52 degrees of freedom include both hands and the base. The 3 kg per-arm limit differs from the hook-grip load."
+      ],
+      "sources": [
+        {
+          "name": "WIRobotics — ALLEX-02 product information",
+          "url": "https://www.prnewswire.com/news-releases/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027-302966177.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "WIRobotics — ALLEX-02 product information",
+          "url": "https://www.wirobotics.com/media/newsDetail?idx=250",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "wheeltec-s600",
+      "manufacturer": "WHEELTEC",
+      "model": "S600",
+      "highlights": [
+        "The S600 combines two collaborative arms, an Orin computer and four stereo depth cameras for bimanual research."
+      ],
+      "sources": [
+        {
+          "name": "WHEELTEC — S600 product information",
+          "url": "https://wheeltec.net/news/html/?525.html=",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "yaskawa-motoman-next-nhc10de",
+      "manufacturer": "Yaskawa",
+      "model": "MOTOMAN NEXT-NHC10DE",
+      "highlights": [
+        "Two seven-axis arms share a rotating waist. Each arm carries 10 kg and has a maximum reach of 1,091 mm. Sales in Japan began on 1 December 2026."
+      ],
+      "sources": [
+        {
+          "name": "Yaskawa — MOTOMAN NEXT-NHC10DE product information",
+          "url": "https://www.yaskawa.co.jp/newsrelease/product/1850260",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "multiway-robotics-h01",
+      "manufacturer": "Multiway Robotics",
+      "model": "H01",
+      "highlights": [
+        "The H01 has two seven-axis arms, up to 30 kg combined payload and 1,000 mm of vertical lift."
+      ],
+      "sources": [
+        {
+          "name": "Multiway Robotics — H01 product information",
+          "url": "https://www.mw-r.com/company-news/58",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "sunday-robotics-memo",
+      "manufacturer": "Sunday Robotics",
+      "model": "Memo",
+      "highlights": [
+        "Sunday reports that Memo began working with families in its home beta programme in autumn 2026."
+      ],
+      "sources": [
+        {
+          "name": "Sunday Robotics — Memo product information",
+          "url": "https://www.sunday.ai/blog/beta",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "dyna-robotics-taku",
+      "manufacturer": "Dyna Robotics",
+      "model": "Taku",
+      "highlights": [
+        "Dyna-2.1 combines the Taku robot with a learning system for end-to-end workflows such as moving laundry from washer to shelf."
+      ],
+      "sources": [
+        {
+          "name": "Dyna Robotics — Taku product information",
+          "url": "https://www.dyna.co/dyna-2.1",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "Dyna Robotics — Taku product information",
+          "url": "https://www.prnewswire.com/news-releases/dyna-robotics-launches-dyna-2-1-physical-agent-a-semi-humanoid-robot-that-completes-full-workflows-such-as-a-commercial-laundry-shift-302892411.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "embodied-ai-air01",
+      "manufacturer": "Embodied AI",
+      "model": "AIR01",
+      "highlights": [
+        "Embodied AI describes a soft exterior, low-inertia arms and compliant joints. Tasks are taught on site by demonstration."
+      ],
+      "sources": [
+        {
+          "name": "Embodied AI — AIR01 product information",
+          "url": "https://www.embodiedai.ch/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "zhijian-dynamics-ix",
+      "manufacturer": "Zhijian Dynamics",
+      "model": "iX",
+      "highlights": [
+        "Simplexity Robotics specifies 24 active degrees of freedom, 850 mm arm reach and a 3 kg rated payload at full extension."
+      ],
+      "sources": [
+        {
+          "name": "Zhijian Dynamics — iX product information",
+          "url": "https://www.simplexityrobotics.com/products/ix",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "x-square-robot-quanta-x1-pro",
+      "manufacturer": "X Square Robot",
+      "model": "Quanta X1 Pro",
+      "highlights": [
+        "X Square describes a vertical workspace from floor level to 1.6 m and coordinated dual-arm handling."
+      ],
+      "sources": [
+        {
+          "name": "X Square Robot — Quanta X1 Pro product information",
+          "url": "https://www.prnewswire.com/news-releases/x-square-robots-quanta-x1-pro-named-ces-innovation-awards-2027-honoree-302936405.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "unix-ai-panther",
+      "manufacturer": "UniX AI",
+      "model": "Panther",
+      "highlights": [
+        "Panther pairs a wheeled chassis with two eight-axis arms for service and household tasks."
+      ],
+      "sources": [
+        {
+          "name": "UniX AI — Panther product information",
+          "url": "https://www.prnewswire.com/news-releases/unix-ai-introduces-panther-the-worlds-first-service-humanoid-robot-to-enter-real-household-deployment-powered-by-its-differentiated-wheeled-dual-arm-architecture-302736872.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "ubtech-uworld-u1-lite",
+      "manufacturer": "UBTECH",
+      "model": "UWORLD U1 Lite",
+      "highlights": [
+        "UBTECH presents Lite as a semi-torso model. Full-body movement demonstrations of U1 Pro or Ultra do not establish Lite capabilities."
+      ],
+      "sources": [
+        {
+          "name": "UBTECH — UWORLD U1 Lite product information",
+          "url": "https://www.prnewswire.com/news-releases/ubtech-launches-uworld-u1-the-worlds-first-full-size-mass-produced-ultra-bionic-humanoid-robot-302815285.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "lg-electronics-cloid",
+      "manufacturer": "LG Electronics",
+      "model": "CLOiD",
+      "highlights": [
+        "The wheeled CES 2026 version has two seven-axis arms. LG separately announced a bipedal form for CES 2027."
+      ],
+      "sources": [
+        {
+          "name": "LG Electronics — CLOiD product information",
+          "url": "https://tools.prnewswire.com/en-us/live/20823/release/20260104EN55841",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "LG Electronics — CLOiD product information",
+          "url": "https://www.lg.com/us/newsroom/corporate/lg-electronics-to-showcase-lifes-good-where-physical-ai-moves-life-forward-at-ces-2027",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "franka-robotics-franka-research-3-duo",
+      "manufacturer": "Franka Robotics",
+      "model": "Franka Research 3 Duo",
+      "highlights": [
+        "The FR3 Duo workstation supports teleoperation, data collection and learned manipulation with two arms."
+      ],
+      "sources": [
+        {
+          "name": "Franka Robotics — Franka Research 3 Duo product information",
+          "url": "https://franka.de/news/google-deepminds-gemini-robotics-2-runs-natively-on-franka-fr3-duo",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "Franka Robotics — Franka Research 3 Duo product information",
+          "url": "https://franka.de/hubfs/FR3Duo_TwoPager_February2026.pdf?hsLang=en#page=1",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "franka-robotics-mobile-fr3-duo",
+      "manufacturer": "Franka Robotics",
+      "model": "Mobile FR3 Duo",
+      "highlights": [
+        "Franka presented Mobile FR3 Duo alongside its stationary research prototype at Automatica 2025."
+      ],
+      "sources": [
+        {
+          "name": "Franka Robotics — Mobile FR3 Duo product information",
+          "url": "https://franka.de/news/real-world-robotics-insights-from-fr3-duo-mobile-showcase",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "realman-robotics-realbot-l2",
+      "manufacturer": "RealMan Robotics",
+      "model": "RealBot-L2",
+      "highlights": [
+        "The 17 active degrees of freedom include a lift with 300 mm travel. The two arms carry 5 kg each."
+      ],
+      "sources": [
+        {
+          "name": "RealMan Robotics — RealBot-L2 product information",
+          "url": "https://develop.realman-robotics.com/en/wheelRobot/RealBotL2/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "realman-robotics-realbot-s2",
+      "manufacturer": "RealMan Robotics",
+      "model": "RealBot-S2",
+      "highlights": [
+        "The folding platform uses four-wheel drive and steering. RealMan lists 20 active degrees of freedom and a 5 kg payload per arm."
+      ],
+      "sources": [
+        {
+          "name": "RealMan Robotics — RealBot-S2 product information",
+          "url": "https://develop.realman-robotics.com/en/wheelRobot/RealBotS2/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "realman-robotics-realbot-01",
+      "manufacturer": "RealMan Robotics",
+      "model": "RealBot-01",
+      "highlights": [
+        "A detachable mobile base supports the upper body and two 5 kg RX75 arms. The system has 21 active degrees of freedom."
+      ],
+      "sources": [
+        {
+          "name": "RealMan Robotics — RealBot-01 product information",
+          "url": "https://realman-robotics.com/en/products/realbot-humanoid.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "x-humanoid-tianyi-2-0",
+      "manufacturer": "X-Humanoid",
+      "model": "Tianyi 2.0",
+      "highlights": [
+        "The Tianyi 2.0 specification lists 35 degrees of freedom across the head, waist, legs, arms, hands and chassis."
+      ],
+      "sources": [
+        {
+          "name": "X-Humanoid — Tianyi 2.0 product information",
+          "url": "https://www.x-humanoid.com/tianyi20",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "unitree-g1-a-standard",
+      "manufacturer": "Unitree",
+      "model": "G1-A Standard",
+      "highlights": [
+        "G1-A Standard has 19 degrees of freedom excluding end effectors, including three waist axes and two seven-axis arms."
+      ],
+      "sources": [
+        {
+          "name": "Unitree — G1-A Standard product information",
+          "url": "https://www.unitree.com/G1-D/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "rokae-helios",
+      "manufacturer": "ROKAE",
+      "model": "Helios",
+      "highlights": [
+        "ROKAE demonstrated a wheeled Helios performing coordinated two-arm manipulation with visual localization and compliant force control."
+      ],
+      "sources": [
+        {
+          "name": "ROKAE — Helios product information",
+          "url": "https://www.rokae.com/en/news/show/2604/WRC-2026%3A-ROKAE-Unveils-a-Ready-to-Use-Full-Stack-Development-Platform-for-Embodied-Intelligence%2C-Advancing-Physical-AI-Infrastructure-Development.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": []
+    },
+    {
+      "robotId": "jaka-robotics-kargo50",
+      "manufacturer": "Jaka Robotics",
+      "model": "Kargo50",
+      "highlights": [
+        "JAKA lists Kargo50 in its Kargo range. The Zu50 collaborative arm is a separate product."
+      ],
+      "sources": [
+        {
+          "name": "Jaka Robotics — Kargo50 product information",
+          "url": "https://www.jaka.com/zh/ProductList/JAKA_Kargo",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": []

@@ -82,6 +82,9 @@ export function getRobotImageUrl(image) {
 // is not its official site. Use the same distinction for links and JSON-LD.
 const publishers = new Map([
   ['thepaper.cn', 'The Paper'],
+  ['autonews.gasgoo.com', 'Gasgoo'],
+  ['m.cnfin.com', 'China Financial Information Network'],
+  ['tools.prnewswire.com', 'PR Newswire'],
   ['robotsguide.com', 'IEEE Robots Guide'],
   ['spectrum.ieee.org', 'IEEE Spectrum'],
   ['techcrunch.com', 'TechCrunch'],

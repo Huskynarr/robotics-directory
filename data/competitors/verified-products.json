@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "scope": "Primary-source checks of concrete models discovered through competitor listings; product families are resolved to manufacturer model names before import.",
   "products": [
     {
@@ -30410,7 +30410,7 @@
         "size": "760 x 640 x 1225–1795 mm (L x W x H)",
         "batteryLife": "",
         "maxRuntime": "",
-        "tags": "research;commercial;humanoid;embodied-ai",
+        "tags": "research;commercial;humanoid;embodied-ai;wheeled;dual-arm;mobile-manipulator;industrial",
         "handType": "",
         "dof": "26 excluding end effectors; 7-DOF arm",
         "payload": "5 kg per arm",
@@ -30432,7 +30432,8 @@
         "Dimensions are 760 × 640 × 1225–1795 mm. Four steering wheels support Ackermann steering, in-place rotation and omnidirectional lateral motion.",
         "The dedicated page states full-machine IP42. Sub-millimeter assembly positioning does not establish an exact numeric pose-repeatability rating.",
         "The brochure names Jetson T5000 with 2070 TFLOPS (FP4), plus multiple cameras, LiDAR and ultrasonic sensors. This precision-specific compute figure is not silently converted to TOPS.",
-        "The July 2026 manufacturer release reports a defined tablet-line deployment at Longcheer with roughly 3000 units per shift and over 64 cumulative hours. These are reported deployment outcomes, not battery life, G2 Max throughput or independent testing."
+        "The July 2026 manufacturer release reports a defined tablet-line deployment at Longcheer with roughly 3000 units per shift and over 64 cumulative hours. These are reported deployment outcomes, not battery life, G2 Max throughput or independent testing.",
+        "AGIBOT reports that G2 handles tablet multimedia testing at Longcheer in Nanchang using dual-arm force control."
       ],
       "sources": [
         {
@@ -30452,6 +30453,12 @@
           "type": "manufacturer",
           "url": "https://www.agibot.com/article/231/detail/85.html",
           "checkedAt": "2026-11-02"
+        },
+        {
+          "name": "Agibot — G2 product information",
+          "url": "https://www.agibot.com/news/agibot-wins-unido-award-for-embodied-ai-in-manuf-7j2cwx",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -34142,7 +34149,8 @@
       "highlights": [
         "Semi-humanoid mobile manipulator combines dual arms with an omnidirectional wheeled chassis",
         "NVIDIA Jetson Orin and RK3588 computing, SDKs and APIs support custom application development",
-        "End effectors, sensors and delivered functions depend on configuration; some advertised features are not yet available"
+        "End effectors, sensors and delivered functions depend on configuration; some advertised features are not yet available",
+        "The current D7 overview lists up to 20 kg combined. An earlier launch release quotes 14 kg. Confirm rated and peak limits for the selected setup."
       ],
       "sources": [
         {
@@ -34150,6 +34158,12 @@
           "type": "manufacturer",
           "url": "https://www.pudurobotics.com/en/products/d7",
           "checkedAt": "2026-11-01"
+        },
+        {
+          "name": "Pudu Robotics — Pudu D7 product information",
+          "url": "https://www.pudurobotics.com/en/news/pudu-d7-industrial-humanoid-robot-launch",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -34299,7 +34313,7 @@
         "size": "600 x 690 x 1,400 mm (W x D x H; platform table)",
         "batteryLife": "",
         "maxRuntime": "",
-        "tags": "research;dev-platform;mobile-manipulator;programmable",
+        "tags": "research;dev-platform;mobile-manipulator;programmable;wheeled;dual-arm",
         "handType": "",
         "dof": "Conflicting totals: product A20/M26; manual A24/M26 overview and M24 detail",
         "payload": "3 kg per arm",
@@ -46084,7 +46098,7 @@
         "size": "780 x 444 x 200 mm",
         "batteryLife": "About 8 h on battery; operating conditions dependent",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation",
+        "tags": "dual-arm;research;dev-platform;manipulation;stationary;humanoid;upper-body",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "19 excluding end effectors",
         "payload": "Per arm: about 7 kg rated; about 15 kg peak; posture dependent",
@@ -46131,7 +46145,7 @@
         "size": "Minimum/maximum column posture: 1200/1700 x 560 x 605 mm",
         "batteryLife": "",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation",
+        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation;humanoid;stationary",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "19 excluding end effectors",
         "payload": "Per arm: about 7 kg rated; about 15 kg peak; posture dependent",
@@ -46192,7 +46206,7 @@
         "size": "Minimum/maximum column posture: 1200/1700 x 576 x 633 mm",
         "batteryLife": "About 5 h on battery; replaceable battery/automatic charging; external power operation separate",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation",
+        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation;wheeled;humanoid;mobile-manipulator",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "20 excluding end effectors",
         "payload": "Per arm: about 7 kg rated; about 15 kg peak; posture dependent",
@@ -46253,7 +46267,7 @@
         "size": "700 x 357 x 190 mm",
         "batteryLife": "About 1.5 h when battery powered; external power also supported",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation",
+        "tags": "dual-arm;research;dev-platform;manipulation;stationary;humanoid;upper-body",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "15 with gripper; other end effectors alter configuration",
         "payload": "Arm payload: 2-4 kg; depends strongly on arm extension",
@@ -46300,7 +46314,7 @@
         "size": "835 x 357 x 190 mm",
         "batteryLife": "About 1.5 h when battery powered; external power also supported",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation",
+        "tags": "dual-arm;research;dev-platform;manipulation;stationary;humanoid;upper-body",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "19 with gripper; other end effectors alter configuration",
         "payload": "Arm payload: 2-4 kg; depends strongly on arm extension",
@@ -46347,7 +46361,7 @@
         "size": "Shrunk: 683 x 520 x 440 mm; raised: 1600 x 520 x 440 mm",
         "batteryLife": "About 1.5 h when battery powered; external power also supported",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation;lidar",
+        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation;lidar;wheeled;humanoid;mobile-manipulator",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "18 with gripper; other end effectors alter configuration",
         "payload": "Arm payload: 2-4 kg; depends strongly on arm extension",
@@ -46408,7 +46422,7 @@
         "size": "Shrunk: 683 x 520 x 440 mm; raised: 1600 x 520 x 440 mm",
         "batteryLife": "About 1.5 h when battery powered; external power also supported",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation;lidar",
+        "tags": "dual-arm;research;dev-platform;manipulation;mobile-manipulation;lidar;wheeled;humanoid;mobile-manipulator",
         "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
         "dof": "22 with gripper; other end effectors alter configuration",
         "payload": "Arm payload: 2-4 kg; depends strongly on arm extension",
@@ -46469,7 +46483,7 @@
         "size": "Minimum/maximum column posture: 1260/1680 x 620 x 620 mm",
         "batteryLife": "About 2 h; manufacturer estimate",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;data-collection;mobile-manipulation",
+        "tags": "dual-arm;research;dev-platform;data-collection;mobile-manipulation;humanoid;stationary",
         "handType": "Optional two-finger gripper, three-finger hands with/without tactile sensors or five-finger hands",
         "dof": "17 excluding end effectors",
         "payload": "About 3 kg maximum single-arm payload; posture dependent",
@@ -46530,7 +46544,7 @@
         "size": "Minimum/maximum column posture: 1260/1680 x 525 x 570 mm",
         "batteryLife": "About 6 h; manufacturer estimate",
         "maxRuntime": "",
-        "tags": "dual-arm;research;dev-platform;data-collection;mobile-manipulation",
+        "tags": "dual-arm;research;dev-platform;data-collection;mobile-manipulation;wheeled;humanoid;mobile-manipulator",
         "handType": "Optional two-finger gripper, three-finger hands with/without tactile sensors or five-finger hands",
         "dof": "19 excluding end effectors",
         "payload": "About 3 kg maximum single-arm payload; posture dependent",
@@ -59812,7 +59826,7 @@
         "size": "",
         "batteryLife": "",
         "maxRuntime": "",
-        "tags": "research;dev-platform;prototype;mobile-manipulator",
+        "tags": "research;dev-platform;prototype;mobile-manipulator;wheeled;dual-arm",
         "handType": "",
         "dof": "",
         "payload": "",
@@ -75496,7 +75510,7 @@
         "size": "",
         "batteryLife": "",
         "maxRuntime": "",
-        "tags": "research;dev-platform;programmable",
+        "tags": "research;dev-platform;programmable;bipedal;wheeled;dual-arm;modular;mobile-manipulator",
         "handType": "",
         "dof": "",
         "payload": "",
@@ -75519,7 +75533,8 @@
       "highlights": [
         "The product section distinguishes bipedal and wheeled configurations. LED mouth, coordinated lighting, speech/listening and a chest display communicate status; dexterous manipulation wording does not establish a finger count, manipulation payload or current general-purpose capability.",
         "The stated 7x22 operating objective relies on swappable batteries, opportunity charging and tethering. It is not 22-hour single-battery endurance. The 90%+ energy-efficiency claim concerns the actuator platform, not whole-robot battery efficiency, runtime or a measured speed.",
-        "Artemis coordinates perception, planning, controls, safety and interaction; Fleet Connect supplies monitoring and orchestration. Configurable perimeter/impact-zone descriptions and foundation-model partnerships are not whole-robot safety certification or included universal autonomous workflows."
+        "Artemis coordinates perception, planning, controls, safety and interaction; Fleet Connect supplies monitoring and orchestration. Configurable perimeter/impact-zone descriptions and foundation-model partnerships are not whole-robot safety certification or included universal autonomous workflows.",
+        "Apptronik presented both wheeled and bipedal configurations of Apollo 2 at Robot Park in Austin."
       ],
       "sources": [
         {
@@ -75533,6 +75548,12 @@
           "type": "manufacturer",
           "url": "https://apptronik.com/",
           "checkedAt": "2026-11-03"
+        },
+        {
+          "name": "Apptronik — Apollo 2 product information",
+          "url": "https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "reviewedFrom": "/home/huskynarr/robotics-directory/scratch/competitor-research/primary/batch-129/source-2.html",
@@ -132016,7 +132037,7 @@
         "model": "Sherpa Mecha",
         "price": "Not disclosed",
         "tags": "humanoid",
-        "website": "https://www.atirobotics.ai/solutions/lifting-and-handling/",
+        "website": "https://www.atirobotics.ai/products/humanoid/sherpa-mecha/",
         "description": "Ati lists a handling capacity of 12 kg for Sherpa Mecha in humanoid task mode."
       },
       "highlights": [
@@ -147175,11 +147196,18 @@
           "url": "https://thehumanoid.ai/humanoid-secures-partnership-with-bosch-following-a-successful-poc/",
           "checkedAt": "2026-12-03",
           "type": "manufacturer"
+        },
+        {
+          "name": "Siemens — HMND 01 Alpha Wheeled deployment",
+          "url": "https://press.siemens.com/global/en/pressrelease/siemens-and-humanoid-bring-physical-ai-factory-floor-deploying-humanoids-industrial",
+          "type": "deployment",
+          "checkedAt": "2026-12-19"
         }
       ],
       "highlights": [
         "The wheeled platform is 220 cm tall and weighs 300 kg according to the product page.",
-        "Humanoid documents a proof of concept at the Ford Innovation Centre in Cologne with tote transfer and dual-arm handling."
+        "Humanoid documents a proof of concept at the Ford Innovation Centre in Cologne with tote transfer and dual-arm handling.",
+        "Siemens reports a factory test of the wheeled Alpha in Erlangen for autonomous logistics tasks."
       ],
       "discoveredIn": [
         "Automate 2026 Humanoid Robot Pavilion"
@@ -147839,7 +147867,8 @@
       },
       "highlights": [
         "The S1 2.0.0 manual rates 15 kg per arm and 30 kg total.",
-        "Two seven-axis arms, the neck and one lift axis are included in the quoted 17 degrees of freedom."
+        "Two seven-axis arms, the neck and one lift axis are included in the quoted 17 degrees of freedom.",
+        "The current S1 product page advertises a maximum combined load of 50 kg. The S1 2.0.0 manual rates 30 kg total. Verify the configuration and load definition before comparison."
       ],
       "sources": [
         {
@@ -147847,6 +147876,12 @@
           "url": "https://developer.galbot.com/docs/s1/2.0.0/en/s1/",
           "checkedAt": "2026-12-03",
           "type": "manufacturer"
+        },
+        {
+          "name": "Galbot — Galbot S1 product information",
+          "url": "https://galbot.com/s1/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
         }
       ],
       "discoveredIn": [
@@ -151572,6 +151607,680 @@
       ],
       "discoveredIn": [],
       "reviewedFrom": "reports/competitor-batch-335-evidence.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "X-Humanoid",
+        "model": "Tianyi 3.0",
+        "price": "Not disclosed",
+        "tags": "humanoid;wheeled;industrial;mobile-manipulator;warehouse;research;inspection;天轶3.0",
+        "payload": "Up to 11 kg per arm (launch coverage)",
+        "website": "https://www.x-humanoid.com/ecology-conference",
+        "description": "X-Humanoid introduced Tianyi 3.0 (天轶3.0) in Beijing on 19 December 2026 for factory handling, warehouse operations, inspection and research. Launch coverage describes force control and a 2 m working envelope."
+      },
+      "highlights": [
+        "X-Humanoid lists the Tianyi 3.0 unveiling in its Beijing ecosystem conference programme."
+      ],
+      "sources": [
+        {
+          "name": "X-Humanoid — Tianyi 3.0 product information",
+          "url": "https://www.x-humanoid.com/ecology-conference",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "WIRobotics",
+        "model": "ALLEX-02",
+        "price": "Not disclosed",
+        "weight": "About 120 kg",
+        "size": "About 180 cm upright",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;research;force-sensing;announced",
+        "handType": "15 DoF per hand",
+        "dof": "52 including hands and base",
+        "payload": "Up to 3 kg per arm",
+        "speed": "Up to 1.5 m/s",
+        "website": "https://www.prnewswire.com/news-releases/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027-302966177.html",
+        "description": "WIRobotics announced ALLEX-02 in December 2026 for a planned CES 2027 demonstration. A height-adjustable upper body and four independently driven and steered wheels allow lateral motion and in-place turns.",
+        "driveMode": "Four-wheel drive and four-wheel steering"
+      },
+      "highlights": [
+        "Each wheel is driven and steered independently. The 52 degrees of freedom include both hands and the base. The 3 kg per-arm limit differs from the hook-grip load."
+      ],
+      "sources": [
+        {
+          "name": "WIRobotics — ALLEX-02 product information",
+          "url": "https://www.prnewswire.com/news-releases/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027-302966177.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "WIRobotics — ALLEX-02 product information",
+          "url": "https://www.wirobotics.com/media/newsDetail?idx=250",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "WHEELTEC",
+        "model": "S600",
+        "price": "Not disclosed",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;research;dev-platform;stereo-vision;轮趣科技",
+        "website": "https://wheeltec.net/news/html/?525.html=",
+        "description": "WHEELTEC S600 is a wheeled research platform with two collaborative arms, onboard Orin computing and four binocular depth cameras for experiments in perception and coordinated manipulation.",
+        "releaseDate": "2026"
+      },
+      "highlights": [
+        "The S600 combines two collaborative arms, an Orin computer and four stereo depth cameras for bimanual research."
+      ],
+      "sources": [
+        {
+          "name": "WHEELTEC — S600 product information",
+          "url": "https://wheeltec.net/news/html/?525.html=",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Yaskawa",
+        "model": "MOTOMAN NEXT-NHC10DE",
+        "price": "Not disclosed",
+        "tags": "industrial;cobot;dual-arm;stationary;assembly;force-sensing",
+        "dof": "15 axes (7 per arm and 1 waist axis)",
+        "payload": "10 kg per arm",
+        "website": "https://www.yaskawa.co.jp/newsrelease/product/1850260",
+        "description": "Yaskawa MOTOMAN NEXT-NHC10DE combines two seven-axis arms with a rotating waist, a torso camera and joint torque sensing. One arm can hold a part while the other inserts or aligns a component.",
+        "releaseDate": "2026",
+        "armReach": "1,091 mm maximum"
+      },
+      "highlights": [
+        "Two seven-axis arms share a rotating waist. Each arm carries 10 kg and has a maximum reach of 1,091 mm. Sales in Japan began on 1 December 2026."
+      ],
+      "sources": [
+        {
+          "name": "Yaskawa — MOTOMAN NEXT-NHC10DE product information",
+          "url": "https://www.yaskawa.co.jp/newsrelease/product/1850260",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "Multiway Robotics",
+        "model": "H01",
+        "price": "Not disclosed",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;industrial;warehouse;logistics;material-handling",
+        "dof": "7 per arm",
+        "payload": "Up to 30 kg combined",
+        "website": "https://www.mw-r.com/company-news/58",
+        "description": "Multiway H01 combines autonomous travel with a vertical lift and two articulated arms. The lift moves the arms between handling heights to transfer materials at different workstations.",
+        "driveMode": "Autonomous wheeled base"
+      },
+      "highlights": [
+        "The H01 has two seven-axis arms, up to 30 kg combined payload and 1,000 mm of vertical lift."
+      ],
+      "sources": [
+        {
+          "name": "Multiway Robotics — H01 product information",
+          "url": "https://www.mw-r.com/company-news/58",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "Sunday Robotics",
+        "model": "Memo",
+        "price": "~20000 USD",
+        "size": "large",
+        "tags": "consumer;companion;ai-powered;service;home-assistant;laundry;dual-arm;wheeled;mobile-manipulator",
+        "handType": "gripper",
+        "speed": "0.7 m/s",
+        "website": "https://www.sunday.ai/blog/beta",
+        "image": "images/humanoid/sunday-robotics-memo.webp",
+        "description": "Wheeled silicone-shell home humanoid that does dishes and laundry. ACT-2 AI model achieves 99.1% zero-shot success rate on laundry folding across 785 autonomous attempts and 9 garment types (XXS to 8XL), with 4.72/5 star fold quality and 2m13s median completion time. Learns new folding techniques from a single demonstration and generalizes to unseen homes.",
+        "releaseDate": "2025"
+      },
+      "highlights": [
+        "Sunday reports that Memo began working with families in its home beta programme in autumn 2026."
+      ],
+      "sources": [
+        {
+          "name": "Sunday Robotics — Memo product information",
+          "url": "https://www.sunday.ai/blog/beta",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "Dyna Robotics",
+        "model": "Taku",
+        "tags": "humanoid;mobile-manipulator;ai-powered;hospitality;service;warehouse;food-service;dual-arm;embodied-ai;wheeled;dyna-2.1",
+        "website": "https://www.dyna.co/dyna-2.1",
+        "image": "images/humanoid/dyna-robotics-taku.webp",
+        "description": "Taku is Dyna Robotics' semi-humanoid, dual-arm mobile-manipulator robot, publicly launched in September 2026 as the DYNA 2.1 Physical Agent built on the company's Dyna-2 vision-language-action model. It completes end-to-end commercial workflows such as warehouse pick-and-pack, hotel room turnover, food-service plating, and laundry folding from washer to shelf.",
+        "releaseDate": "2026"
+      },
+      "highlights": [
+        "Dyna-2.1 combines the Taku robot with a learning system for end-to-end workflows such as moving laundry from washer to shelf."
+      ],
+      "sources": [
+        {
+          "name": "Dyna Robotics — Taku product information",
+          "url": "https://www.dyna.co/dyna-2.1",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "Dyna Robotics — Taku product information",
+          "url": "https://www.prnewswire.com/news-releases/dyna-robotics-launches-dyna-2-1-physical-agent-a-semi-humanoid-robot-that-completes-full-workflows-such-as-a-commercial-laundry-shift-302892411.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "Embodied AI",
+        "model": "AIR01",
+        "price": "Not disclosed",
+        "tags": "humanoid;wheeled;dual-arm;industrial;manufacturing;embodied-ai;collaborative;mobile-manipulator;announced",
+        "payload": "5 kg (per arm)",
+        "website": "https://embodiedai.ch/",
+        "image": "images/humanoid/embodied-air01.webp",
+        "description": "AIR01 ('AIR') is a wheeled humanoid robot with a torso and two soft, tendon-driven arms from Swiss EPFL spin-out Embodied AI, unveiled at Humanoid Europe 2026 in Munich on 6 November 2026 for work alongside factory staff without a safety cage. Each arm weighs about 2 kg and lifts up to 5 kg; the robot starts under remote teleoperation on a customer line and is designed to take over tasks autonomously within about a month, reaching a 95% task success rate in paid pilots with electronics and automotive manufacturers; CE marking is planned for 2027.",
+        "releaseDate": "2026",
+        "driveMode": "wheeled"
+      },
+      "highlights": [
+        "Embodied AI describes a soft exterior, low-inertia arms and compliant joints. Tasks are taught on site by demonstration."
+      ],
+      "sources": [
+        {
+          "name": "Embodied AI — AIR01 product information",
+          "url": "https://www.embodiedai.ch/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "Zhijian Dynamics",
+        "model": "iX",
+        "price": "Not disclosed",
+        "weight": "160 kg",
+        "size": "548 x 670 x 1060-1700 mm",
+        "batteryLife": "4-5 hours",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;embodied-ai;ai-powered;lidar;obstacle-avoidance;force-control;service;hospitality;guide;reception;food-service",
+        "dof": "24",
+        "payload": "3 kg",
+        "speed": "1.5 m/s",
+        "website": "https://www.simplexityrobotics.com/products/ix",
+        "image": "images/humanoid/zhijian-dynamics-ix.webp",
+        "description": "iX is a wheeled humanoid from Simplexity Robotics (Zhijian Dynamics), shown in November 2026 as the company's second robot for public-space service such as reception, guiding, interpretation, drink preparation and delivery. It has 24 active degrees of freedom excluding hands, two 7-DoF torque-sensing arms with 3 kg straight-arm payload and +/-0.1 mm repeatability, a 540 mm lifting stroke, and a four-wheel-drive, four-wheel-steer base reaching 1.5 m/s. Two hot-swappable batteries (1650 Wh total) give about 4-5 hours of runtime, and perception combines lidar, ultrasonic radar and multiple cameras with an NVIDIA Orin NX (standard) or Thor (Pro) computer.",
+        "releaseDate": "2026",
+        "chargingTime": "2 hours per battery bay (max)",
+        "armReach": "850 mm maximum working radius (650 mm single arm)",
+        "driveMode": "Four-wheel drive, four-wheel steering"
+      },
+      "highlights": [
+        "Simplexity Robotics specifies 24 active degrees of freedom, 850 mm arm reach and a 3 kg rated payload at full extension."
+      ],
+      "sources": [
+        {
+          "name": "Zhijian Dynamics — iX product information",
+          "url": "https://www.simplexityrobotics.com/products/ix",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "X Square Robot",
+        "model": "Quanta X1 Pro",
+        "batteryLife": "8 hours",
+        "tags": "wheeled;dual-arm;mobile-manipulation;embodied-ai;pick-place;ai-powered;mobile-manipulator",
+        "handType": "two-finger grippers",
+        "dof": "19",
+        "payload": "7 kg",
+        "speed": "1 m/s",
+        "website": "https://x2robot.com/product/quantum1",
+        "image": "images/humanoid/x-square-robot-quanta-x1-pro.webp",
+        "description": "Quanta X1 Pro is a general-purpose wheeled dual-arm robot from Shenzhen-based X Square Robot, with 19 total degrees of freedom (6 per arm), a 649mm single-arm reach, up to 7kg peak payload per arm and an 8-hour battery life. It runs on the company's self-developed WALL-B embodied AI foundation model for household and logistics tasks such as folding laundry and parcel handling, and was named a CES 2027 Innovation Awards Honoree in November 2026.",
+        "releaseDate": "2026",
+        "chargingTime": "1 hour 40 minutes",
+        "armReach": "649 mm"
+      },
+      "highlights": [
+        "X Square describes a vertical workspace from floor level to 1.6 m and coordinated dual-arm handling."
+      ],
+      "sources": [
+        {
+          "name": "X Square Robot — Quanta X1 Pro product information",
+          "url": "https://www.prnewswire.com/news-releases/x-square-robots-quanta-x1-pro-named-ces-innovation-awards-2027-honoree-302936405.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "UniX AI",
+        "model": "Panther",
+        "tags": "humanoid;wheeled;dual-arm;service;elderly-care;hospitality;retail;embodied-ai;consumer;mobile-manipulator",
+        "handType": "Adaptive grippers",
+        "dof": "8 per arm",
+        "website": "https://www.unix-group.ai/Panther",
+        "image": "images/humanoid/unix-ai-panther.webp",
+        "description": "Wheeled embodied-AI robot series (黑豹) from UniX AI (优理奇) launched in February 2026 as the successor to Wanda 2.0. It pairs production-grade 8-DOF bionic arms and adaptive grippers with an omnidirectional four-wheel-steer, four-wheel-drive base, an upper body that lifts through 80 cm for floor-to-shelf work and a 48 V power platform, and is piloted in elder care, retail, catering and hotel services.",
+        "releaseDate": "2026",
+        "driveMode": "Four-wheel-steer, four-wheel-drive omnidirectional"
+      },
+      "highlights": [
+        "Panther pairs a wheeled chassis with two eight-axis arms for service and household tasks."
+      ],
+      "sources": [
+        {
+          "name": "UniX AI — Panther product information",
+          "url": "https://www.prnewswire.com/news-releases/unix-ai-introduces-panther-the-worlds-first-service-humanoid-robot-to-enter-real-household-deployment-powered-by-its-differentiated-wheeled-dual-arm-architecture-302736872.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "UBTECH",
+        "model": "UWORLD U1 Lite",
+        "price": "From 119800 CNY",
+        "size": "semi-torso",
+        "tags": "companion;social;ai-powered;emotion-recognition;voice-control;consumer;domestic;upper-body",
+        "handType": "none",
+        "terrain": "Indoor",
+        "website": "https://www.uworldrobotics.com/product?type=1",
+        "image": "images/humanoid/ubtech-u1.webp",
+        "description": "UWORLD U1 Lite is the semi-torso edition of the UBTECH U1 family for social interaction. UBTECH lists Pro and Ultra as separate full-body versions.",
+        "releaseDate": "2026"
+      },
+      "highlights": [
+        "UBTECH presents Lite as a semi-torso model. Full-body movement demonstrations of U1 Pro or Ultra do not establish Lite capabilities."
+      ],
+      "sources": [
+        {
+          "name": "UBTECH — UWORLD U1 Lite product information",
+          "url": "https://www.prnewswire.com/news-releases/ubtech-launches-uworld-u1-the-worlds-first-full-size-mass-produced-ultra-bionic-humanoid-robot-302815285.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "LG Electronics",
+        "model": "CLOiD",
+        "price": "Not disclosed",
+        "size": "large",
+        "tags": "consumer;companion;smarthome;ai-powered;service;dual-arm;wheeled;mobile-manipulator",
+        "handType": "gripper",
+        "dof": "7 per arm",
+        "website": "https://tools.prnewswire.com/en-us/live/20823/release/20260104EN55841",
+        "image": "images/humanoid/lg-electronics-cloid.webp",
+        "description": "Wheeled five-fingered home humanoid for cooking, laundry and chores.",
+        "releaseDate": "2026"
+      },
+      "highlights": [
+        "The wheeled CES 2026 version has two seven-axis arms. LG separately announced a bipedal form for CES 2027."
+      ],
+      "sources": [
+        {
+          "name": "LG Electronics — CLOiD product information",
+          "url": "https://tools.prnewswire.com/en-us/live/20823/release/20260104EN55841",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "LG Electronics — CLOiD product information",
+          "url": "https://www.lg.com/us/newsroom/corporate/lg-electronics-to-showcase-lifes-good-where-physical-ai-moves-life-forward-at-ces-2027",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Franka Robotics",
+        "model": "Franka Research 3 Duo",
+        "tags": "research;dual-arm;robotic-arm;force-sensing;prototype;announced;stationary;fr3-duo",
+        "website": "https://franka.de/news/google-deepminds-gemini-robotics-2-runs-natively-on-franka-fr3-duo",
+        "description": "Franka Research 3 Duo is a dual-arm research setup built from FR3 arms. Franka Robotics showed it as a prototype at Automatica 2025, alongside a mobile version (Mobile FR3 Duo).",
+        "releaseDate": "2025"
+      },
+      "highlights": [
+        "The FR3 Duo workstation supports teleoperation, data collection and learned manipulation with two arms."
+      ],
+      "sources": [
+        {
+          "name": "Franka Robotics — Franka Research 3 Duo product information",
+          "url": "https://franka.de/news/google-deepminds-gemini-robotics-2-runs-natively-on-franka-fr3-duo",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        },
+        {
+          "name": "Franka Robotics — Franka Research 3 Duo product information",
+          "url": "https://franka.de/hubfs/FR3Duo_TwoPager_February2026.pdf?hsLang=en#page=1",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "educational",
+        "manufacturer": "Franka Robotics",
+        "model": "Mobile FR3 Duo",
+        "size": "800 x 580 x 294 mm (base)",
+        "tags": "research;dev-platform;mobile-platform;dual-arm;embodied-ai;teleoperation;ros;prototype;mobile-manipulator;wheeled",
+        "payload": "100 kg (base), 3 kg (per arm)",
+        "speed": "1.75 m/s",
+        "website": "https://franka.de/news/real-world-robotics-insights-from-fr3-duo-mobile-showcase",
+        "description": "Mobile FR3 Duo is a research robot platform from German robotics maker Franka Robotics that integrates its dual-arm Franka Research 3 Duo manipulator system with an omnidirectional mobile base called the Tactile Mobile Robot (TMR), combining dual-arm manipulation and mobility for physical AI research such as teleoperation, dataset collection and policy execution outside fixed workcells. Announced as part of Franka's upcoming Physical AI reference platform lineup, it is available to research customers via early access as of late 2026."
+      },
+      "highlights": [
+        "Franka presented Mobile FR3 Duo alongside its stationary research prototype at Automatica 2025."
+      ],
+      "sources": [
+        {
+          "name": "Franka Robotics — Mobile FR3 Duo product information",
+          "url": "https://franka.de/news/real-world-robotics-insights-from-fr3-duo-mobile-showcase",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "RealMan Robotics",
+        "model": "RealBot-L2",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;industrial;embodied-ai;research",
+        "dof": "17 active",
+        "payload": "5 kg per arm",
+        "website": "https://develop.realman-robotics.com/en/wheelRobot/RealBotL2/",
+        "image": "images/humanoid/realman-robotics-realbot-l2.webp",
+        "description": "Wheeled humanoid with a telescoping torso that gives 2.1 m of vertical working range, presented by RealMan at WAIC 2026.",
+        "releaseDate": "2026",
+        "driveMode": "Two-wheel differential drive"
+      },
+      "highlights": [
+        "The 17 active degrees of freedom include a lift with 300 mm travel. The two arms carry 5 kg each."
+      ],
+      "sources": [
+        {
+          "name": "RealMan Robotics — RealBot-L2 product information",
+          "url": "https://develop.realman-robotics.com/en/wheelRobot/RealBotL2/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "RealMan Robotics",
+        "model": "RealBot-S2",
+        "batteryLife": "6 hours",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;commercial;embodied-ai",
+        "dof": "20 active",
+        "payload": "5 kg per arm",
+        "website": "https://develop.realman-robotics.com/en/wheelRobot/RealBotS2/",
+        "image": "images/humanoid/realman-robotics-realbot-s2.webp",
+        "description": "Foldable wheeled humanoid from RealMan (睿尔曼) shown at WAIC 2026. It can move sideways and its battery is rated for more than 12 hours.",
+        "releaseDate": "2026",
+        "driveMode": "Four-wheel drive and steering"
+      },
+      "highlights": [
+        "The folding platform uses four-wheel drive and steering. RealMan lists 20 active degrees of freedom and a 5 kg payload per arm."
+      ],
+      "sources": [
+        {
+          "name": "RealMan Robotics — RealBot-S2 product information",
+          "url": "https://develop.realman-robotics.com/en/wheelRobot/RealBotS2/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "RealMan Robotics",
+        "model": "RealBot-01",
+        "price": "Not disclosed",
+        "weight": "125 kg",
+        "size": "570 x 465 x 1680 mm",
+        "tags": "humanoid;wheeled;dual-arm;mobile-manipulator;embodied-ai;autonomous-nav;lidar;obstacle-avoidance;modular;data-collection;research",
+        "handType": "Optional dexterous hands or grippers",
+        "dof": "21 active",
+        "payload": "5 kg per arm",
+        "speed": "1.5 m/s",
+        "website": "https://realman-robotics.com/en/products/realbot-humanoid.html",
+        "image": "images/humanoid/realman-robotics-realbot-01.webp",
+        "description": "RealBot-01 is a wheeled humanoid robot from RealMan Robotics with 21 active degrees of freedom: 14 in the dual arms, 3 in the waist, 2 in the legs and 2 in the neck. It uses dual RX75 arms rated 5 kg each, measures 570 x 465 x 1680 mm, weighs about 125 kg and moves at 0.1-1.5 m/s. Perception combines 5 depth cameras, 3 fisheye cameras and a LiDAR, the 40 Ah battery charges in about 2 hours, and the upper body can be detached from the wheeled base for use on other chassis.",
+        "chargingTime": "2 hours",
+        "armReach": "2100 mm vertical, 1818 mm horizontal (without end effector)",
+        "driveMode": "Wheeled"
+      },
+      "highlights": [
+        "A detachable mobile base supports the upper body and two 5 kg RX75 arms. The system has 21 active degrees of freedom."
+      ],
+      "sources": [
+        {
+          "name": "RealMan Robotics — RealBot-01 product information",
+          "url": "https://realman-robotics.com/en/products/realbot-humanoid.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "X-Humanoid",
+        "model": "Tianyi 2.0",
+        "size": "130–162 cm tall",
+        "tags": "humanoid;wheeled;service;guide;security;inspection;teleoperation;embodied-ai;mobile-manipulator;dual-arm;research;dev-platform",
+        "dof": "35 including hands and chassis",
+        "ipRating": "IP53",
+        "website": "https://www.x-humanoid.com/tianyi20",
+        "image": "images/humanoid/x-humanoid-tianyi-2-0.webp",
+        "description": "Wheeled humanoid with dual arms and grippers from the Beijing Humanoid Robot Innovation Center (X-Humanoid), shown at the 2025 World Robot Conference. It is offered for guided tours, patrol and inspection with visible-light and thermal recognition, autonomous elevator riding via a VLA model, and VR teleoperation.",
+        "releaseDate": "2025"
+      },
+      "highlights": [
+        "The Tianyi 2.0 specification lists 35 degrees of freedom across the head, waist, legs, arms, hands and chassis."
+      ],
+      "sources": [
+        {
+          "name": "X-Humanoid — Tianyi 2.0 product information",
+          "url": "https://www.x-humanoid.com/tianyi20",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "robotic-arm",
+        "manufacturer": "Unitree",
+        "model": "G1-A Standard",
+        "price": "Not disclosed",
+        "weight": "22 kg",
+        "size": "635 x 450 x 200 mm",
+        "batteryLife": "2 hours",
+        "tags": "humanoid;dual-arm;research;dev-platform;manipulation;programmable;stationary;wifi;bluetooth;upper-body",
+        "handType": "Optional two-finger gripper, three-finger or five-finger dexterous hands",
+        "dof": "19",
+        "payload": "4 kg",
+        "website": "https://www.unitree.com/G1-D",
+        "image": "images/robotic-arm/unitree-g1-a-standard.webp",
+        "description": "G1-A Standard is the fixed-base configuration of Unitree's G1 Series dual-arm humanoid platform, with seven joints per arm, a 3-axis waist and a 2-axis head for 19 degrees of freedom excluding end effectors. It weighs about 22 kg, measures 635 x 450 x 200 mm, handles about 4 kg per arm depending on posture, and runs about 2 hours on its 9 Ah quick-release battery or continuously on a charger. Unitree lists binocular and chest wide-angle cameras, a 6-microphone array, Wi-Fi 6, Bluetooth 5.2, OTA updates and secondary-development support."
+      },
+      "highlights": [
+        "G1-A Standard has 19 degrees of freedom excluding end effectors, including three waist axes and two seven-axis arms."
+      ],
+      "sources": [
+        {
+          "name": "Unitree — G1-A Standard product information",
+          "url": "https://www.unitree.com/G1-D/",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "ROKAE",
+        "model": "Helios",
+        "weight": "185 kg",
+        "size": "750 x 650 x 1493~2000 mm",
+        "batteryLife": "4 hours",
+        "tags": "humanoid;wheeled;embodied-ai;mobile-manipulator;dual-arm;autonomous-nav;lidar;force-sensing;visual-slam;research;industrial",
+        "dof": "23",
+        "payload": "5 kg",
+        "speed": "1.5 m/s",
+        "website": "https://www.rokae.com/en/product/show/596/Wheeled-Dual-Arm-Robot-Helios.html",
+        "image": "images/humanoid/rokae-helios.webp",
+        "description": "Helios is a wheeled dual-arm embodied-intelligence robot from ROKAE, combining multimodal perception, SLAM-based autonomous navigation and whole-body force control for industrial, commercial-service and research tasks. The documented Helios II-5 configuration stands 1493-2000 mm tall, weighs 185 kg, carries two 7-DoF arms (5 kg payload each) on a 4-wheel omnidirectional chassis reaching 1.5 m/s, and runs about 4 hours per charge on dual 18Ah batteries, with an NVIDIA AGX Orin or Thor T5000 onboard computer.",
+        "releaseDate": "2026",
+        "chargingTime": "2 hours"
+      },
+      "highlights": [
+        "ROKAE demonstrated a wheeled Helios performing coordinated two-arm manipulation with visual localization and compliant force control."
+      ],
+      "sources": [
+        {
+          "name": "ROKAE — Helios product information",
+          "url": "https://www.rokae.com/en/news/show/2604/WRC-2026%3A-ROKAE-Unveils-a-Ready-to-Use-Full-Stack-Development-Platform-for-Embodied-Intelligence%2C-Advancing-Physical-AI-Infrastructure-Development.html",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
+      "reviewScope": "selected-fields-and-product-highlights"
+    },
+    {
+      "row": {
+        "category": "humanoid",
+        "manufacturer": "Jaka Robotics",
+        "model": "Kargo50",
+        "tags": "humanoid;wheeled;dual-arm;industrial;material-handling;embodied-ai;mobile-manipulator",
+        "website": "https://www.jaka.com/zh/ProductList/JAKA_Kargo",
+        "image": "images/humanoid/jaka-robotics-kargo50.webp",
+        "description": "Heavy-payload wheeled humanoid from JAKA Robotics (节卡) launched at the China International Industry Fair in October 2026 as an upgrade of the factory-proven JAKA Kargo, extending its mobile manipulation to higher-payload industrial tasks.",
+        "releaseDate": "2026"
+      },
+      "highlights": [
+        "JAKA lists Kargo50 in its Kargo range. The Zu50 collaborative arm is a separate product."
+      ],
+      "sources": [
+        {
+          "name": "Jaka Robotics — Kargo50 product information",
+          "url": "https://www.jaka.com/zh/ProductList/JAKA_Kargo",
+          "type": "manufacturer",
+          "checkedAt": "2026-12-19"
+        }
+      ],
+      "discoveredIn": [],
+      "reviewedFrom": "data/market/2026-12.json",
       "reviewScope": "selected-fields-and-product-highlights"
     }
   ]

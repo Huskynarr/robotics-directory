@@ -8689,3 +8689,14 @@ Planung und eines als widersprüchlich dokumentiert. Für die übrigen 2.197
 liegt keine strukturierte Jahresprüfung vor. Die 14 Bildgruppen bleiben
 sichtbar, weil auch verschiedene Ausstattungsvarianten dasselbe Foto
 verwenden können. Das Importwerkzeug meldet 0 neue Einträge.
+
+## Wheeled and dual-arm platforms, 19 December 2026
+
+The 36 market entries in `data/market/2026-12.json` cover individual models
+and families. Their report dates distinguish demonstrations, deployments,
+sales and plans. Multiple Unitree configurations can share a family note.
+The update adds Tianyi 3.0, AIROB W11, ALLEX-02, S600, MOTOMAN NEXT-NHC10DE,
+H01 and SynDexy C1. W11 and C1 use attributed reporting. Manufacturer and
+deployment-owner evidence remains separate from media accounts.
+AIR01 belongs to Embodied AI in Switzerland. An alias preserves its former URL
+and saved selections. The separate Embodied profile retains Moxie.
