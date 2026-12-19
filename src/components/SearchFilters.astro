@@ -1,6 +1,7 @@
 ---
 import { translations } from '../data/translations.js';
 import { CATEGORIES, USE_CASES } from '../data/categories.js';
+import { ROBOT_FORMS } from '../data/robot-forms.js';
 const t = translations.en;
 
 interface Props {
@@ -93,7 +94,7 @@ const { manufacturers } = Astro.props;
       <div id="activeFilters" class="flex flex-wrap gap-2 pt-3 empty:hidden"></div>
 
       <div id="advancedFilters" class="hidden mt-4 pt-4 border-t border-border">
-        <div class="grid md:grid-cols-[14rem_1fr] gap-4 mb-5">
+        <div class="grid md:grid-cols-2 lg:grid-cols-[14rem_minmax(0,1fr)_auto] gap-4 mb-5">
           <label class="text-xs font-bold text-text-secondary uppercase tracking-wider">
             Manufacturer
             <select
@@ -108,7 +109,27 @@ const { manufacturers } = Astro.props;
               }
             </select>
           </label>
-          <fieldset>
+          <label
+            for="formFilter"
+            class="block min-w-0 text-xs font-bold text-text-secondary uppercase tracking-wider"
+          >
+            <span data-i18n="filters.form">{t['filters.form']}</span>
+            <select
+              id="formFilter"
+              name="form"
+              class="form-control form-select mt-2 w-full min-w-0 text-sm rounded-lg px-3 py-2.5"
+            >
+              <option value="" data-i18n="filters.all">{t['filters.all']}</option>
+              {
+                Object.keys(ROBOT_FORMS).map((key) => (
+                  <option value={key} data-i18n={`filters.form.${key}`}>
+                    {t[`filters.form.${key}`]}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
+          <fieldset class="min-w-0 md:col-span-2 lg:col-span-1">
             <legend class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2">
               Use case
             </legend>

@@ -1,3 +1,4 @@
+import { ROBOT_FORMS } from '../data/robot-forms.js';
 import { getPriceValue } from './format.js';
 
 export function matchesPriceFilter(raw, filter) {
@@ -42,6 +43,10 @@ export function parseDurationHours(value) {
 
 export function applyAdvancedRobotFilters(robots, filters) {
   let result = robots;
+
+  if (Object.hasOwn(ROBOT_FORMS, filters.form)) {
+    result = result.filter(ROBOT_FORMS[filters.form]);
+  }
 
   if (filters.weight) {
     result = result.filter((robot) => {

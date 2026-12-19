@@ -220,6 +220,15 @@ const base = {
 
 // Directory labels, applied to every language as the English fallback.
 export const directoryLabels = {
+  'market.title': 'Wheeled and dual-arm robots',
+  'filters.form': 'Robot design',
+  'filters.form.wheeled': 'Wheeled humanoids',
+  'filters.form.stationary': 'Stationary humanoids and dual arms',
+  'filters.form.torso': 'Humanoid torsos',
+  'filters.form.dual-arm': 'Dual-arm robots',
+  'filters.form.mobile': 'Mobile manipulators',
+  'filters.form.modular': 'Modular humanoids',
+  'filters.form.bipedal': 'Bipedal humanoids',
   'spec.releaseDate': 'Release year',
   'search.loadingHighlights': 'Searching product highlights…',
   'search.highlightsFailed':

@@ -1,3 +1,4 @@
+import { ROBOT_FORMS } from '../data/robot-forms.js';
 import {
   escapeHTML,
   formatPrice,
@@ -42,7 +43,9 @@ let currentSort = DEFAULT_SORT;
 let currentSearch = '';
 let normalizedSearch = '';
 let currentSize = '';
-let advancedFilters = { weight: '', battery: '', ipRating: '', video: '' };
+const emptyAdvancedFilters = { form: '', weight: '', battery: '', ipRating: '', video: '' };
+const advancedFilterIds = Object.keys(emptyAdvancedFilters).map((key) => key + 'Filter');
+let advancedFilters = { ...emptyAdvancedFilters };
 let currentLang = 'en';
 let searchTimeout = null;
 let searchHighlights;
@@ -121,6 +124,7 @@ function serializeStateToURL(replace = false) {
   if (currentPrice) params.set('price', currentPrice);
   if (currentSize) params.set('size', currentSize);
 
+  if (advancedFilters.form) params.set('form', advancedFilters.form);
   if (advancedFilters.weight) params.set('weight', advancedFilters.weight);
   if (advancedFilters.battery) params.set('battery', advancedFilters.battery);
   if (advancedFilters.ipRating) params.set('ipRating', advancedFilters.ipRating);
@@ -151,6 +155,8 @@ function restoreStateFromURL() {
   const page = parseInt(params.get('page'), 10);
   currentPage = page && page > 0 ? page : 1;
 
+  const form = params.get('form');
+  advancedFilters.form = Object.hasOwn(ROBOT_FORMS, form) ? form : '';
   advancedFilters.weight = params.get('weight') || '';
   advancedFilters.battery = params.get('battery') || '';
   advancedFilters.ipRating = params.get('ipRating') || '';
@@ -196,7 +202,7 @@ function syncDOMToState() {
     b.classList.toggle('active', b.dataset.size === currentSize);
   });
 
-  ['weightFilter', 'batteryFilter', 'ipRatingFilter', 'videoFilter'].forEach((id) => {
+  advancedFilterIds.forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
       const key = id.replace('Filter', '');
@@ -352,7 +358,7 @@ function init() {
     });
   }
 
-  ['weightFilter', 'batteryFilter', 'ipRatingFilter', 'videoFilter'].forEach((id) => {
+  advancedFilterIds.forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
       const key = id.replace('Filter', '');
@@ -791,6 +797,7 @@ function updateActiveChips() {
     chips.push({ label: sizeLabel, type: 'size' });
   }
   const advKeyMap = {
+    form: 'filters.form',
     weight: 'spec.weight',
     battery: 'spec.batteryLife',
     ipRating: 'spec.ipRating',
@@ -857,7 +864,7 @@ function resetFilters() {
   currentSize = '';
   currentSort = DEFAULT_SORT;
   currentSearch = '';
-  advancedFilters = { weight: '', battery: '', ipRating: '', video: '' };
+  advancedFilters = { ...emptyAdvancedFilters };
   currentPage = 1;
 
   const searchInput = document.getElementById('searchInput');
@@ -875,7 +882,7 @@ function resetFilters() {
   document.querySelectorAll('[data-price]').forEach((b) => b.classList.remove('active'));
   document.querySelectorAll('[data-size]').forEach((b) => b.classList.remove('active'));
   document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
-  ['weightFilter', 'batteryFilter', 'ipRatingFilter', 'videoFilter'].forEach((id) => {
+  advancedFilterIds.forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });

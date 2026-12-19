@@ -1,3 +1,4 @@
+import { getMarketNote } from '../data/market.js';
 import { SITE_URL } from '../config/site.js';
 import { getAllBrands } from '../data/brands.js';
 import { getProductInsights } from '../data/product-insights.js';
@@ -48,6 +49,7 @@ export function* catalogRecords() {
       tags: tagsArray,
       specs: Object.fromEntries(Object.entries(fields).filter(([, value]) => value)),
       videoUrl: videoId ? `https://www.youtube.com/watch?v=${videoId}` : undefined,
+      marketNote: getMarketNote(id),
       highlights: evidence?.highlights,
       sources: evidence?.sources.map(({ url, type, checkedAt }) => ({ url, type, checkedAt })),
     };
