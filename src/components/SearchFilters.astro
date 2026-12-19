@@ -11,7 +11,12 @@ interface Props {
 const { manufacturers } = Astro.props;
 ---
 
-<section class="relative z-10 -mt-5 pb-2" id="filtersSection" aria-label="Catalog filters">
+<search
+  class="block relative z-10 -mt-5 pb-2"
+  id="filtersSection"
+  aria-label={t['hero.badge']}
+  data-i18n-aria="hero.badge"
+>
   <div class="max-w-6xl mx-auto px-4">
     <div
       class="rounded-2xl border border-border bg-surface/95 p-3 md:p-4 shadow-[0_12px_40px_rgba(15,23,42,0.1)] backdrop-blur-xl"
@@ -24,6 +29,11 @@ const { manufacturers } = Astro.props;
           <input
             type="search"
             id="searchInput"
+            name="q"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="search"
             class="form-control h-12 w-full pl-11 pr-4 rounded-xl text-sm placeholder:text-text-muted"
             data-i18n-placeholder="search.placeholder"
             placeholder={t['search.placeholder']}
@@ -37,8 +47,10 @@ const { manufacturers } = Astro.props;
         <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2.5">
           <select
             id="sortFilter"
+            name="sort"
             class="form-control form-select h-12 min-w-0 lg:w-44 text-sm rounded-xl pl-3"
-            aria-label="Sort"
+            aria-label={t['filters.sort']}
+            data-i18n-aria="filters.sort"
           >
             <option value="recommended" data-i18n="filters.sort.recommended">Recommended</option>
             <option value="newest" data-i18n="filters.sort.newest">Newest</option>
@@ -75,14 +87,18 @@ const { manufacturers } = Astro.props;
         class="flex md:hidden gap-2 overflow-x-auto pt-3 scrollbar-hide"
         id="mobileCategoryPills"
       >
-        <button class="category-pill active shrink-0" data-category="all" data-i18n="nav.all"
-          >All</button
+        <button
+          class="category-pill active shrink-0"
+          data-category="all"
+          aria-pressed="true"
+          data-i18n="nav.all">All</button
         >
         {
           CATEGORIES.map((category) => (
             <button
               class="category-pill shrink-0"
               data-category={category.id}
+              aria-pressed="false"
               data-i18n={`nav.${category.id}`}
             >
               {t[`nav.${category.id}`]}
@@ -95,10 +111,14 @@ const { manufacturers } = Astro.props;
 
       <div id="advancedFilters" class="hidden mt-4 pt-4 border-t border-border">
         <div class="grid md:grid-cols-2 lg:grid-cols-[14rem_minmax(0,1fr)_auto] gap-4 mb-5">
-          <label class="text-xs font-bold text-text-secondary uppercase tracking-wider">
-            Manufacturer
+          <label
+            for="manufacturerFilter"
+            class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+          >
+            <span data-i18n="filters.sort.manufacturer">{t['filters.sort.manufacturer']}</span>
             <select
               id="manufacturerFilter"
+              name="mfr"
               class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
             >
               <option value="" data-i18n="filters.all">{t['filters.all']}</option>
@@ -130,8 +150,11 @@ const { manufacturers } = Astro.props;
             </select>
           </label>
           <fieldset class="min-w-0 md:col-span-2 lg:col-span-1">
-            <legend class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2">
-              Use case
+            <legend
+              class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2"
+              data-i18n="filters.useCase"
+            >
+              {t['filters.useCase']}
             </legend>
             <div class="flex gap-2 overflow-x-auto scrollbar-hide" id="useCasePills">
               {
@@ -139,11 +162,11 @@ const { manufacturers } = Astro.props;
                   <button
                     class="usecase-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-border bg-bg text-text-secondary hover:border-current transition-all"
                     data-usecase={useCase.id}
-                    data-i18n={useCase.i18nKey}
+                    aria-pressed="false"
                     style={`--uc-color: ${useCase.color}`}
                   >
                     <i class={`fas ${useCase.icon} text-[0.65rem]`} aria-hidden="true" />
-                    <span>{t[useCase.i18nKey] || useCase.id}</span>
+                    <span data-i18n={useCase.i18nKey}>{t[useCase.i18nKey] || useCase.id}</span>
                   </button>
                 ))
               }
@@ -153,20 +176,33 @@ const { manufacturers } = Astro.props;
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <fieldset>
             <legend class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2">
-              Price <span class="normal-case tracking-normal">(USD)</span>
+              <span data-i18n="filters.sort.price">{t['filters.sort.price']}</span>
+              <span class="normal-case tracking-normal">(USD)</span>
             </legend>
             <div class="flex flex-wrap gap-2">
-              <button class="price-pill" data-price="low" data-i18n="filters.price.low"
-                >Under $5,000</button
+              <button
+                class="price-pill"
+                aria-pressed="false"
+                data-price="low"
+                data-i18n="filters.price.low">Under $5,000</button
               >
-              <button class="price-pill" data-price="medium" data-i18n="filters.price.medium"
-                >$5,000–$50,000</button
+              <button
+                class="price-pill"
+                aria-pressed="false"
+                data-price="medium"
+                data-i18n="filters.price.medium">$5,000–$50,000</button
               >
-              <button class="price-pill" data-price="high" data-i18n="filters.price.high"
-                >Over $50,000</button
+              <button
+                class="price-pill"
+                aria-pressed="false"
+                data-price="high"
+                data-i18n="filters.price.high">Over $50,000</button
               >
-              <button class="price-pill" data-price="request" data-i18n="filters.price.request"
-                >On request</button
+              <button
+                class="price-pill"
+                aria-pressed="false"
+                data-price="request"
+                data-i18n="filters.price.request">On request</button
               >
             </div>
           </fieldset>
@@ -177,26 +213,42 @@ const { manufacturers } = Astro.props;
               data-i18n="filter.size">Size</legend
             >
             <div class="flex flex-wrap gap-2">
-              <button class="filter-pill" data-size="verysmall" data-i18n="filter.size.verySmall"
-                >Very small</button
+              <button
+                class="filter-pill"
+                aria-pressed="false"
+                data-size="verysmall"
+                data-i18n="filter.size.verySmall">Very small</button
               >
-              <button class="filter-pill" data-size="small" data-i18n="filter.size.small"
-                >Small</button
+              <button
+                class="filter-pill"
+                aria-pressed="false"
+                data-size="small"
+                data-i18n="filter.size.small">Small</button
               >
-              <button class="filter-pill" data-size="medium" data-i18n="filter.size.medium"
-                >Medium</button
+              <button
+                class="filter-pill"
+                aria-pressed="false"
+                data-size="medium"
+                data-i18n="filter.size.medium">Medium</button
               >
-              <button class="filter-pill" data-size="large" data-i18n="filter.size.large"
-                >Large</button
+              <button
+                class="filter-pill"
+                aria-pressed="false"
+                data-size="large"
+                data-i18n="filter.size.large">Large</button
               >
             </div>
           </fieldset>
 
           <div class="grid grid-cols-2 gap-2">
-            <label class="text-xs font-bold text-text-secondary uppercase tracking-wider">
+            <label
+              for="weightFilter"
+              class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+            >
               <span data-i18n="spec.weight">Weight</span>
               <select
                 id="weightFilter"
+                name="weight"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
                 <option value="" data-i18n="filters.all">All</option>
@@ -205,10 +257,14 @@ const { manufacturers } = Astro.props;
                 <option value="heavy" data-i18n="filters.weight.heavy">Heavy</option>
               </select>
             </label>
-            <label class="text-xs font-bold text-text-secondary uppercase tracking-wider">
+            <label
+              for="batteryFilter"
+              class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+            >
               <span data-i18n="spec.batteryLife">Battery</span>
               <select
                 id="batteryFilter"
+                name="battery"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
                 <option value="" data-i18n="filters.all">All</option>
@@ -220,20 +276,28 @@ const { manufacturers } = Astro.props;
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <label class="text-xs font-bold text-text-secondary uppercase tracking-wider">
+            <label
+              for="ipRatingFilter"
+              class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+            >
               <span data-i18n="spec.ipRating">IP rating</span>
               <select
                 id="ipRatingFilter"
+                name="ipRating"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
                 <option value="" data-i18n="filters.all">All</option>
                 <option value="any" data-i18n="filters.ip.any">Any rating</option>
               </select>
             </label>
-            <label class="text-xs font-bold text-text-secondary uppercase tracking-wider">
+            <label
+              for="videoFilter"
+              class="text-xs font-bold text-text-secondary uppercase tracking-wider"
+            >
               <span data-i18n="spec.video">Video</span>
               <select
                 id="videoFilter"
+                name="video"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
                 <option value="" data-i18n="filters.all">All</option>
@@ -252,4 +316,4 @@ const { manufacturers } = Astro.props;
       </div>
     </div>
   </div>
-</section>
+</search>

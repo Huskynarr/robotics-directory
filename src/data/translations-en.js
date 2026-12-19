@@ -221,6 +221,9 @@ const base = {
 // Directory labels, applied to every language as the English fallback.
 export const directoryLabels = {
   'market.title': 'Wheeled and dual-arm robots',
+  'filters.sort': 'Sort by',
+  'filters.useCase': 'Use case',
+  'filters.remove': 'Remove filter',
   'filters.form': 'Robot design',
   'filters.form.wheeled': 'Wheeled humanoids',
   'filters.form.stationary': 'Stationary humanoids and dual arms',

@@ -4892,6 +4892,9 @@ export const translations = {
 for (const table of Object.values(translations)) Object.assign(table, directoryLabels);
 Object.assign(translations.de, {
   'market.title': 'Humanoide auf Rädern und Zweiarmroboter',
+  'filters.sort': 'Sortieren nach',
+  'filters.useCase': 'Einsatzbereich',
+  'filters.remove': 'Filter entfernen',
   'filters.form': 'Bauform',
   'filters.form.wheeled': 'Humanoide auf Rädern',
   'filters.form.stationary': 'Stationäre Humanoide und Zweiarmroboter',

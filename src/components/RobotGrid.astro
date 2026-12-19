@@ -9,9 +9,13 @@ interface Props {
 const { robots, total } = Astro.props;
 ---
 
-<section class="py-8 md:py-12" aria-label="Robot catalog" id="robotGrid">
+<section class="pt-2 pb-8 md:pt-4 md:pb-12" aria-label="Robot catalog" id="robotGrid">
   <div class="max-w-6xl mx-auto px-4">
-    <h2 class="sr-only">Robot catalog</h2>
+    <h2 class="mb-1 md:mb-3 min-h-5 text-sm font-semibold text-text-secondary">
+      <span id="catalogResultCount" role="status" aria-atomic="true"
+        >Robots ({total.toLocaleString('en')})</span
+      >
+    </h2>
     <div
       id="robotsGrid"
       data-total={total}

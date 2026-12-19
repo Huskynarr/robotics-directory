@@ -102,7 +102,6 @@ button:disabled {
 .form-control:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
-  outline: none;
 }
 .form-control:disabled {
   cursor: not-allowed;
@@ -143,8 +142,7 @@ button:disabled {
 }
 
 .dark .text-primary,
-.dark .robot-card .card-info .price,
-.dark .filter-chip {
+.dark .robot-card .card-info .price {
   color: #bfdbfe;
 }
 .dark :focus-visible {
@@ -219,6 +217,37 @@ button:disabled {
   left: 0;
 }
 
+/* Allow space for the sticky header when paging or tabbing back through filters. */
+#filtersSection,
+#filtersSection :is(button, input, select) {
+  scroll-margin-block-start: 4rem;
+}
+@media (min-width: 48rem) {
+  #filtersSection,
+  #filtersSection :is(button, input, select) {
+    scroll-margin-block-start: 7rem;
+  }
+}
+#filtersSection .form-control {
+  font-size: 1rem;
+  min-height: 3rem;
+}
+#filtersSection button {
+  min-height: 3rem;
+  min-width: 3rem;
+}
+#filtersSection :is(.category-pill, .usecase-pill):focus-visible {
+  outline-offset: -4px;
+}
+#filtersSection button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+#filtersSection button[aria-pressed='true']:focus-visible {
+  outline-offset: -4px;
+  outline-color: white;
+}
+
 /* Category pills */
 .category-pill {
   @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium
@@ -239,12 +268,11 @@ button:disabled {
 
 /* Use-case pills */
 .usecase-pill.active {
-  background: var(--uc-color);
+  background: var(--color-primary);
   color: white;
-  border-color: var(--uc-color);
+  border-color: var(--color-primary);
 }
 .usecase-pill:hover:not(.active) {
-  color: var(--uc-color);
   border-color: var(--uc-color);
 }
 
@@ -253,13 +281,14 @@ button:disabled {
   @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium;
   background: var(--color-primary-50);
   color: var(--color-primary-dark);
+  overflow-wrap: anywhere;
 }
 .dark .filter-chip {
   background: rgba(37, 99, 235, 0.2);
-  color: var(--color-primary-light);
+  color: #bfdbfe;
 }
-.filter-chip button {
-  @apply ml-0.5 hover:text-danger;
+.filter-chip span {
+  font-size: 1.125rem;
 }
 
 /* Price pill */

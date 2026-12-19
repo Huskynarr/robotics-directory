@@ -66,6 +66,22 @@ test.describe('Responsive design', () => {
     }
   });
 
+  test('the search input and filter buttons stay usable at narrow widths', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/?lang=de&form=stationary');
+    await expect(page.locator('[data-clear="form"]')).toContainText('Stationäre Humanoide');
+    await expect(page.locator('#searchInput')).toHaveCSS('font-size', '16px');
+    const smallTargets = await page
+      .locator('#filtersSection :is(button,input,select):visible')
+      .evaluateAll((controls) =>
+        controls
+          .filter((el) => el.offsetHeight < 48 || el.offsetWidth < 48)
+          .map((el) => el.outerHTML),
+      );
+    expect(smallTargets).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  });
+
   test('catalog work area stays readable on wide screens and does not overflow on mobile', async ({
     page,
   }) => {
