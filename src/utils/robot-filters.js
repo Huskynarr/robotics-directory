@@ -1,3 +1,15 @@
+import { ROBOT_FORMS } from '../data/robot-forms.js';
+import { getPriceValue } from './format.js';
+
+export function matchesPriceFilter(raw, filter) {
+  const price = getPriceValue(raw);
+  if (!Number.isFinite(price)) return filter === 'request';
+  if (filter === 'low') return price < 5000;
+  if (filter === 'medium') return price >= 5000 && price <= 50000;
+  if (filter === 'high') return price > 50000;
+  return filter !== 'request';
+}
+
 function firstNumber(value) {
   // The catalog uses English thousands separators alongside decimal commas.
   const text = String(value || '').replace(/\b[1-9]\d{0,2}(?:,\d{3})+\b/g, (n) =>
@@ -31,6 +43,10 @@ export function parseDurationHours(value) {
 
 export function applyAdvancedRobotFilters(robots, filters) {
   let result = robots;
+
+  if (Object.hasOwn(ROBOT_FORMS, filters.form)) {
+    result = result.filter(ROBOT_FORMS[filters.form]);
+  }
 
   if (filters.weight) {
     result = result.filter((robot) => {

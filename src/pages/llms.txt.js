@@ -31,6 +31,7 @@ export function buildLlmsTxt() {
 ## Main Pages
 
 - [Homepage](${SITE_URL}/): Searchable, filterable catalog of all robots.
+- [Wheeled and dual-arm robots](${SITE_URL}/market/2026-12/): December 2026 market updates, trials, commercial availability and primary sources.
 - [Robot Finder](${SITE_URL}/finder/): Guided recommendation by purpose, budget and specs.
 - [Brands & Companies](${SITE_URL}/brands/): Manufacturer profiles with their product lines, also listed A–Z at ${SITE_URL}/brands/letter/a/ through /brands/letter/z/.
 - [Video demos](${SITE_URL}/videos/): Robot videos grouped by category with links to the models shown.

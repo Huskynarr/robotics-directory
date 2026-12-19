@@ -28,12 +28,14 @@ test('finds highlight-only terminology with its full qualified context and a sou
   await expect(page).toHaveURL(new RegExp(`/robot/${light}/#product-highlights$`));
   await expect(page.locator('#product-highlights')).toBeVisible();
 });
-test('search and comparison load evidence once, with no request before either is used', async ({
+test('loads only highlight text for search and only relevant source groups for comparison', async ({
   page,
 }) => {
-  let requests = 0;
+  const requests = [];
   page.on('request', (r) => {
-    if (r.url().endsWith('/comparison-evidence.json')) requests++;
+    const path = new URL(r.url()).pathname;
+    if (/^\/(search-highlights\.json|comparison-evidence\.json|comparison\/)/.test(path))
+      requests.push(path);
   });
   await page.addInitScript(() => {
     localStorage.setItem('lang', 'en');
@@ -43,13 +45,14 @@ test('search and comparison load evidence once, with no request before either is
     );
   });
   await page.goto('/');
-  expect(requests).toBe(0);
+  expect(requests).toEqual([]);
   await page.locator('#searchInput').fill('AprilTag');
   await ready(page);
   await expect(card(page, mir)).toBeVisible();
+  expect(requests).toEqual(['/search-highlights.json']);
   await page.locator('#compareBarBtn').click();
   await expect(page.locator('[data-comparison-state="ready"]')).toBeVisible();
-  expect(requests).toBe(1);
+  expect(requests).toEqual(['/search-highlights.json', '/comparison/mo.json']);
 });
 test('supports full manufacturer/model names and accentless names without extra highlight labels', async ({
   page,
@@ -81,7 +84,7 @@ test('highlight matches obey category and advanced filters and disappear after r
 });
 test('a failed highlight search keeps name search usable and supports retry', async ({ page }) => {
   let requests = 0;
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/search-highlights.json', async (route) => {
     requests++;
     if (requests === 1) await route.fulfill({ status: 503, body: 'Unavailable' });
     else await route.continue();
@@ -104,11 +107,11 @@ test('late evidence uses the current query rather than restoring the initial sea
   const gate = new Promise((resolve) => {
     release = resolve;
   });
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/search-highlights.json', async (route) => {
     await gate;
     await route.continue();
   });
-  const request = page.waitForRequest('**/comparison-evidence.json');
+  const request = page.waitForRequest('**/search-highlights.json');
   await page.goto('/?q=ECIC');
   await request;
   await expect(page.locator('#robotsGrid')).toHaveAttribute('aria-busy', 'true');
@@ -125,16 +128,16 @@ test('clearing a query during loading leaves the unfiltered catalog intact', asy
   const gate = new Promise((resolve) => {
     release = resolve;
   });
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/search-highlights.json', async (route) => {
     await gate;
     await route.continue();
   });
-  const request = page.waitForRequest('**/comparison-evidence.json');
+  const request = page.waitForRequest('**/search-highlights.json');
   await page.goto('/?q=ECIC');
   await request;
   await page.locator('#searchInput').fill('');
   await expect(page).not.toHaveURL(/q=/);
-  const response = page.waitForResponse('**/comparison-evidence.json');
+  const response = page.waitForResponse('**/search-highlights.json');
   release();
   await response;
   await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(24);
@@ -155,10 +158,10 @@ test('browser history restores highlight searches and their context', async ({ p
   await expect(card(page, light).locator('[data-search-highlight]')).toContainText('ECIC');
 });
 test('escapes highlight markup in result cards', async ({ page }) => {
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/search-highlights.json', async (route) => {
     const response = await route.fetch();
     const body = await response.json();
-    body.products[light].highlights = ['specimenxss <img src=x onerror="window.searchPwned=true">'];
+    body[light] = ['specimenxss <img src=x onerror="window.searchPwned=true">'];
     await route.fulfill({ json: body });
   });
   await page.goto('/?q=specimenxss');
@@ -194,3 +197,26 @@ for (const mode of ['light', 'dark'])
       await page.evaluate(() => window.innerWidth),
     );
   });
+
+test('keeps the requested page while a highlight-only query is still loading', async ({ page }) => {
+  const { promise, resolve } = Promise.withResolvers();
+  await page.route('**/search-highlights.json', async (route) => {
+    await promise;
+    const highlights = Object.fromEntries(
+      products.slice(0, 25).map(({ robotId }) => [robotId, ['paginationfixture']]),
+    );
+    await route.fulfill({ json: highlights });
+  });
+  await page.goto('/?q=paginationfixture&page=2');
+  await expect(page.locator('#catalogStatus')).toBeHidden();
+  await expect(page.locator('#productSearchStatus')).toHaveAttribute(
+    'data-search-state',
+    'loading',
+  );
+  await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(0, { timeout: 15_000 });
+  resolve();
+  await ready(page);
+  await expect(page).toHaveURL(/page=2/);
+  await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(1);
+  await expect(page.locator('#pagination [aria-current]')).toHaveText('2');
+});

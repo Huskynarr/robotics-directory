@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyAdvancedRobotFilters,
+  matchesPriceFilter,
   parseDurationHours,
   parseWeightKg,
 } from '../../src/utils/robot-filters.js';
@@ -170,5 +171,22 @@ describe('recommended sort priority', () => {
     const genericUbt = { manufacturer: 'UBTECH', model: 'Other Model' };
 
     expect(getRecommendedRank(panda)).toBeLessThan(getRecommendedRank(genericUbt));
+  });
+});
+
+describe('price filter boundaries and qualified amounts', () => {
+  it.each([
+    ['1999 USD launch MSRP; May 20, 2026', 'low'],
+    ['USD 699 (manufacturer listing, 2026-12-03)', 'low'],
+    ['On request; expired March 28, 2025', 'request'],
+    ['Not disclosed; reviewed 2026', 'request'],
+    ['5,000 USD', 'medium'],
+    ['50,000 USD', 'medium'],
+    ['$50,001', 'high'],
+    ['7,999 USD upfront or 449 USD/month', 'medium'],
+  ])('puts %s in exactly the %s group', (raw, expected) => {
+    expect(
+      ['low', 'medium', 'high', 'request'].filter((filter) => matchesPriceFilter(raw, filter)),
+    ).toEqual([expected]);
   });
 });

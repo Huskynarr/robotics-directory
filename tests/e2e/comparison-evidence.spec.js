@@ -31,7 +31,7 @@ test('loads sources on demand and compares all highlights with deduplicated date
 }) => {
   let requests = 0;
   page.on('request', (request) => {
-    if (request.url().endsWith('/comparison-evidence.json')) requests++;
+    if (request.url().endsWith('/comparison/mo.json')) requests++;
   });
   await prepare(page, [mir600, mir1350]);
   expect(requests).toBe(0);
@@ -144,7 +144,7 @@ test('keeps specifications usable after a source-load failure and supports retry
   page,
 }) => {
   let requests = 0;
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/comparison/mo.json', async (route) => {
     requests++;
     if (requests === 1) await route.fulfill({ status: 503, body: 'Unavailable' });
     else await route.continue();
@@ -168,16 +168,16 @@ test('a late response cannot restore a cleared comparison', async ({ page }) => 
   const gate = new Promise((resolve) => {
     release = resolve;
   });
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/comparison/mo.json', async (route) => {
     await gate;
     await route.continue();
   });
   await prepare(page, [mir600, mir1350]);
-  const request = page.waitForRequest('**/comparison-evidence.json');
+  const request = page.waitForRequest('**/comparison/mo.json');
   await page.locator('#compareBarBtn').click();
   await request;
   await page.locator('#compareClear').click();
-  const response = page.waitForResponse('**/comparison-evidence.json');
+  const response = page.waitForResponse('**/comparison/mo.json');
   release();
   await response;
   await expect(page.locator('#compareModal')).toBeHidden();
@@ -190,12 +190,12 @@ test('switching language while sources load keeps the latest labels', async ({ p
   const gate = new Promise((resolve) => {
     release = resolve;
   });
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/comparison/mo.json', async (route) => {
     await gate;
     await route.continue();
   });
   await prepare(page, [mir600, mir1350]);
-  const request = page.waitForRequest('**/comparison-evidence.json');
+  const request = page.waitForRequest('**/comparison/mo.json');
   await page.locator('#compareBarBtn').click();
   await request;
   await page.evaluate(() => {
@@ -229,7 +229,7 @@ test('URL language overrides saved language in comparison labels and regulator s
 });
 
 test('escapes claim markup and excludes executable source URLs', async ({ page }) => {
-  await page.route('**/comparison-evidence.json', async (route) => {
+  await page.route('**/comparison/mo.json', async (route) => {
     const response = await route.fetch();
     const body = await response.json();
     body.products[mir600].highlights = ['<img src=x onerror="window.claimExecuted=true">'];

@@ -1,4 +1,6 @@
 ---
+import MarketNote from '../../components/MarketNote.astro';
+import { getMarketNote, marketPath } from '../../data/market.js';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import SpecsTable from '../../components/SpecsTable.astro';
@@ -43,6 +45,7 @@ export function getStaticPaths() {
 
 const { robot } = Astro.props;
 const insights = getProductInsights(robot.id);
+const market = getMarketNote(robot.id);
 const publisher = getReferencePublisher(robot.website);
 const brand = getBrandForManufacturer(robot.manufacturer);
 const { allRobots } = getAllRobots();
@@ -336,6 +339,26 @@ const quickSpecs = [
         </aside>
       </div>
 
+      {
+        market && (
+          <section
+            aria-labelledby="market-update"
+            class="rounded-2xl border border-border bg-surface p-6 mb-8"
+          >
+            <h2 class="font-heading text-xl font-semibold text-text-base mb-3" id="market-update">
+              Market review · December 2026
+            </h2>
+            <MarketNote entry={market} />
+            <a
+              class="inline-block mt-4 text-sm font-semibold text-primary underline"
+              href={marketPath}
+              data-i18n="market.title"
+            >
+              {t['market.title']}
+            </a>
+          </section>
+        )
+      }
       {
         insights && (
           <section

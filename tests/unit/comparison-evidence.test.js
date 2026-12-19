@@ -51,3 +51,36 @@ describe('public comparison provenance', () => {
     expect(Object.keys(JSON.parse(body)).sort()).toEqual(['products', 'specifications']);
   });
 });
+
+describe('compact discovery payloads', () => {
+  it('ships only the original reviewed statements for search', async () => {
+    const { GET } = await import('../../src/pages/search-highlights.json.js');
+    const highlights = await GET().json();
+    expect(highlights).toEqual(
+      Object.fromEntries(
+        Object.entries(getComparisonEvidence().products).map(([id, product]) => [
+          id,
+          product.highlights,
+        ]),
+      ),
+    );
+  });
+
+  it('covers the entire catalog and reproduces all public comparison data', async () => {
+    const { getStaticPaths, GET } = await import('../../src/pages/comparison/[prefix].json.js');
+    const { getAllRobots } = await import('../../src/data/robots.js');
+    const groups = getStaticPaths();
+    expect(new Set(groups.map(({ params }) => params.prefix))).toEqual(
+      new Set(getAllRobots().allRobots.map(({ id }) => id.slice(0, 2))),
+    );
+    const joined = { products: {}, specifications: {} };
+    for (const group of groups) {
+      const body = await GET(group).json();
+      for (const key of Object.keys(joined)) {
+        expect(Object.keys(body[key]).every((id) => id.startsWith(group.params.prefix))).toBe(true);
+        Object.assign(joined[key], body[key]);
+      }
+    }
+    expect(joined).toEqual(getComparisonEvidence());
+  });
+});

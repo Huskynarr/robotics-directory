@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import MarketNote from '../../components/MarketNote.astro';
+import { SITE_NAME, SITE_URL } from '../../config/site.js';
+import { marketEntries, marketDate, marketPath, formatMarketDate } from '../../data/market.js';
+import { ROBOT_FORMS } from '../../data/robot-forms.js';
+import { en } from '../../data/translations-en.js';
+import { getRobotDisplayName } from '../../utils/seo.js';
+import '../../styles/global.css';
+
+const canonical = new URL(marketPath, SITE_URL).href;
+const title = 'Wheeled humanoids and dual-arm robots';
+const description =
+  'Explore wheeled robots, fixed workstations and humanoid torsos. Compare factory trials, sales announcements and prototype demonstrations in December 2026.';
+const sections = [
+  {
+    id: 'updates',
+    name: 'Launches and deployments in 2026',
+    entries: marketEntries.filter((entry) => entry.reported),
+  },
+  {
+    id: 'platforms',
+    name: 'More platforms and configurations',
+    entries: marketEntries.filter((entry) => !entry.reported),
+  },
+];
+const models = marketEntries.flatMap((entry) => entry.robots);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: models.length,
+    itemListElement: models.map((robot, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: getRobotDisplayName(robot),
+      url: `${SITE_URL}/robot/${robot.id}/`,
+    })),
+  },
+};
+---
+
+<Base
+  title={`${title} | December 2026 | ${SITE_NAME}`}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main">
+    <div class="bg-surface border-b border-border">
+      <div class="mx-auto max-w-6xl px-4 py-10 md:py-14">
+        <p class="text-sm font-bold text-text-secondary mb-3">
+          Market review · <time datetime={marketDate}>{formatMarketDate(marketDate)}</time>
+        </p>
+        <h1 class="font-heading text-3xl font-bold md:text-4xl">{title}</h1>
+        <p class="mt-4 max-w-3xl text-text-secondary leading-relaxed">
+          Compare {marketEntries.length} models and families, from stationary assembly arms to wheeled
+          robots in factories and homes. Dates refer to announcements and reports. Check the status of
+          each platform before planning a purchase.
+        </p>
+        <nav class="mt-5 flex flex-wrap gap-2" aria-label="Filter the full catalog by design">
+          {
+            Object.keys(ROBOT_FORMS).map((key) => (
+              <a
+                href={`/?form=${key}`}
+                class="rounded-full border border-border px-3 py-2 text-sm font-semibold text-text-base hover:border-primary"
+                data-i18n={`filters.form.${key}`}
+              >
+                {en[`filters.form.${key}`]}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </div>
+    <div class="mx-auto max-w-6xl px-4 py-8 space-y-10">
+      {
+        sections.map((section) => (
+          <section aria-labelledby={section.id}>
+            <h2 class="font-heading text-xl font-bold mb-4" id={section.id}>
+              {section.name}
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              {section.entries.map((entry) => (
+                <article class="rounded-xl border border-border bg-surface p-5 min-w-0">
+                  <h3 class="font-heading text-lg font-bold mb-2 flex flex-wrap gap-x-4 gap-y-1">
+                    {entry.robots.map((robot) => (
+                      <a class="text-primary hover:underline" href={`/robot/${robot.id}/`}>
+                        {getRobotDisplayName(robot)}
+                      </a>
+                    ))}
+                  </h3>
+                  <MarketNote entry={entry} />
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+  <Footer />
+  <script>
+    import '../../scripts/i18n.js';
+    import '../../scripts/dark-mode.js';
+  </script>
+</Base>

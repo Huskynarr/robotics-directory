@@ -12,6 +12,7 @@ import { getAllRobots } from '../data/robots.js';
 import { CATEGORIES } from '../data/categories.js';
 import { SITE_URL, SITE_NAME } from '../config/site.js';
 import { compareRecommended, ROBOTS_PER_PAGE } from '../utils/catalog-sort.js';
+import { getRobotDisplayName } from '../utils/seo.js';
 import '../styles/global.css';
 
 const { allRobots, manufacturers } = getAllRobots();
@@ -34,7 +35,7 @@ const jsonLd = {
       '@type': 'ListItem',
       position: i + 1,
       url: `${SITE_URL}/robot/${robot.id}/`,
-      name: `${robot.manufacturer} ${robot.model}`,
+      name: getRobotDisplayName(robot),
     })),
   },
 };

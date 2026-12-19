@@ -59,9 +59,10 @@ describe('competitor data reaches the catalog', () => {
 
   it('imports primary-sourced models with usable evidence and a matching subcategory', () => {
     const { allRobots } = getAllRobots();
+    const byId = new Map(allRobots.map((robot) => [robot.id, robot]));
     for (const product of read('verified-products').products) {
       const id = createRobotId(product.row);
-      const robot = allRobots.find((entry) => entry.id === id);
+      const robot = byId.get(id);
       expect(robot, id).toBeDefined();
       expect(getProductInsights(id)?.highlights.length, id).toBeGreaterThan(0);
       expect(getProductInsights(id)?.sources.some(isPrimaryProductSource), id).toBe(true);

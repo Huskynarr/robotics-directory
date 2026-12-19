@@ -14,7 +14,11 @@ export function getRobotDisplayName(robot) {
   const manufacturer = (robot.manufacturer || '').trim();
   const model = (robot.model || '').trim();
   if (!manufacturer) return model;
-  if (model.toLowerCase().startsWith(`${manufacturer.toLowerCase()} `)) return model;
+  if (
+    model.toLowerCase() === manufacturer.toLowerCase() ||
+    model.toLowerCase().startsWith(`${manufacturer.toLowerCase()} `)
+  )
+    return model;
   return `${manufacturer} ${model}`.trim();
 }
 
@@ -51,7 +55,11 @@ export function buildRobotPageTitle(robot, categoryLabel) {
 /** Meta description for a robot page, kept within the snippet length. */
 export function buildRobotPageDescription(robot, categoryLabel) {
   const name = getRobotDisplayName(robot);
-  if (hasText(robot.description)) return truncateForSnippet(robot.description);
+  if (hasText(robot.description)) {
+    const snippet = truncateForSnippet(robot.description);
+    if (!name || snippet.toLowerCase().includes(name.toLowerCase())) return snippet;
+    return truncateForSnippet(`${name} – ${robot.description}`);
+  }
   return truncateForSnippet(
     `${name} ${categoryLabel.toLowerCase()} by ${robot.manufacturer}: price, weight, battery life and full specifications. Compare it with similar robots.`,
   );
@@ -74,6 +82,9 @@ export function getRobotImageUrl(image) {
 // is not its official site. Use the same distinction for links and JSON-LD.
 const publishers = new Map([
   ['thepaper.cn', 'The Paper'],
+  ['autonews.gasgoo.com', 'Gasgoo'],
+  ['m.cnfin.com', 'China Financial Information Network'],
+  ['tools.prnewswire.com', 'PR Newswire'],
   ['robotsguide.com', 'IEEE Robots Guide'],
   ['spectrum.ieee.org', 'IEEE Spectrum'],
   ['techcrunch.com', 'TechCrunch'],

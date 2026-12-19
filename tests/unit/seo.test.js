@@ -30,6 +30,7 @@ describe('robot page search metadata', () => {
   });
 
   it('does not repeat a maker name that the model already carries', () => {
+    expect(getRobotDisplayName({ manufacturer: 'AIMOGA', model: 'AiMOGA' })).toBe('AiMOGA');
     expect(getRobotDisplayName({ manufacturer: 'Figure', model: 'Figure 03' })).toBe('Figure 03');
     expect(getRobotDisplayName({ manufacturer: 'Unitree', model: 'G1' })).toBe('Unitree G1');
   });
@@ -76,6 +77,8 @@ describe('robot page search metadata', () => {
 
   it('gives every catalog robot a bounded title and description', () => {
     const { allRobots } = getAllRobots();
+    const snippets = allRobots.map((robot) => buildRobotPageDescription(robot, 'Robot'));
+    expect(new Set(snippets).size).toBe(allRobots.length);
     for (const robot of allRobots) {
       expect(buildRobotPageDescription(robot, 'Robot').length).toBeLessThanOrEqual(160);
       expect(buildRobotPageTitle(robot, 'Robot').length).toBeGreaterThan(0);

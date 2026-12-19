@@ -1,14 +1,5 @@
 import { CATEGORIES, USE_CASES } from './categories.js';
-
-/**
- * Parse a price string to a numeric value.
- * Returns NaN if not parseable.
- */
-function parsePrice(raw) {
-  if (!raw || typeof raw !== 'string') return NaN;
-  const m = raw.replace(/[,\s]/g, '').match(/[\d.]+/);
-  return m ? parseFloat(m[0]) : NaN;
-}
+import { getPriceValue } from '../utils/format.js';
 
 /**
  * Extract the first number from a string (e.g. "32 kg" -> 32).
@@ -80,8 +71,8 @@ export function matchesSubcategoryFilter(robot, filterDef) {
 
   // Price operators
   if (op === 'price-lt' || op === 'price-gt' || op === 'price-range') {
-    const price = parsePrice(rawValue);
-    if (isNaN(price)) return false;
+    const price = getPriceValue(rawValue);
+    if (!Number.isFinite(price)) return false;
     if (op === 'price-lt') return price < filterDef.value;
     if (op === 'price-gt') return price > filterDef.value;
     return price >= filterDef.min && price <= filterDef.max;
