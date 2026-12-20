@@ -1,5 +1,18 @@
 import { expect, test } from '@playwright/test';
 
+test('EUROTECH lists Taiwanese tooling and sources without inventing robot models', async ({
+  page,
+}) => {
+  await page.goto('/brands/eurotech-vacuum-technologies/');
+  await expect(page.locator('h1')).toContainText('EUROTECH Vacuum Technologies');
+  const focus = page.locator('section[aria-labelledby="company-focus"]');
+  await expect(focus).toContainText('Taiwan');
+  await expect(focus).toContainText('bellows suction cups');
+  await expect(focus.locator('a[href$="/suction-cups-handling-glass"]')).toBeVisible();
+  await expect(page.locator('main .robot-card')).toHaveCount(0);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+});
+
 test('software platforms remain distinct from robot bodies and source classifications', async ({
   page,
 }) => {

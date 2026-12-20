@@ -13,9 +13,10 @@ const text = (id) => getProductInsights(`orionstar-${id}`).highlights.join(' ');
 const legacy = () => all.find((r) => r.id === 'orion-star-lucki-zhaocaibao');
 
 describe('OrionStar current lineup and regional specification boundaries', () => {
-  it('adds five named robots without treating accessories or software as new models', () => {
-    expect(all.filter((r) => r.manufacturer === 'OrionStar')).toHaveLength(18);
+  it('includes X1 and the five service robots without treating accessories or software as new models', () => {
+    expect(all.filter((r) => r.manufacturer === 'OrionStar')).toHaveLength(19);
     for (const id of [
+      'x1',
       'greetingbot-ad',
       'cleanibot-s55-pro',
       'cleanibot-m1',
@@ -135,12 +136,12 @@ describe('OrionStar current lineup and regional specification boundaries', () =>
       expect(matchesSubcategoryFilter(robot(id), commercialCleaning.filter)).toBe(true);
     }
     const brand = getAllBrands().find((b) => b.id === 'orionstar-robotics');
-    expect(brand.robots).toHaveLength(19);
+    expect(brand.robots).toHaveLength(20);
     expect(getCompanyInsights(brand).primary.highlights.join(' ')).toContain(
       'regional/revision equivalence is not certified',
     );
     for (const r of [...all.filter((r) => r.manufacturer === 'OrionStar'), legacy()]) {
-      expect(r.releaseDate).toBe('');
+      expect(r.releaseDate).toBe(r.id === 'orionstar-x1' ? '2026' : '');
       expect(r.maxRuntime).toBe('');
       expect(r.price).toBe('Not disclosed');
     }
