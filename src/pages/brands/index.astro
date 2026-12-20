@@ -1,4 +1,6 @@
 ---
+import { atlas, sites } from '../../data/atlas.js';
+import { en } from '../../data/translations-en.js';
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -34,16 +36,50 @@ const description =
           <span aria-hidden="true" class="mx-2">/</span>
           <span aria-current="page">Brands</span>
         </nav>
-        <h1 class="font-heading text-3xl md:text-4xl font-bold">Robot Brands &amp; Companies</h1>
-        <p class="text-text-secondary mt-4 max-w-3xl">{description}</p>
+        <h1 class="font-heading text-3xl md:text-4xl font-bold" data-i18n="atlas.brandTitle">
+          {en['atlas.brandTitle']}
+        </h1>
+        <p class="text-text-secondary mt-4 max-w-3xl" data-i18n="atlas.brandIntro">
+          {en['atlas.brandIntro']}
+        </p>
         <p class="text-sm text-text-muted mt-3">
           {brands.length} brand profiles · {withModels} with catalog models
         </p>
-        <p class="text-sm text-text-secondary mt-4 max-w-3xl">
-          Directory sources document company listings only. Source categories reflect those
-          listings; they do not establish manufacturer verification or the availability of robot
-          models.
-        </p>
+        <div
+          class="bg-bg rounded-2xl border border-border p-4 mt-5 flex items-center flex-wrap gap-x-6 gap-y-2"
+        >
+          <a
+            data-keep-language
+            href="/countries/"
+            class="inline-flex items-center min-h-11 text-primary font-bold hover:underline gap-2"
+          >
+            <i class="fas fa-earth-europe" aria-hidden="true"></i><span data-i18n="atlas.title"
+              >{en['atlas.title']}</span
+            ><i class="fas fa-arrow-right" aria-hidden="true"></i></a
+          >
+          <span class="inline-flex gap-1 text-sm"
+            >{atlas.length}
+            <span data-i18n="atlas.countries">{en['atlas.countries']}</span> · {sites.length}
+            <span data-i18n="atlas.brands">{en['atlas.brands']}</span></span
+          >
+          <a
+            href="/countries/?region=DACH"
+            data-keep-language
+            class="inline-flex items-center min-h-11 underline font-semibold text-primary">DACH</a
+          >
+          {
+            atlas.slice(0, 3).map((c) => (
+              <a
+                data-keep-language
+                class="text-primary min-h-11 inline-flex items-center underline"
+                href={c.path}
+                data-i18n={'country.' + c.code}
+              >
+                {c.name}
+              </a>
+            ))
+          }
+        </div>
       </div>
     </section>
 
@@ -56,19 +92,25 @@ const description =
 
     <section class="max-w-7xl mx-auto px-4 py-8" aria-labelledby="brand-search-label">
       <div role="search" aria-label="Search brands" class="max-w-2xl mb-6">
-        <label id="brand-search-label" for="brand-search" class="block font-semibold mb-2">
+        <label
+          data-i18n="atlas.brandSearch"
+          id="brand-search-label"
+          for="brand-search"
+          class="block font-semibold mb-2"
+        >
           Search brands
         </label>
         <input
           id="brand-search"
           type="search"
           class="form-control w-full"
-          placeholder="Brand, alias, category, product theme or model"
+          data-i18n-placeholder="atlas.search"
+          placeholder={en['atlas.search']}
           aria-controls="brand-list"
           aria-describedby="brand-search-help"
           autocomplete="off"
         />
-        <p id="brand-search-help" class="text-sm text-text-muted mt-2">
+        <p id="brand-search-help" data-i18n="atlas.brandHelp" class="text-sm text-text-muted mt-2">
           Search also matches company focus and directory listing themes. Directory themes are
           unverified claims and can refer to products a company resells.
         </p>

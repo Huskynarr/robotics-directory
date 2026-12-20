@@ -10,8 +10,14 @@ import {
   formatSpec,
 } from '../utils/format.js';
 
-const MAX_COMPARE = 4;
-let compareIds = loadArrayFromLocalStorage('compareRobots');
+import { MAX_COMPARE, parseComparison, comparisonUrl } from '../utils/shared-comparison.js';
+const standalone = document.querySelector('[data-shared-models]');
+const incoming =
+  standalone &&
+  (standalone.dataset.sharedModels || new URLSearchParams(location.search).get('models'));
+let compareIds = standalone
+  ? parseComparison(incoming)
+  : loadArrayFromLocalStorage('compareRobots');
 let renderVersion = 0;
 
 function sourceLink(source, label) {
@@ -22,7 +28,7 @@ function sourceLink(source, label) {
 async function getCompareRobots() {
   if (compareIds.length === 0) return [];
   const robots = await loadAllRobots();
-  return robots.filter((r) => compareIds.includes(r.id));
+  return compareIds.map((id) => robots.find((r) => r.id === id)).filter(Boolean);
 }
 
 function addToCompare(robotId) {
@@ -115,11 +121,31 @@ async function renderCompareTable() {
   const robots = compareIds.length < 2 ? [] : await getCompareRobots();
   if (version !== renderVersion) return;
 
+  const sharedLink = document.getElementById('share-comparison');
+  if (sharedLink) {
+    sharedLink.hidden = robots.length < 2;
+    sharedLink.href = comparisonUrl(
+      robots.map((r) => r.id),
+      lang,
+    );
+  }
+  if (standalone && (robots.length < 2 || robots.length !== compareIds.length)) {
+    const key =
+      compareIds.length >= 2 && !window.__ROBOTS_DATA__?.length ? 'pair.failed' : 'pair.invalid';
+    container.textContent = t(key, en[key]);
+    return;
+  }
   if (robots.length < 2) {
     container.innerHTML = `<p class="text-text-muted text-center py-8">${t('compare.minimum', 'Add at least two robots to compare them.')}</p>`;
     return;
   }
 
+  if (standalone) {
+    document.getElementById('copy-comparison').hidden = false;
+    const name = robots.map((r) => r.manufacturer + ' ' + r.model).join(' vs. ');
+    if (!standalone.dataset.sharedModels)
+      document.getElementById('selection-name').textContent = name;
+  }
   const specs = [
     { key: 'manufacturer', labelKey: 'spec.manufacturer', fb: 'Manufacturer' },
     { key: 'releaseDate', labelKey: 'spec.releaseDate', fb: 'Release year' },
@@ -224,7 +250,7 @@ async function renderCompareTable() {
       })
       .join('');
 
-    const headers = `<th scope="col">${escapeHTML(t('compare.specification', 'Specification'))}</th>${robots.map((r) => `<th scope="col"><a class="text-primary hover:underline" href="/robot/${escapeHTML(r.id)}/">${escapeHTML(r.model)}</a></th>`).join('')}`;
+    const headers = `<th scope="col">${escapeHTML(t('compare.specification', 'Specification'))}</th>${robots.map((r) => `<th scope="col"><a class="text-primary hover:underline" href="/robot/${escapeHTML(r.id)}/${lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : ''}">${escapeHTML(r.model)}</a></th>`).join('')}`;
 
     let evidenceRows = '';
     if (evidence) {
@@ -284,6 +310,31 @@ function closeCompareModal() {
 }
 
 function init() {
+  if (standalone) {
+    if (incoming === null) return;
+    standalone.hidden = false;
+    const copy = document.getElementById('copy-comparison');
+    copy.addEventListener('click', async () => {
+      const status = document.getElementById('copy-status');
+      const lang = window.__I18N__?.currentLang?.() || 'en';
+      try {
+        await navigator.clipboard.writeText(location.href);
+        status.textContent =
+          window.__I18N__?.translations?.[lang]?.['pair.copied'] || en['pair.copied'];
+      } catch {
+        const input = document.createElement('input');
+        input.readOnly = true;
+        input.value = location.href;
+        input.className = 'form-control w-full';
+        input.setAttribute('aria-label', copy.textContent);
+        status.replaceChildren(input);
+        input.select();
+      }
+    });
+    document.addEventListener('languageChanged', renderCompareTable);
+    renderCompareTable();
+    return;
+  }
   window.__addToCompare = addToCompare;
   window.__removeFromCompare = removeFromCompare;
   document.addEventListener('click', (event) => {

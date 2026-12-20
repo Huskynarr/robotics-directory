@@ -1,3 +1,4 @@
+import { locationMatches } from '../data/countries.js';
 import { matchesSource, matchesProject, SOURCE_FILTERS, PROJECT_FILTERS } from './open-robots.js';
 import { ROBOT_FORMS } from '../data/robot-forms.js';
 import { getPriceValue } from './format.js';
@@ -49,6 +50,8 @@ export function applyAdvancedRobotFilters(robots, filters) {
     result = result.filter(ROBOT_FORMS[filters.form]);
   }
 
+  if (filters.country)
+    result = result.filter((r) => locationMatches(r.brandCountry, filters.country));
   if (SOURCE_FILTERS.includes(filters.source))
     result = result.filter((r) => matchesSource(r.openProject, filters.source));
   if (PROJECT_FILTERS.includes(filters.project))

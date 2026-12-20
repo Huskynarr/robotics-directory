@@ -31,11 +31,17 @@ const t = translations.en;
   <div class="absolute inset-0 bg-black/50" id="compareModalOverlay"></div>
   <div class="absolute inset-4 md:inset-8 rounded-2xl overflow-y-auto bg-surface">
     <div class="p-6">
-      <div class="flex items-center justify-between mb-6">
+      <div class="flex flex-wrap gap-2 items-center justify-between mb-6">
         <h2 class="font-heading text-xl font-semibold" data-i18n="compare.title">
           {t['compare.title']}
         </h2>
-        <div class="flex gap-2">
+        <div class="flex items-center flex-wrap gap-2">
+          <a
+            hidden
+            id="share-comparison"
+            class="text-primary underline text-sm font-semibold py-2"
+            data-i18n="pair.link">{t['pair.link']}</a
+          >
           <button
             id="compareClear"
             class="px-3 py-1.5 rounded-lg text-sm text-text-muted hover:text-danger transition-colors"

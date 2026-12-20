@@ -28,6 +28,26 @@ and [Tailwind CSS](https://tailwindcss.com/).
 - **28 UI languages** with client-side switching.
 - **Responsive** layout for all devices.
 
+## Manufacturer atlas and shared comparisons
+
+Visit `/countries/` for the map and searchable list. Filter it by region or
+link to a city with `/countries/?region=DACH&q=Munich`. The catalog accepts
+`?country=DE` or `?country=DACH` in combination with the other filters.
+Country pages list brands, dated company references and model examples.
+The catalog export includes the optional `brandLocation` field. It refers to
+a company site and makes no claim about where the robot is made or sold.
+
+Maintain one documented city per brand ID in `data/brand-locations.json`.
+Record the source URL and approximate city coordinates. Check that the point
+falls inside the corresponding regional map view. The artwork uses Natural
+Earth 1:110m land and international boundaries. Its projection maps longitude
+to `(longitude + 180) * 3` and latitude to `(90 - latitude) * 4`.
+See the [discovery review](reports/competitor-discovery-2026-12-20.md).
+
+Visit `/compare/` for curated pairs. Comparison links such as
+`/compare/?models=unitree-g1,unitree-h1&lang=de` preserve the order of two
+to four catalog IDs. They leave the visitor's stored model selection intact.
+
 ## Open robot projects
 
 Start at `/open-source-robots/` for reviewed designs and software. Browse

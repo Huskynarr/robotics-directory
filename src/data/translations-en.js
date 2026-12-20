@@ -1,3 +1,4 @@
+import { countries } from './countries.js';
 // English UI strings: the source language and the fallback for every other language.
 // A module of its own so the browser bundle ships English only and fetches the others
 // on demand (see src/pages/i18n/[lang].json.js).
@@ -220,6 +221,65 @@ const base = {
 
 // Directory labels, applied to every language as the English fallback.
 export const directoryLabels = {
+  ...Object.fromEntries(
+    Object.entries(countries).map(([code, names]) => [
+      'atlas.heading.' + code,
+      'Robot manufacturers in ' + names[0],
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(countries).map(([code, names]) => ['country.' + code, names[0]]),
+  ),
+  'atlas.title': 'Manufacturer atlas',
+  'atlas.filter': 'Manufacturer location',
+  'atlas.lead':
+    'Find robotics companies by location. Follow the links to compare their models, check the source or explore a country.',
+  'atlas.scope':
+    'We show one documented company site per selected brand. A site may be an office, headquarters or assembly facility. It does not establish where each model is made or sold.',
+  'atlas.location': 'Documented company site',
+  'atlas.source': 'Location source',
+  'atlas.countries': 'Countries',
+  'atlas.brands': 'Brands',
+  'atlas.models': 'Models',
+  'atlas.region': 'Filter by region',
+  'atlas.world': 'Worldwide',
+  'atlas.america': 'North America',
+  'atlas.europe': 'Europe',
+  'atlas.asia': 'Asia',
+  'atlas.DACH': 'DACH',
+  'atlas.query': 'Find a brand, model or city',
+  'atlas.hint': 'Try Munich, Unitree or Digit',
+  'atlas.empty': 'No matching locations. Try another region or search term.',
+  'atlas.reset': 'Reset filters',
+  'atlas.browse': 'Browse by country',
+  'atlas.catalog': 'Compare models in the catalog',
+  'atlas.map': 'Approximate city locations',
+  'atlas.group': 'Company profiles',
+  'atlas.explore': 'Explore other countries',
+  'atlas.focus': 'Browse by category',
+  'atlas.website': 'Check location',
+  'atlas.detail':
+    'Explore company profiles, documented locations and models in the catalog. Filter by category to compare specifications and sources.',
+  'atlas.search': 'Brand, model, city, country or topic',
+  'atlas.brandTitle': 'Robot Brands & Companies',
+  'atlas.brandSearch': 'Search brands',
+  'atlas.brandIntro':
+    'Browse robot brands, company profiles and catalog models. Search by name, location or product family.',
+  'atlas.brandHelp':
+    'Company topics may include third-party products. Locations cover the reviewed brands in the atlas.',
+  'pair.title': 'Compare robots side by side',
+  'pair.intro':
+    'Choose a pair below or select up to four models in the catalog. Each comparison has a link you can share.',
+  'pair.link': 'Share comparison',
+  'pair.copy': 'Copy link',
+  'pair.copied': 'Link copied',
+  'pair.invalid':
+    'This link needs two to four different catalog models. Choose a comparison below.',
+  'pair.browse': 'Choose models in the catalog',
+  'pair.selected': 'Selected models',
+  'pair.foot': 'These models are shown from the link. Your saved comparison stays unchanged.',
+  'pair.failed': 'Could not load the models. Reload the page to try again.',
+  'pair.review': 'Suggested comparisons',
   'filters.source': 'Open source',
   'filters.source.open': 'Open hardware or software',
   'filters.source.hardware': 'Open hardware',

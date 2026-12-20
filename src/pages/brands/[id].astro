@@ -7,6 +7,9 @@ import FavoritesDrawer from '../../components/FavoritesDrawer.astro';
 import CatalogData from '../../components/CatalogData.astro';
 import CompareBar from '../../components/CompareBar.astro';
 import { getAllBrands, isBrandIndexable } from '../../data/brands.js';
+import { locations, locationDate } from '../../data/brand-locations.js';
+import { countryPath, countries } from '../../data/countries.js';
+import { en } from '../../data/translations-en.js';
 import { getCompanyInsights } from '../../data/company-insights.js';
 import { getBrandLetter, getBrandLetterGroups } from '../../data/brand-letters.js';
 import { companyProductKindLabel } from '../../utils/company-product-mentions.js';
@@ -20,6 +23,7 @@ export function getStaticPaths() {
 
 const { brand } = Astro.props;
 const insights = getCompanyInsights(brand);
+const site = locations[brand.id];
 const letterGroup = getBrandLetterGroups().find(
   (group) => group.letter === getBrandLetter(brand.name),
 )!;
@@ -57,6 +61,18 @@ const jsonLd = [
     '@type': 'Organization',
     name: brand.name,
     url: pageUrl,
+    ...(site
+      ? {
+          location: {
+            '@type': 'Place',
+            address: {
+              '@type': 'PostalAddress',
+              addressCountry: site.country,
+              addressLocality: site.city,
+            },
+          },
+        }
+      : {}),
     ...(brand.aliases?.length ? { alternateName: brand.aliases } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(brandRobots.length
@@ -144,6 +160,29 @@ const jsonLd = [
               </a>
               <p class="text-xs text-text-muted mt-2">
                 Evidence and review dates appear under Company focus.
+              </p>
+            </div>
+          )
+        }
+        {
+          site && (
+            <div class="mb-5 p-4 bg-bg rounded-lg" data-company-site>
+              <h3 class="font-semibold text-sm mb-1" data-i18n="atlas.location">
+                {en['atlas.location']}
+              </h3>
+              <a
+                data-keep-language
+                href={countryPath(site.country)}
+                class="text-primary font-semibold hover:underline"
+              >
+                {site.city},{' '}
+                <span data-i18n={'country.' + site.country}>{countries[site.country][0]}</span>
+              </a>
+              <p class="mt-1 text-sm text-text-secondary">
+                <a href={site.source} class="underline" data-i18n="atlas.source">
+                  {en['atlas.source']}
+                </a>{' '}
+                · <time datetime={locationDate}>{locationDate}</time>
               </p>
             </div>
           )
