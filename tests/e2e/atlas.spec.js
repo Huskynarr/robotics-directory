@@ -50,7 +50,12 @@ test('brand search supports city names and manufacturer links', async ({ page })
   await page.goto('/brands/?q=Munich%20Agile');
   await expect(page.locator('#brand-list a[href="/brands/agile-robots/"]').first()).toBeVisible();
   await page.goto('/robot/unitree-g1/');
-  await expect(page.locator('main a[href="/countries/china/"]').first()).toBeVisible();
+  const country = page
+    .getByRole('region', { name: 'G1', exact: true })
+    .getByRole('link', { name: 'China' });
+  await expect(country).toHaveAttribute('href', '/countries/china/');
+  await country.click();
+  await expect(page.locator('h1')).toHaveText('Robot manufacturers in China');
 });
 test('a shared comparison keeps order and language and preserves the visitor’s own selection', async ({
   page,
