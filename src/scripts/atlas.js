@@ -43,6 +43,7 @@ function filter() {
         totals.models += Number(row.dataset.count);
       }
     }
+    totals.brands += count;
     card.hidden = !count;
     if (count) totals.countries++;
   }

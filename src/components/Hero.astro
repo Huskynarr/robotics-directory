@@ -71,6 +71,15 @@ const categoryHighlights = CATEGORIES.slice(0, 4).map((category) => ({
             >{t['open.title']}</span
           >
         </a>
+        <a
+          data-keep-language
+          href="/countries/"
+          class="inline-flex items-center gap-2 min-h-12 font-semibold text-sm text-white hover:underline"
+        >
+          <i class="fas fa-earth-europe" aria-hidden="true"></i><span data-i18n="atlas.title"
+            >{t['atlas.title']}</span
+          >
+        </a>
         <dl id="heroStats" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white">
           {
             stats.map((stat) => (

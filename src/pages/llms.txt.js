@@ -1,3 +1,4 @@
+import { pairs } from '../data/comparison-pairs.js';
 import { atlas } from '../data/atlas.js';
 import { openTopics } from '../data/open-topics.js';
 import { getAllRobots } from '../data/robots.js';
@@ -38,8 +39,11 @@ export function buildLlmsTxt() {
 - [Brands & Companies](${SITE_URL}/brands/): Manufacturer profiles with their product lines, also listed A–Z at ${SITE_URL}/brands/letter/a/ through /brands/letter/z/.
 - [Video demos](${SITE_URL}/videos/): Robot videos grouped by category with links to the models shown.
 - [Directory Statistics](${SITE_URL}/stats/): Category, price and manufacturer statistics.
-
 - [Shareable comparisons](${SITE_URL}/compare/): Compare two to four robots by model ID.
+
+## Model comparisons
+
+${pairs.map(({ name, path }) => `- [${name}](${SITE_URL}${path})`).join('\n')}
 
 ## Manufacturer locations
 

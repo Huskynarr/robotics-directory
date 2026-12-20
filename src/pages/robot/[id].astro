@@ -14,6 +14,7 @@ import CatalogData from '../../components/CatalogData.astro';
 import { getAllRobots } from '../../data/robots.js';
 import { getProductInsights } from '../../data/product-insights.js';
 import { productSourceLabel } from '../../utils/product-evidence.js';
+import { pairs } from '../../data/comparison-pairs.js';
 import { locations } from '../../data/brand-locations.js';
 import { countryPath, countries } from '../../data/countries.js';
 import { getBrandForManufacturer } from '../../data/brands.js';
@@ -52,6 +53,7 @@ const market = getMarketNote(robot.id);
 const publisher = getReferencePublisher(robot.website);
 const brand = getBrandForManufacturer(robot.manufacturer);
 const site = locations[brand.id];
+const pair = pairs.find((p) => p.ids.includes(robot.id));
 const { allRobots } = getAllRobots();
 const t = translations.en;
 // Only robots with curated translations opt into the client-side description swap.
@@ -558,6 +560,18 @@ const quickSpecs = [
         )
       }
 
+      {
+        pair && (
+          <a
+            class="flex flex-wrap gap-2 items-center rounded-xl bg-surface border border-border p-4 mb-8 text-primary hover:underline font-semibold"
+            data-keep-language
+            href={pair.path}
+          >
+            <i class="fas fa-scale-balanced" aria-hidden="true" />
+            {pair.name} <i class="fas fa-arrow-right ml-auto" aria-hidden="true" />
+          </a>
+        )
+      }
       <!-- Related robots -->
       {
         related.length > 0 && (
