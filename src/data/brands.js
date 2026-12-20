@@ -1,3 +1,4 @@
+import { locations, locationTerms } from './brand-locations.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -221,6 +222,7 @@ export function getBrandSearchText(brand) {
   return normalizeBrandSearch(
     [
       brand.name,
+      locationTerms(locations[brand.id]),
       ...brand.aliases,
       ...brand.catalogManufacturers,
       ...categories,

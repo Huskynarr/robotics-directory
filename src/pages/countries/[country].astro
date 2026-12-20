@@ -1,0 +1,233 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import FavoritesDrawer from '../../components/FavoritesDrawer.astro';
+import CatalogData from '../../components/CatalogData.astro';
+import CompareBar from '../../components/CompareBar.astro';
+import { SITE_URL, SITE_NAME } from '../../config/site.js';
+import { atlas } from '../../data/atlas.js';
+import { locationDate } from '../../data/brand-locations.js';
+import { en } from '../../data/translations-en.js';
+import { CATEGORY_LABELS } from '../../data/categories.js';
+import { resolveImagePath } from '../../utils/format.js';
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return atlas.map((entry) => ({
+    params: { country: entry.path.split('/')[2] },
+    props: { entry },
+  }));
+}
+const { code, name, path, members, categories, robots } = Astro.props.entry;
+const canonical = SITE_URL + path;
+const title = 'Robot manufacturers in ' + name;
+const description =
+  'Explore ' +
+  members
+    .map((s) => s.brand.name)
+    .slice(0, 3)
+    .join(', ') +
+  ' and browse ' +
+  robots.length +
+  ' catalog models linked to documented company locations in ' +
+  name +
+  '.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  url: canonical,
+  name: title,
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: members.length,
+    itemListElement: members.map(({ brand }, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: brand.name,
+      url: SITE_URL + '/brands/' + brand.id + '/',
+    })),
+  },
+};
+const catalog = '/?country=' + code;
+---
+
+<Base
+  title={title + ' | ' + SITE_NAME}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main" class="max-w-6xl mx-auto px-4 w-full py-8">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap gap-2 text-sm">
+        <li>
+          <a
+            data-keep-language
+            href="/countries/"
+            class="text-primary underline"
+            data-i18n="atlas.title">{en['atlas.title']}</a>
+        </li><li aria-hidden="true">/</li><li aria-current="page" data-i18n={'country.' + code}>
+          {name}
+        </li>
+      </ol>
+    </nav>
+    <div class="my-6 rounded-2xl bg-[#102747] p-6 md:p-9 text-white">
+      <h1 class="text-3xl md:text-5xl font-heading font-bold" data-i18n={'atlas.heading.' + code}>
+        {title}
+      </h1>
+      <p class="text-teal-200 font-semibold flex gap-1 mt-4 flex-wrap">
+        {members.length}
+        <span data-i18n="atlas.brands">{en['atlas.brands']}</span> · {robots.length}
+        <span data-i18n="atlas.models">{en['atlas.models']}</span>
+      </p>
+      <p class="mt-4 leading-relaxed max-w-2xl text-slate-100" data-i18n="atlas.detail">
+        {en['atlas.detail']}
+      </p>
+      <a
+        data-keep-language
+        class="inline-flex items-center bg-white font-semibold text-primary-dark rounded-xl px-5 min-h-12 mt-5 hover:underline"
+        href={catalog}
+        data-i18n="atlas.catalog">{en['atlas.catalog']}</a
+      >
+    </div>
+    <h2 class="font-heading text-xl font-bold mb-3" data-i18n="atlas.focus">{en['atlas.focus']}</h2>
+    <div class="flex flex-wrap gap-2">
+      {
+        categories.map((cat) => (
+          <a
+            data-keep-language
+            class="inline-flex items-center text-sm text-primary hover:underline font-semibold gap-2 rounded-full bg-surface border border-border px-4 min-h-11"
+            href={catalog + '&category=' + cat}
+          >
+            <>
+              <span data-i18n={'nav.' + cat}>{CATEGORY_LABELS[cat]}</span>
+              <span class="text-text-secondary">
+                {robots.filter((r) => r.category === cat).length}
+              </span>
+            </>
+          </a>
+        ))
+      }
+    </div>
+    <h2 class="font-heading text-2xl font-bold mt-8 mb-2" data-i18n="atlas.group">
+      {en['atlas.group']}
+    </h2>
+    <p class="text-sm text-text-secondary leading-relaxed mb-5 max-w-3xl" data-i18n="atlas.scope">
+      {en['atlas.scope']}
+    </p>
+    <ul role="list" class="grid md:grid-cols-2 gap-4">
+      {
+        members.map(({ brand, city, source, sample }, i) => (
+          <li
+            class="p-5 min-w-0 border border-border bg-surface rounded-2xl flex flex-col"
+            data-company-site
+          >
+            <div class="flex items-start gap-4 justify-between flex-wrap">
+              <h3 class="font-heading font-bold text-xl">
+                <a
+                  class="hover:underline text-primary"
+                  data-keep-language
+                  href={'/brands/' + brand.id + '/'}
+                >
+                  {brand.name}
+                </a>
+              </h3>
+              <span class="text-sm font-bold inline-flex gap-1">
+                {brand.modelCount} <span data-i18n="atlas.models">{en['atlas.models']}</span>
+              </span>
+            </div>
+            <p class="text-sm mt-2 mb-4 text-text-secondary flex flex-wrap gap-x-2 gap-y-1">
+              <span class="font-semibold">{city}</span> ·{' '}
+              <a class="text-primary underline" href={source} data-i18n="atlas.source">
+                {en['atlas.source']}
+              </a>{' '}
+              <time datetime={locationDate}>{locationDate}</time>
+            </p>
+            <div class="flex flex-wrap items-center mt-auto gap-3 bg-bg p-3 rounded-xl">
+              <a
+                href={'/robot/' + sample.id + '/'}
+                data-keep-language
+                class="flex items-center min-w-0 gap-3 flex-1 hover:underline font-semibold text-sm text-primary"
+              >
+                {sample.image && (
+                  <img
+                    class="w-16 h-16 object-contain p-1 bg-white rounded-lg"
+                    width="64"
+                    height="64"
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    src={resolveImagePath(sample.image)}
+                    alt=""
+                  />
+                )}
+                <span class="[overflow-wrap:anywhere]">{sample.model}</span>
+              </a>
+              <button
+                type="button"
+                class="atlas-compare border border-border rounded-xl min-h-11 px-3 text-sm font-bold"
+                data-compare-id={sample.id}
+                aria-pressed="false"
+              >
+                <span data-i18n="compare.label">{en['compare.label']}</span>{' '}
+                <span class="sr-only">{sample.model}</span>
+              </button>
+            </div>
+            {brand.modelCount > 1 && (
+              <div class="flex flex-wrap gap-x-4 mt-2">
+                {brand.robots
+                  .filter((r) => r.id !== sample.id)
+                  .slice(0, 3)
+                  .map((r) => (
+                    <a
+                      href={'/robot/' + r.id + '/'}
+                      data-keep-language
+                      class="inline-flex items-center min-h-8 text-primary text-sm hover:underline [overflow-wrap:anywhere]"
+                    >
+                      {r.model}
+                    </a>
+                  ))}
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    <h2 class="font-heading font-bold text-xl mt-8" data-i18n="atlas.explore">
+      {en['atlas.explore']}
+    </h2>
+    <div class="flex flex-wrap gap-x-5 mt-3">
+      {
+        atlas
+          .filter((c) => c.code !== code)
+          .map((c) => (
+            <a
+              data-keep-language
+              href={c.path}
+              class="min-h-10 inline-flex items-center text-primary text-sm underline"
+              data-i18n={'country.' + c.code}
+            >
+              {c.name}
+            </a>
+          ))
+      }
+    </div>
+  </main>
+  <CompareBar /><FavoritesDrawer /><Footer /><CatalogData />
+  <script>
+    import '../../scripts/i18n.js';
+    import '../../scripts/dark-mode.js';
+    import '../../scripts/favorites.js';
+    import '../../scripts/compare.js';
+  </script>
+</Base>
+<style>
+  .atlas-compare[aria-pressed='true'] {
+    background: #2046ae;
+    color: #fff;
+  }
+  .atlas-compare:disabled {
+    opacity: 0.6;
+  }
+</style>

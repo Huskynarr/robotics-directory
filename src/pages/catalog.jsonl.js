@@ -1,3 +1,5 @@
+import { locations, locationDate } from '../data/brand-locations.js';
+import { countryPath } from '../data/countries.js';
 import { exportProject } from '../data/open-robots.js';
 import { getMarketNote } from '../data/market.js';
 import { SITE_URL } from '../config/site.js';
@@ -11,8 +13,18 @@ import { extractYouTubeId } from '../utils/format.js';
 // belongs to the reviewed highlights, not necessarily every field of a CSV row.
 export function* catalogRecords() {
   const profiles = new Map();
+  const sites = new Map();
   for (const brand of getAllBrands()) {
     for (const name of brand.catalogManufacturers) {
+      const site = locations[brand.id];
+      if (site)
+        sites.set(name, {
+          country: site.country,
+          city: site.city,
+          source: site.source,
+          checkedAt: locationDate,
+          url: SITE_URL + countryPath(site.country),
+        });
       profiles.set(name, `${SITE_URL}/brands/${brand.id}/`);
     }
   }
@@ -43,6 +55,7 @@ export function* catalogRecords() {
       category,
       url: `${SITE_URL}/robot/${id}/`,
       brandUrl: profiles.get(manufacturer),
+      brandLocation: sites.get(manufacturer),
       website: website || undefined,
       referencePublisher: getReferencePublisher(website) || undefined,
       price: price || undefined,

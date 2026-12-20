@@ -1,3 +1,4 @@
+import { countries } from './countries.js';
 import { en, directoryLabels } from './translations-en.js';
 
 export const translations = {
@@ -4891,6 +4892,67 @@ export const translations = {
 
 for (const table of Object.values(translations)) Object.assign(table, directoryLabels);
 Object.assign(translations.de, {
+  ...Object.fromEntries(
+    Object.entries(countries).map(([code, names]) => [
+      'atlas.heading.' + code,
+      'Roboterhersteller · ' + names[1],
+    ]),
+  ),
+  ...Object.fromEntries(
+    Object.entries(countries).map(([code, names]) => ['country.' + code, names[1]]),
+  ),
+  'atlas.title': 'Herstelleratlas',
+  'atlas.filter': 'Herstellerstandort',
+  'atlas.lead':
+    'Finde Robotikfirmen nach Standort. Vergleiche ihre Modelle, prüfe die Quelle oder erkunde ein Land.',
+  'atlas.scope':
+    'Pro ausgewählter Marke zeigen wir einen belegten Standort. Das kann ein Büro, der Firmensitz oder eine Montagestätte sein. Wo ein einzelnes Modell gefertigt oder verkauft wird, bleibt davon unabhängig.',
+  'atlas.location': 'Belegter Firmenstandort',
+  'atlas.source': 'Standortquelle',
+  'atlas.countries': 'Länder',
+  'atlas.brands': 'Marken',
+  'atlas.models': 'Modelle',
+  'atlas.region': 'Nach Region filtern',
+  'atlas.world': 'Weltweit',
+  'atlas.america': 'Nordamerika',
+  'atlas.europe': 'Europa',
+  'atlas.asia': 'Asien',
+  'atlas.DACH': 'DACH',
+  'atlas.query': 'Marke, Modell oder Stadt suchen',
+  'atlas.hint': 'Zum Beispiel München, Unitree oder Digit',
+  'atlas.empty':
+    'Kein passender Standort. Versuche eine andere Region oder einen anderen Suchbegriff.',
+  'atlas.reset': 'Filter zurücksetzen',
+  'atlas.browse': 'Länder entdecken',
+  'atlas.catalog': 'Modelle im Katalog vergleichen',
+  'atlas.map': 'Ungefähre Stadtpositionen',
+  'atlas.group': 'Firmenprofile',
+  'atlas.explore': 'Weitere Länder entdecken',
+  'atlas.focus': 'Nach Kategorie entdecken',
+  'atlas.website': 'Standort prüfen',
+  'atlas.detail':
+    'Entdecke Firmenprofile, belegte Standorte und Modelle aus dem Katalog. Wähle eine Kategorie, um technische Daten und Quellen zu vergleichen.',
+  'atlas.search': 'Marke, Modell, Stadt, Land oder Thema',
+  'atlas.brandTitle': 'Robotermarken und Unternehmen',
+  'atlas.brandSearch': 'Marken suchen',
+  'atlas.brandIntro':
+    'Entdecke Robotermarken, Firmenprofile und Modelle. Suche nach Namen, Standort oder Produktfamilie.',
+  'atlas.brandHelp':
+    'Firmenthemen können Produkte anderer Anbieter enthalten. Standorte sind für die geprüften Marken im Atlas hinterlegt.',
+  'pair.title': 'Roboter direkt vergleichen',
+  'pair.intro':
+    'Wähle ein Paar oder stelle im Katalog bis zu vier Modelle zusammen. Jeder Vergleich hat einen Link zum Teilen.',
+  'pair.link': 'Vergleich teilen',
+  'pair.copy': 'Link kopieren',
+  'pair.copied': 'Link kopiert',
+  'pair.invalid':
+    'Dieser Link braucht zwei bis vier verschiedene Katalogmodelle. Wähle unten einen Vergleich aus.',
+  'pair.browse': 'Modelle im Katalog auswählen',
+  'pair.selected': 'Ausgewählte Modelle',
+  'pair.foot': 'Diese Modelle stammen aus dem Link. Dein gespeicherter Vergleich bleibt erhalten.',
+  'pair.failed':
+    'Die Modelle konnten nicht geladen werden. Lade die Seite für einen neuen Versuch neu.',
+  'pair.review': 'Vorgeschlagene Vergleiche',
   'filters.source': 'Open Source',
   'filters.source.open': 'Offene Hardware oder Software',
   'filters.source.hardware': 'Offene Hardware',

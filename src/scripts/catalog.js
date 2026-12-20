@@ -1,3 +1,4 @@
+import { countries } from '../data/countries.js';
 import { SOURCE_FILTERS, PROJECT_FILTERS, projectBadge } from '../utils/open-robots.js';
 import { ROBOT_FORMS } from '../data/robot-forms.js';
 import {
@@ -45,6 +46,7 @@ let currentSearch = '';
 let normalizedSearch = '';
 let currentSize = '';
 const emptyAdvancedFilters = {
+  country: '',
   source: '',
   project: '',
   form: '',
@@ -163,6 +165,8 @@ function restoreStateFromURL() {
   const page = parseInt(params.get('page'), 10);
   currentPage = page && page > 0 ? page : 1;
 
+  const country = params.get('country')?.toUpperCase();
+  advancedFilters.country = country === 'DACH' || Object.hasOwn(countries, country) ? country : '';
   const source = params.get('source');
   const project = params.get('project');
   advancedFilters.source = SOURCE_FILTERS.includes(source) ? source : '';
@@ -646,7 +650,9 @@ function renderCards() {
       const highlightMatch = searchMatch?.kind === 'highlight' ? searchMatch.highlight : null;
       const badge = projectBadge(robot.openProject);
       const detailLanguage =
-        robot.openProject && lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : '';
+        (robot.openProject || robot.brandCountry) && lang !== 'en'
+          ? '?lang=' + encodeURIComponent(lang)
+          : '';
       const detailFragment = highlightMatch ? '#product-highlights' : '';
 
       return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailLanguage}${detailFragment}" class="block no-underline">
@@ -781,6 +787,7 @@ function updateActiveChips() {
     chips.push({ label: sizeLabel, type: 'size' });
   }
   const advKeyMap = {
+    country: 'atlas.filter',
     source: 'filters.source',
     project: 'filters.project',
     form: 'filters.form',

@@ -1,4 +1,5 @@
 ---
+import { countries } from '../data/countries.js';
 import { translations } from '../data/translations.js';
 import { CATEGORIES, USE_CASES } from '../data/categories.js';
 import { SOURCE_FILTERS, PROJECT_FILTERS } from '../utils/open-robots.js';
@@ -174,7 +175,28 @@ const { manufacturers } = Astro.props;
             </div>
           </fieldset>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] items-end gap-4 mb-5">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] items-end gap-4 mb-5">
+          <label
+            for="countryFilter"
+            class="min-w-0 text-xs font-bold text-text-secondary uppercase tracking-wider"
+          >
+            <span data-i18n="atlas.filter">{t['atlas.filter']}</span>
+            <select
+              id="countryFilter"
+              name="country"
+              class="form-control form-select mt-2 w-full min-w-0 rounded-lg px-3 py-2.5"
+            >
+              <option value="" data-i18n="filters.all">{t['filters.all']}</option>
+              <option value="DACH">DACH (DE, AT, CH)</option>
+              {
+                Object.entries(countries).map(([code, [name]]) => (
+                  <option value={code} data-i18n={'country.' + code}>
+                    {name}
+                  </option>
+                ))
+              }
+            </select>
+          </label>
           {
             Object.entries({ source: SOURCE_FILTERS, project: PROJECT_FILTERS }).map(
               ([name, options]) => (
@@ -201,15 +223,23 @@ const { manufacturers } = Astro.props;
               ),
             )
           }
-          <a
-            class="inline-flex items-center gap-2 min-h-12 font-semibold text-sm text-primary hover:underline"
-            data-keep-language
-            href="/open-source-robots/"
-          >
-            <span data-i18n="open.title">{t['open.title']}</span><i
-              class="fas fa-arrow-right"
-              aria-hidden="true"></i>
-          </a>
+          <div class="flex flex-col items-start">
+            <a
+              data-keep-language
+              class="inline-flex items-center min-h-10 text-primary hover:underline font-semibold text-sm"
+              href="/countries/"
+              data-i18n="atlas.title">{t['atlas.title']}</a
+            >
+            <a
+              class="inline-flex items-center gap-2 min-h-10 font-semibold text-sm text-primary hover:underline"
+              data-keep-language
+              href="/open-source-robots/"
+            >
+              <span data-i18n="open.title">{t['open.title']}</span><i
+                class="fas fa-arrow-right"
+                aria-hidden="true"></i>
+            </a>
+          </div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <fieldset>

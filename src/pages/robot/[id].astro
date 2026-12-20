@@ -14,6 +14,8 @@ import CatalogData from '../../components/CatalogData.astro';
 import { getAllRobots } from '../../data/robots.js';
 import { getProductInsights } from '../../data/product-insights.js';
 import { productSourceLabel } from '../../utils/product-evidence.js';
+import { locations } from '../../data/brand-locations.js';
+import { countryPath, countries } from '../../data/countries.js';
 import { getBrandForManufacturer } from '../../data/brands.js';
 import {
   resolveImagePath,
@@ -49,6 +51,7 @@ const insights = getProductInsights(robot.id);
 const market = getMarketNote(robot.id);
 const publisher = getReferencePublisher(robot.website);
 const brand = getBrandForManufacturer(robot.manufacturer);
+const site = locations[brand.id];
 const { allRobots } = getAllRobots();
 const t = translations.en;
 // Only robots with curated translations opt into the client-side description swap.
@@ -184,9 +187,27 @@ const quickSpecs = [
               {robot.model}
             </h1>
             <p class="text-lg text-white/60">
-              <a href={`/brands/${brand.id}/`} class="hover:text-white hover:underline"
-                >{robot.manufacturer}</a
+              <a
+                data-keep-language
+                href={`/brands/${brand.id}/`}
+                class="hover:text-white hover:underline">{robot.manufacturer}</a
               >
+              {
+                site && (
+                  <a
+                    class="inline-flex items-center gap-1 text-sm text-white ml-3 underline"
+                    data-keep-language
+                    href={countryPath(site.country)}
+                  >
+                    <>
+                      <i class="fas fa-location-dot" aria-hidden="true" />
+                      <span data-i18n={'country.' + site.country}>
+                        {countries[site.country][0]}
+                      </span>
+                    </>
+                  </a>
+                )
+              }
             </p>
           </div>
         </div>
