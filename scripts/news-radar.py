@@ -54,7 +54,8 @@ MAKER_CUES: Final = re.compile(r"\b(meet|new|is here|all-new|next|introducing|wo
 NOT_PRODUCT: Final = re.compile(
     r"\b(funding|financing|series [a-f]\b|raises?|valuation|ipo|acquir\w*|acquisition|partnership|"
     r"partners? with|study|research\w*|scientists?|university|standard|policy|lawsuit|layoffs?|"
-    r"earnings|revenue|market size|forecast|webinar|podcast|award\w*|interview|opinion)\b|"
+    r"earnings|revenue|market size|forecast|webinar|podcast|etfs?|award\w*|interview|opinion)\b|"
+    r"聊天机器人|机器人产品标识码|机器人研发伦理指引|伦理指引规范智能机器人|人形机器人产业标准体系建设指南|"
     r"融资|估值|收购|合作|研究|论文|财报|政策|方案|行动|规划|蓝图|调查|赞助|大赛|比赛|就业|论坛|峰会",
     re.IGNORECASE,
 )
