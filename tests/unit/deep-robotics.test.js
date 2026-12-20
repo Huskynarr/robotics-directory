@@ -11,9 +11,10 @@ const field = (name, key) => getSpecificationReview(robot(name).id).fields[key];
 const highlights = (name) => getProductInsights(robot(name).id).highlights.join(' ');
 
 describe('DEEP Robotics platform, component and SDK boundaries', () => {
-  it('keeps all 17 catalog models and attaches the bounded company focus', () => {
+  it('includes LYNX P50 and attaches the bounded company focus', () => {
     const brand = getAllBrands().find((b) => b.id === 'deep-robotics');
-    expect(brand.modelCount).toBe(23);
+    expect(brand.modelCount).toBe(24);
+    expect(robot('lynx-p50').batteryLife).toContain('4 hours with 70 kg');
     expect(getCompanyInsights(brand).primary.name).toBe('Deep Robotics');
     expect(all.some((r) => r.manufacturer === 'DEEP Robotics' && r.model === 'M20_Piper')).toBe(
       false,

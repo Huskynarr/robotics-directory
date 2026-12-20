@@ -81,6 +81,15 @@ export function getRobotImageUrl(image) {
 // A reference article or syndicated announcement describes the product but
 // is not its official site. Use the same distinction for links and JSON-LD.
 const publishers = new Map([
+  ['ithome.com', 'IT Home'],
+  ['m.ithome.com', 'IT Home'],
+  ['cbgc.scol.com.cn', 'Sichuan Daily'],
+  ['gkzhan.com', 'Intelligent Manufacturing Network'],
+  ['zhineng518.com', 'Zhineng 518'],
+  ['hackster.io', 'Hackster.io'],
+  ['mk.co.kr', 'Maeil Business Newspaper'],
+  ['iicnet.cn', 'IICNet'],
+  ['bjnews.com.cn', 'The Beijing News'],
   ['thepaper.cn', 'The Paper'],
   ['autonews.gasgoo.com', 'Gasgoo'],
   ['m.cnfin.com', 'China Financial Information Network'],

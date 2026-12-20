@@ -21,6 +21,11 @@ describe('robot page search metadata', () => {
       'The Paper',
     );
     expect(getReferencePublisher('https://robotsguide.com/robots/kuri')).toBe('IEEE Robots Guide');
+    expect(getReferencePublisher('https://www.ithome.com/1/043/534.htm')).toBe('IT Home');
+    expect(getReferencePublisher('https://m.ithome.com/html/1036498.htm')).toBe('IT Home');
+    expect(
+      getReferencePublisher('https://www.ubtrobot.com/cn/humanoid/products/walker-s3/'),
+    ).toBeNull();
     expect(getReferencePublisher('https://techcrunch.com/2019/')).toBe('TechCrunch');
     expect(getReferencePublisher('https://www.prnewswire.com/news-releases/')).toBe('PR Newswire');
     expect(getReferencePublisher('https://ja.wikipedia.org/wiki/Robot')).toBe('Wikipedia');

@@ -45,6 +45,22 @@ class NewsRadarTests(unittest.TestCase):
         for url in ("ring", "funding", "old", "pasta"):
             self.assertNotIn(f"https://example.com/{url}", urls)
 
+    def test_filters_non_hardware_radar_stories_without_hiding_humanoid_launches(self) -> None:
+        def candidate(title: str) -> bool:
+            return RADAR.is_candidate(RADAR.Item("Feed", "news", title, "https://example.com", self.since))
+
+        for title in (
+            "复古AI聊天机器人ChatY2K亮相",
+            "《机器人产品标识码》国家标准正式发布",
+            "我国发布伦理指引规范智能机器人研发",
+            "九部门发布人形机器人产业标准体系建设指南",
+            "Fund launches humanoid robot ETFs",
+        ):
+            with self.subTest(title=title):
+                self.assertFalse(candidate(title))
+        self.assertTrue(candidate("优必选发布工业人形机器人 Walker S3"))
+        self.assertTrue(candidate("All3 unveils Mantis construction robot"))
+
     def test_reported_items_are_not_repeated(self) -> None:
         first = self.select()
         seen = {item.key for story in first for item in [story.lead, *story.also]}

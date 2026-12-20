@@ -147,6 +147,14 @@ describe('company themes preserve evidence scope', () => {
     expect(() => validateCompanyEvidence(duplicate)).toThrow();
   });
 
+  it('lists EUROTECH as a searchable tooling supplier without adding robot models', () => {
+    const brand = getAllBrands().find((brand) => brand.id === 'eurotech-vacuum-technologies');
+    expect(brand.robots).toEqual([]);
+    expect(brand.categories).toContain('Robot tooling');
+    expect(getCompanyInsights(brand).primary.role).toContain('Vacuum components');
+    expect(getBrandSearchText(brand)).toContain('bellows suction cups');
+  });
+
   it('separates financing clients from manufacturers and makes company focus searchable', () => {
     const brand = getAllBrands().find((brand) => brand.id === 'dealmaker');
     expect(getCompanyInsights(brand).primary.role).toContain('Capital-raising');
