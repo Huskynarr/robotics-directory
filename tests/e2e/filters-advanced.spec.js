@@ -98,12 +98,65 @@ test.describe('Advanced filters', () => {
     const count = await chips.count();
     expect(count).toBeGreaterThan(0);
     // Click the dismiss button on the chip
-    await chips.first().locator('[data-clear]').click();
+    await chips.first().click();
     await page.waitForTimeout(300);
     // Category filter should be cleared - all robots visible
     const cards = page.locator('#robotsGrid .robot-card');
     const totalCount = await cards.count();
     expect(totalCount).toBeGreaterThan(20); // more than humanoid-only count
+  });
+
+  test('announces filters and keeps keyboard focus when removing them', async ({ page }) => {
+    const search = page.getByRole('search', { name: 'Robot Catalog' });
+    const input = search.getByRole('searchbox');
+    await input.focus();
+    await page.keyboard.press('Tab');
+    await expect(search.getByRole('combobox', { name: 'Sort by' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    const toggle = search.locator('#advancedToggle');
+    await expect(toggle).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const low = search.locator('[data-price="low"]');
+    await low.press('Space');
+    await expect(low).toHaveAttribute('aria-pressed', 'true');
+    await expect(low).toBeFocused();
+    await expect(low).toHaveCSS('outline-style', 'solid');
+    await waitForCatalog(page);
+    const small = search.locator('[data-size="small"]');
+    await small.press('Enter');
+    await expect(small).toHaveAttribute('aria-pressed', 'true');
+    const clearPrice = search.getByRole('button', { name: 'Remove filter Under $5,000' });
+    const clearSize = search.getByRole('button', { name: 'Remove filter Small' });
+    await clearPrice.press('Enter');
+    await expect(clearSize).toBeFocused();
+    await expect(low).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Space');
+    await expect(toggle).toBeFocused();
+    await expect(small).toHaveAttribute('aria-pressed', 'false');
+    await page.goBack();
+    await expect(small).toHaveAttribute('aria-pressed', 'true');
+    await search.locator('#resetFilters').press('Enter');
+    await expect(small).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  test('keeps German result counts and filter names in sync with catalog history', async ({
+    page,
+  }) => {
+    await page.goto('/?lang=de&mfr=WIRobotics&form=wheeled');
+    const search = page.getByRole('search', { name: 'Roboter-Katalog' });
+    const count = page.locator('#robotGrid').getByRole('status');
+    await expect(count).toHaveText('Roboter (1)', { timeout: 15_000 });
+    await expect(
+      search.getByRole('button', { name: /Filter entfernen Bauform.*Humanoide auf Rädern/ }),
+    ).toBeVisible();
+    await search.getByRole('combobox', { name: 'Bauform' }).selectOption('torso');
+    await expect(count).toHaveText('Roboter (0)');
+    await page.goBack();
+    await expect(count).toHaveText('Roboter (1)');
+    await search.locator('#resetFilters').click();
+    const total = Number(await page.locator('#robotsGrid').getAttribute('data-total'));
+    await expect(count).toHaveText(`Roboter (${total.toLocaleString('de')})`);
   });
 
   test('no results message when search has no match', async ({ page }) => {

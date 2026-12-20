@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { projectSummary, projectTags } from './open-robots.js';
 import path from 'node:path';
 import { parseCSV } from '../utils/csv-parser.js';
 import { createRobotId } from '../utils/format.js';
@@ -43,6 +44,17 @@ function loadCategory(categoryId, filePath) {
           .map((t) => t.trim())
           .filter(Boolean)
       : [];
+    // The historical CSV flag includes marketing claims. Only reviewed
+    // licences contribute open-source tags to public pages and exports.
+    const project = projectSummary(robot.id);
+    if (project) robot.openProject = project;
+    robot.tagsArray = [
+      ...new Set([
+        ...robot.tagsArray.filter((tag) => tag !== 'open-source'),
+        ...projectTags(project),
+      ]),
+    ];
+    robot.tags = robot.tagsArray.join(';');
   });
   return robots;
 }

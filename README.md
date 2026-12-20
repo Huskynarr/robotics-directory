@@ -19,12 +19,34 @@ and [Tailwind CSS](https://tailwindcss.com/).
 - **Sourced product highlights** for reviewed additions, with primary-source links, source roles and check dates.
 - **Search & advanced filters** - by name, manufacturer, price, weight, battery
   life, use case and more, with shareable URL state.
+- **Open robot projects** with separate hardware and software licences, linked
+  design files, assembly instructions and parts estimates where documented.
 - **Detail pages** for every robot with specifications, image gallery and video.
 - **Compare** up to four robots side by side.
 - **Favorites** persisted in the browser.
 - **Dark mode** and a **share** function.
 - **28 UI languages** with client-side switching.
 - **Responsive** layout for all devices.
+
+## Open robot projects
+
+Start at `/open-source-robots/` for reviewed designs and software. Browse
+humanoids, arms, printable parts, DIY builds, ROS 2 support or LeRobot
+integrations, then select a model to see which files its licence covers.
+The catalog combines these filters with existing categories and body forms.
+For example, `/?source=both&project=build&form=torso` finds upper-body robots
+with assembly instructions and open licences for hardware and software.
+
+The comparison distinguishes assembled products, kits and self-builds.
+Parts estimates retain the project's currency and exclusions. A dash means
+that a route or cost has yet to be verified. The optional `openProject`
+field in the catalog export also covers inconclusive reviews. Consult its
+scope and licence fields before reusing a design.
+
+See the [review guide](data/open-robots/README.md) for evidence requirements
+and translation instructions. The deployment workflow refreshes GitHub push
+dates and archive status every Monday and during deployment. A failed lookup
+keeps the previous snapshot and its check date. Editors review licence changes.
 
 ## Catalog export and videos
 
@@ -71,6 +93,7 @@ pnpm dev          # http://localhost:4321
 | `pnpm test:unit`        | Run unit tests (Vitest)                                                        |
 | `pnpm test:e2e`         | Run end-to-end tests (Playwright)                                              |
 | `pnpm test`             | Run unit and E2E tests                                                         |
+| `pnpm sync:open-robots` | Refresh public repository activity for reviewed projects using `GH_TOKEN`      |
 | `pnpm research:refresh` | Refresh saved-source coverage, research queues and review exports without HTTP |
 
 ## Deployment

@@ -455,7 +455,7 @@ const jsonLd = [
             role="list"
           >
             {brand.robots.map((robot, index) => (
-              <RobotCard robot={robot} eager={index < 4} />
+              <RobotCard robot={robot} index={index} />
             ))}
           </div>
         ) : (

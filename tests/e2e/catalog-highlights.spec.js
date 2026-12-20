@@ -118,8 +118,11 @@ test('late evidence uses the current query rather than restoring the initial sea
   await expect(page.locator('#noResults')).toBeHidden();
   await page.locator('#searchInput').fill('Parrot ANAFI UKR');
   await expect(card(page, 'parrot-anafi-ukr')).toBeVisible();
+  const resultCount = page.locator('#robotGrid').getByRole('status');
+  await expect(resultCount).toBeEmpty();
   release();
   await ready(page);
+  await expect(resultCount).toHaveText('Robots (1)');
   await expect(page.locator('#robotsGrid .robot-card')).toHaveCount(1);
   await expect(card(page, light)).toHaveCount(0);
 });

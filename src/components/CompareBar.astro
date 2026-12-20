@@ -50,7 +50,14 @@ const t = translations.en;
           </button>
         </div>
       </div>
-      <div id="compareTableContainer" class="compare-table">
+      <div
+        id="compareTableContainer"
+        class="compare-table"
+        tabindex="0"
+        role="region"
+        aria-label={t['compare.title']}
+        data-i18n-aria="compare.title"
+      >
         <p class="text-text-muted text-center py-8" data-i18n="compare.minimum">
           {t['compare.minimum']}
         </p>

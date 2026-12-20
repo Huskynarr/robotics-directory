@@ -81,6 +81,23 @@ function applyTranslations(lang) {
     if (text) el.textContent = text;
   });
 
+  // Keep long notes out of the language bundle. Only load the
+  // translation for the model or parts estimate rendered on this page.
+  document.querySelectorAll('[data-project-de]').forEach((el) => {
+    el.dataset.projectEn ??= el.textContent;
+    el.lang = lang === 'de' ? 'de' : 'en';
+    el.textContent = lang === 'de' ? el.dataset.projectDe : el.dataset.projectEn;
+  });
+
+  // Keep the language of shared links through the project pages without
+  // changing a visitor's saved language preference.
+  document.querySelectorAll('a[data-keep-language]').forEach((link) => {
+    const url = new URL(link.href);
+    if (lang === 'en') url.searchParams.delete('lang');
+    else url.searchParams.set('lang', lang);
+    link.setAttribute('href', url.pathname + url.search + url.hash);
+  });
+
   document.documentElement.lang = lang;
 
   // Update page title (catalog page only - detected by data-catalog-page on body)

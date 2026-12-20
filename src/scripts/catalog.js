@@ -1,3 +1,4 @@
+import { SOURCE_FILTERS, PROJECT_FILTERS, projectBadge } from '../utils/open-robots.js';
 import { ROBOT_FORMS } from '../data/robot-forms.js';
 import {
   escapeHTML,
@@ -43,11 +44,20 @@ let currentSort = DEFAULT_SORT;
 let currentSearch = '';
 let normalizedSearch = '';
 let currentSize = '';
-const emptyAdvancedFilters = { form: '', weight: '', battery: '', ipRating: '', video: '' };
+const emptyAdvancedFilters = {
+  source: '',
+  project: '',
+  form: '',
+  weight: '',
+  battery: '',
+  ipRating: '',
+  video: '',
+};
 const advancedFilterIds = Object.keys(emptyAdvancedFilters).map((key) => key + 'Filter');
 let advancedFilters = { ...emptyAdvancedFilters };
 let currentLang = 'en';
 let searchTimeout = null;
+let activeChipsMarkup = '';
 let searchHighlights;
 let productSearchState = 'idle';
 let catalogSearchState = 'idle';
@@ -70,9 +80,9 @@ function startProductSearch() {
 
 function updateProductSearchStatus() {
   const state = catalogSearchState === 'loading' ? 'loading' : productSearchState;
-  document
-    .getElementById('robotsGrid')
-    ?.setAttribute('aria-busy', String(catalogLoading || (!!currentSearch && state === 'loading')));
+  const busy = catalogLoading || (!!currentSearch && state === 'loading');
+  document.getElementById('robotsGrid')?.setAttribute('aria-busy', String(busy));
+  if (busy) updateResultCount(null);
   const status = document.getElementById('productSearchStatus');
   if (!status) return;
   const visible = currentSearch && ['loading', 'error'].includes(state);
@@ -124,11 +134,9 @@ function serializeStateToURL(replace = false) {
   if (currentPrice) params.set('price', currentPrice);
   if (currentSize) params.set('size', currentSize);
 
-  if (advancedFilters.form) params.set('form', advancedFilters.form);
-  if (advancedFilters.weight) params.set('weight', advancedFilters.weight);
-  if (advancedFilters.battery) params.set('battery', advancedFilters.battery);
-  if (advancedFilters.ipRating) params.set('ipRating', advancedFilters.ipRating);
-  if (advancedFilters.video) params.set('video', advancedFilters.video);
+  for (const [key, value] of Object.entries(advancedFilters)) {
+    if (value) params.set(key, value);
+  }
 
   const qs = params.toString();
   const url = qs ? '?' + qs : window.location.pathname;
@@ -155,6 +163,10 @@ function restoreStateFromURL() {
   const page = parseInt(params.get('page'), 10);
   currentPage = page && page > 0 ? page : 1;
 
+  const source = params.get('source');
+  const project = params.get('project');
+  advancedFilters.source = SOURCE_FILTERS.includes(source) ? source : '';
+  advancedFilters.project = PROJECT_FILTERS.includes(project) ? project : '';
   const form = params.get('form');
   advancedFilters.form = Object.hasOwn(ROBOT_FORMS, form) ? form : '';
   advancedFilters.weight = params.get('weight') || '';
@@ -175,33 +187,6 @@ function syncDOMToState() {
   const sf = document.getElementById('sortFilter');
   if (sf) sf.value = currentSort;
 
-  document.querySelectorAll('button[data-category]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.category === currentCategory);
-  });
-
-  document.querySelectorAll('.mobile-nav-item').forEach((b) => {
-    b.classList.toggle('active', b.dataset.category === currentCategory);
-  });
-
-  document.querySelectorAll('[data-megatab]').forEach((tab) => {
-    tab.classList.toggle('active', tab.dataset.category === currentCategory);
-  });
-  // The "All" tab doesn't have data-megatab, so handle it via data-category
-  const allTab = document.querySelector('header .mega-tab[data-category="all"]');
-  if (allTab) allTab.classList.toggle('active', currentCategory === 'all');
-
-  document.querySelectorAll('[data-usecase]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.usecase === currentUseCase);
-  });
-
-  document.querySelectorAll('[data-price]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.price === currentPrice);
-  });
-
-  document.querySelectorAll('[data-size]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.size === currentSize);
-  });
-
   advancedFilterIds.forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -211,7 +196,11 @@ function syncDOMToState() {
   });
 
   const hasAdvanced =
-    currentPrice || currentSize || Object.values(advancedFilters).some((value) => value);
+    currentManufacturer ||
+    currentUseCase ||
+    currentPrice ||
+    currentSize ||
+    Object.values(advancedFilters).some(Boolean);
   if (hasAdvanced) {
     const advancedPanel = document.getElementById('advancedFilters');
     if (advancedPanel) advancedPanel.classList.remove('hidden');
@@ -278,16 +267,6 @@ function init() {
       currentSubcategory = null;
       currentUseCase = null;
       currentPage = 1;
-      document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
-
-      document.querySelectorAll('button[data-category]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.category === currentCategory);
-      });
-      document.querySelectorAll('.mobile-nav-item').forEach((b) => {
-        b.classList.toggle('active', b.dataset.category === currentCategory);
-      });
-      updateMegaTabActiveStates();
-
       applyFilters();
       serializeStateToURL();
 
@@ -305,18 +284,8 @@ function init() {
         currentUseCase = val;
         currentCategory = 'all';
         currentSubcategory = null;
-        document.querySelectorAll('button[data-category]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.category === 'all');
-        });
-        document.querySelectorAll('.mobile-nav-item').forEach((b) => {
-          b.classList.toggle('active', b.dataset.category === 'all');
-        });
-        updateMegaTabActiveStates();
       }
       currentPage = 1;
-      document
-        .querySelectorAll('[data-usecase]')
-        .forEach((b) => b.classList.toggle('active', b.dataset.usecase === currentUseCase));
       applyFilters();
       serializeStateToURL();
     });
@@ -327,9 +296,6 @@ function init() {
       const val = btn.dataset.price;
       currentPrice = currentPrice === val ? '' : val;
       currentPage = 1;
-      document
-        .querySelectorAll('[data-price]')
-        .forEach((b) => b.classList.toggle('active', b.dataset.price === currentPrice));
       applyFilters();
       serializeStateToURL();
     });
@@ -340,9 +306,6 @@ function init() {
       const val = btn.dataset.size;
       currentSize = currentSize === val ? '' : val;
       currentPage = 1;
-      document
-        .querySelectorAll('[data-size]')
-        .forEach((b) => b.classList.toggle('active', b.dataset.size === currentSize));
       applyFilters();
       serializeStateToURL();
     });
@@ -383,6 +346,7 @@ function init() {
     currentLang = e.detail.lang;
     updateHeroContext();
     if (allRobots) renderCards();
+    else if (isDefaultView()) updateResultCount(initialTotal);
     updateActiveChips();
     updateProductSearchStatus();
   });
@@ -393,16 +357,6 @@ function init() {
     currentSubcategory = subcategory;
     currentUseCase = null;
     currentPage = 1;
-    document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
-
-    document.querySelectorAll('button[data-category]').forEach((b) => {
-      b.classList.toggle('active', b.dataset.category === currentCategory);
-    });
-    document.querySelectorAll('.mobile-nav-item').forEach((b) => {
-      b.classList.toggle('active', b.dataset.category === currentCategory);
-    });
-    updateMegaTabActiveStates();
-
     applyFilters();
     serializeStateToURL();
 
@@ -417,13 +371,24 @@ function init() {
   });
 }
 
-function updateMegaTabActiveStates() {
-  document.querySelectorAll('[data-megatab]').forEach((tab) => {
-    tab.classList.toggle('active', tab.dataset.category === currentCategory);
-  });
-  // The "All" tab in header doesn't have data-megatab
-  const allTab = document.querySelector('header .mega-tab[data-category="all"]');
-  if (allTab) allTab.classList.toggle('active', currentCategory === 'all');
+function syncFilterButtons() {
+  const values = {
+    category: currentCategory,
+    usecase: currentUseCase,
+    price: currentPrice,
+    size: currentSize,
+  };
+  for (const [key, value] of Object.entries(values)) {
+    document.querySelectorAll(`button[data-${key}]`).forEach((button) => {
+      const active = button.dataset[key] === value;
+      button.classList.toggle('active', active);
+      // Header tabs expose selection, while filter buttons expose their pressed state.
+      const state = button.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-pressed';
+      if (button.hasAttribute(state) && button.getAttribute(state) !== String(active)) {
+        button.setAttribute(state, String(active));
+      }
+    });
+  }
 }
 
 function isDefaultView() {
@@ -473,8 +438,9 @@ function requestCatalog() {
 }
 
 function applyFilters() {
+  syncFilterButtons();
+  updateActiveChips();
   if (!allRobots) {
-    updateActiveChips();
     if (isDefaultView()) {
       showCatalogStatus(null);
       updateProductSearchStatus();
@@ -591,7 +557,6 @@ function applyFilters() {
   filteredRobots = robots;
   updateHeroContext();
   renderCards();
-  updateActiveChips();
 }
 
 function updateHeroContext() {
@@ -674,24 +639,27 @@ function renderCards() {
       const safeImg = escapeHTML(imgPath);
       const safePrice = escapeHTML(price);
       const safeCatLabel = escapeHTML(catLabel(robot.category));
-      const isLcpCandidate = start === 0 && index === 0;
-      const imageLoading = isLcpCandidate ? 'eager' : 'lazy';
-      const imagePriority = isLcpCandidate ? ' fetchpriority="high"' : '';
+      const imageLoading = index < 4 ? 'eager' : 'lazy';
+      const imagePriority = index === 0 ? ' fetchpriority="high"' : '';
       const searchMatch =
         currentSearch && matchRobotSearch(robot, normalizedSearch, searchHighlights?.[robot.id]);
       const highlightMatch = searchMatch?.kind === 'highlight' ? searchMatch.highlight : null;
+      const badge = projectBadge(robot.openProject);
+      const detailLanguage =
+        robot.openProject && lang !== 'en' ? '?lang=' + encodeURIComponent(lang) : '';
       const detailFragment = highlightMatch ? '#product-highlights' : '';
 
-      return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailFragment}" class="block no-underline">
+      return `<div class="robot-card" data-category="${safeCategory}" data-robot-id="${safeId}" role="listitem"><a href="/robot/${safeId}/${detailLanguage}${detailFragment}" class="block no-underline">
       <div class="card-image">
         <span class="category-badge">${safeCatLabel}</span>
-        ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" loading="${imageLoading}" />` : ''}
+        ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" width="400" height="300" loading="${imageLoading}" />` : ''}
         <img src="${safeImg}" alt="${safeModel} by ${safeManufacturer}" class="card-image-main" loading="${imageLoading}"${imagePriority} width="400" height="300" />
       </div>
       <div class="card-info">
         <h3>${safeModel}</h3>
         <p class="manufacturer">${safeManufacturer}</p>
         <p class="price">${safePrice}</p>
+        ${badge ? `<span class="project-badge" data-i18n="${badge}">${escapeHTML(tFn(badge, en[badge]))}</span>` : ''}
         ${highlightMatch ? `<p class="mt-2 text-xs text-text-secondary break-words" data-search-highlight><span class="font-semibold">${escapeHTML(tFn('search.highlightMatch', 'Match in product highlights'))}:</span> ${escapeHTML(highlightMatch)}</p>` : ''}
       </div>
     </a>
@@ -705,7 +673,23 @@ function renderCards() {
   document.dispatchEvent(new Event('robotCardsRendered'));
 }
 
+function updateResultCount(total) {
+  const count = document.getElementById('catalogResultCount');
+  if (!count) return;
+  const table = window.__I18N__?.translations?.[currentLang] || en;
+  const label =
+    total === null
+      ? ''
+      : `${table['hero.statRobots']} (${total.toLocaleString(document.documentElement.lang || 'en')})`;
+  if (count.textContent !== label) count.textContent = label;
+}
+
 function renderPagination(total) {
+  // Partial results may still change while the search indexes are loading.
+  if (document.getElementById('robotsGrid')?.getAttribute('aria-busy') !== 'true') {
+    updateResultCount(total);
+  }
+
   const el = document.getElementById('pagination');
   if (!el) return;
 
@@ -764,7 +748,7 @@ function updateActiveChips() {
   if (!container) return;
 
   const { translations: trObj } = window.__I18N__ || { translations: {} };
-  const tbl = (trObj && trObj[currentLang]) || {};
+  const tbl = trObj?.[currentLang] || en;
 
   const chips = [];
 
@@ -797,40 +781,53 @@ function updateActiveChips() {
     chips.push({ label: sizeLabel, type: 'size' });
   }
   const advKeyMap = {
+    source: 'filters.source',
+    project: 'filters.project',
     form: 'filters.form',
     weight: 'spec.weight',
     battery: 'spec.batteryLife',
     ipRating: 'spec.ipRating',
-    video: 'filters.video',
+    video: 'spec.video',
   };
   Object.entries(advancedFilters).forEach(([key, val]) => {
     if (val) {
       const keyLabel = tbl[advKeyMap[key] || key] || key;
-      const valLabel = tbl['filters.' + key + '.' + val] || val;
+      const valLabel =
+        document.getElementById(`${key}Filter`)?.selectedOptions[0]?.textContent || val;
       chips.push({ label: `${keyLabel}: ${valLabel}`, type: key });
     }
   });
 
-  container.innerHTML = chips
+  const markup = chips
     .map(
-      (c) =>
-        `<span class="filter-chip">${escapeHTML(c.label)} <button data-clear="${escapeHTML(c.type)}" aria-label="Remove filter">&times;</button></span>`,
+      ({ type, label }) =>
+        `<button type="button" class="filter-chip" data-clear="${escapeHTML(type)}" aria-label="${escapeHTML(tbl['filters.remove'] + ' ' + label)}">${escapeHTML(label)} <span aria-hidden="true">&times;</span></button>`,
     )
     .join('');
 
-  container.querySelectorAll('[data-clear]').forEach((btn) => {
+  if (activeChipsMarkup === markup) return;
+  const focused = document.activeElement;
+  const previousIndex = Array.from(container.children).indexOf(focused);
+  activeChipsMarkup = markup;
+  container.innerHTML = markup;
+  const buttons = Array.from(container.querySelectorAll('[data-clear]'));
+  if (previousIndex >= 0) {
+    const next =
+      buttons.find((button) => button.dataset.clear === focused.dataset.clear) ||
+      buttons[previousIndex] ||
+      buttons.at(-1) ||
+      document.getElementById('advancedToggle');
+    next?.focus();
+  }
+
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const type = btn.dataset.clear;
       if (type === 'usecase') {
         currentUseCase = null;
-        document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
       } else if (type === 'category') {
         currentCategory = 'all';
         currentSubcategory = null;
-        document.querySelectorAll('button[data-category]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.category === 'all');
-        });
-        updateMegaTabActiveStates();
       } else if (type === 'subcategory') {
         currentSubcategory = null;
       } else if (type === 'manufacturer') {
@@ -839,10 +836,8 @@ function updateActiveChips() {
         if (mf) mf.value = '';
       } else if (type === 'price') {
         currentPrice = '';
-        document.querySelectorAll('[data-price]').forEach((b) => b.classList.remove('active'));
       } else if (type === 'size') {
         currentSize = '';
-        document.querySelectorAll('[data-size]').forEach((b) => b.classList.remove('active'));
       } else if (advancedFilters[type] !== undefined) {
         advancedFilters[type] = '';
         const el = document.getElementById(`${type}Filter`);
@@ -867,27 +862,8 @@ function resetFilters() {
   advancedFilters = { ...emptyAdvancedFilters };
   currentPage = 1;
 
-  const searchInput = document.getElementById('searchInput');
-  if (searchInput) searchInput.value = '';
-
-  const mf = document.getElementById('manufacturerFilter');
-  if (mf) mf.value = '';
-
-  const sf = document.getElementById('sortFilter');
-  if (sf) sf.value = DEFAULT_SORT;
-
-  document.querySelectorAll('button[data-category]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.category === 'all');
-  });
-  document.querySelectorAll('[data-price]').forEach((b) => b.classList.remove('active'));
-  document.querySelectorAll('[data-size]').forEach((b) => b.classList.remove('active'));
-  document.querySelectorAll('[data-usecase]').forEach((b) => b.classList.remove('active'));
-  advancedFilterIds.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-
-  updateMegaTabActiveStates();
+  clearTimeout(searchTimeout);
+  syncDOMToState();
   applyFilters();
   serializeStateToURL();
 }

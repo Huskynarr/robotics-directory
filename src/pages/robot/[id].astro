@@ -1,4 +1,5 @@
 ---
+import OpenProject from '../../components/OpenProject.astro';
 import MarketNote from '../../components/MarketNote.astro';
 import { getMarketNote, marketPath } from '../../data/market.js';
 import Base from '../../layouts/Base.astro';
@@ -339,6 +340,7 @@ const quickSpecs = [
         </aside>
       </div>
 
+      {robot.openProject && <OpenProject robotId={robot.id} />}
       {
         market && (
           <section

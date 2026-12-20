@@ -1,3 +1,5 @@
+import { hardwareUse } from '../utils/open-robots.js';
+import { en } from '../data/translations-en.js';
 import { saveToLocalStorage, loadArrayFromLocalStorage } from './storage.js';
 import { loadProductEvidence } from '../utils/load-product-evidence.js';
 import {
@@ -166,6 +168,28 @@ async function renderCompareTable() {
     { key: 'terrain', labelKey: 'spec.terrain', fb: 'Terrain' },
   ];
 
+  const openLabel = (key) => t(key, en[key]);
+  const projectFields = [
+    ['modes', (p) => p.modes?.map((v) => openLabel('filters.project.' + v)).join(' · ')],
+    ['buildCost', (p) => (lang === 'de' && p.buildCostDe) || p.buildCost],
+    ['difficulty', (p) => p.difficulty && openLabel('open.' + p.difficulty)],
+    ['hardware', (p) => p.hardware],
+    ['software', (p) => p.software],
+    ['terms', (p) => openLabel('open.' + hardwareUse(p.hardware))],
+    ['languages', (p) => p.languages?.join(', ')],
+    ['support', (p) => p.support?.map((v) => openLabel('filters.project.' + v)).join(' · ')],
+  ];
+  const projectRows = projectFields
+    .map(([key, read]) => {
+      const values = robots.map((robot) => robot.openProject && read(robot.openProject));
+      if (!values.some(Boolean)) return '';
+      const cells = values.map(
+        (value) => `<td>${escapeHTML(value || openLabel('open.none'))}</td>`,
+      );
+      return `<tr data-project-field="${key}"><th scope="row">${escapeHTML(openLabel('open.' + key))}</th>${cells.join('')}</tr>`;
+    })
+    .join('');
+
   const renderTable = (evidence) => {
     const needsQualification = (field) =>
       field?.status === 'conflicting' || field?.status === 'roadmap';
@@ -228,7 +252,7 @@ async function renderCompareTable() {
       });
       evidenceRows = `<tr data-comparison-highlights><td>${escapeHTML(t('compare.highlights', 'Product highlights'))}</td>${highlights.map((value) => `<td>${value}</td>`).join('')}</tr><tr data-comparison-sources><td>${escapeHTML(t('compare.sources', 'Sources and review dates'))}</td>${sources.map((value) => `<td>${value}</td>`).join('')}</tr>`;
     }
-    return `<table><caption class="sr-only">${escapeHTML(t('compare.title', 'Compare Robots'))}</caption><thead><tr>${headers}</tr></thead><tbody>${rows}${evidenceRows}</tbody></table>`;
+    return `<table><caption class="sr-only">${escapeHTML(t('compare.title', 'Compare Robots'))}</caption><thead><tr>${headers}</tr></thead><tbody>${rows}${projectRows}${evidenceRows}</tbody></table>`;
   };
 
   container.innerHTML = `<p role="status" class="mb-4 text-sm text-text-muted" data-comparison-state="loading">${escapeHTML(t('compare.loadingSources', 'Loading product sources…'))}</p>${renderTable()}`;

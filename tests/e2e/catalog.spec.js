@@ -99,3 +99,23 @@ test('the first catalog page renders without downloading data and retries a fail
   await page.locator('#sortFilter').selectOption('recommended');
   await expect(cards.first()).toHaveAttribute('data-robot-id', firstModel);
 });
+
+test('the first row loads eagerly with a single priority image before and after filtering', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const checkImages = async () => {
+    const images = page.locator('#robotsGrid .card-image-main');
+    await expect(images.first()).toHaveAttribute('fetchpriority', 'high');
+    await expect(page.locator('#robotsGrid img[fetchpriority="high"]')).toHaveCount(1);
+    await expect(images.nth(3)).toHaveAttribute('loading', 'eager');
+    await expect(images.nth(4)).toHaveAttribute('loading', 'lazy');
+    await expect(page.locator('#robotsGrid img:not([width][height])')).toHaveCount(0);
+  };
+  await checkImages();
+  await page.locator('#sortFilter').selectOption('name');
+  await expect(page.locator('#robotsGrid')).toHaveAttribute('aria-busy', 'false', {
+    timeout: 15_000,
+  });
+  await checkImages();
+});

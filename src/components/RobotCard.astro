@@ -1,21 +1,29 @@
 ---
 import { resolveImagePath, formatPrice } from '../utils/format.js';
+import { projectBadge } from '../utils/open-robots.js';
 import { translations } from '../data/translations.js';
 
 interface Props {
-  robot: Record<string, string>;
-  eager?: boolean;
+  robot: Record<string, string> & { openProject?: object };
+  index: number;
 }
 
-const { robot, eager = false } = Astro.props;
+const { robot, index } = Astro.props;
+// The widest layout shows four cards in the first row. Only boost the first image.
+const eager = index < 4;
 const t = translations.en;
 const imagePath = resolveImagePath(robot.image);
 const formattedPrice = formatPrice(robot.price, 'en', (k, fb) => fb || k);
+const badge = projectBadge(robot.openProject);
 const detailUrl = `/robot/${robot.id}/`;
 ---
 
 <div class="robot-card" data-category={robot.category} data-robot-id={robot.id} role="listitem">
-  <a href={detailUrl} class="block no-underline">
+  <a
+    href={detailUrl}
+    data-keep-language={robot.openProject ? '' : undefined}
+    class="block no-underline"
+  >
     <div class="card-image">
       <span class="category-badge" data-i18n={`nav.${robot.category}`}
         >{t[`nav.${robot.category}`] || robot.category}</span
@@ -27,6 +35,8 @@ const detailUrl = `/robot/${robot.id}/`;
             alt=""
             class="card-image-backdrop"
             aria-hidden="true"
+            width="400"
+            height="300"
             loading={eager ? 'eager' : 'lazy'}
           />
         )
@@ -36,7 +46,7 @@ const detailUrl = `/robot/${robot.id}/`;
         alt={`${robot.model} by ${robot.manufacturer}`}
         class="card-image-main"
         loading={eager ? 'eager' : 'lazy'}
-        fetchpriority={eager ? 'high' : undefined}
+        fetchpriority={index === 0 ? 'high' : undefined}
         width="400"
         height="300"
       />
@@ -45,6 +55,13 @@ const detailUrl = `/robot/${robot.id}/`;
       <h3>{robot.model}</h3>
       <p class="manufacturer">{robot.manufacturer}</p>
       <p class="price" data-raw-price={robot.price}>{formattedPrice}</p>
+      {
+        badge && (
+          <span class="project-badge" data-i18n={badge}>
+            {t[badge]}
+          </span>
+        )
+      }
     </div>
   </a>
   <button class="favorite-btn" data-robot-id={robot.id} aria-label="Add to favorites" type="button">

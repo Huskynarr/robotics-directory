@@ -1,3 +1,4 @@
+import { matchesSource, matchesProject, SOURCE_FILTERS, PROJECT_FILTERS } from './open-robots.js';
 import { ROBOT_FORMS } from '../data/robot-forms.js';
 import { getPriceValue } from './format.js';
 
@@ -47,6 +48,11 @@ export function applyAdvancedRobotFilters(robots, filters) {
   if (Object.hasOwn(ROBOT_FORMS, filters.form)) {
     result = result.filter(ROBOT_FORMS[filters.form]);
   }
+
+  if (SOURCE_FILTERS.includes(filters.source))
+    result = result.filter((r) => matchesSource(r.openProject, filters.source));
+  if (PROJECT_FILTERS.includes(filters.project))
+    result = result.filter((r) => matchesProject(r.openProject, filters.project));
 
   if (filters.weight) {
     result = result.filter((robot) => {

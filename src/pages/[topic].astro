@@ -1,0 +1,322 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_NAME, SITE_URL } from '../config/site.js';
+import { openTopics } from '../data/open-topics.js';
+import { en } from '../data/translations-en.js';
+import { projectReviewDate } from '../data/open-robots.js';
+import { getRobotDisplayName } from '../utils/seo.js';
+import { resolveImagePath } from '../utils/format.js';
+import '../styles/global.css';
+
+export function getStaticPaths() {
+  return openTopics.map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
+}
+const { topic } = Astro.props;
+const { title, titleKey, description, introKey, path, featured, robots } = topic;
+const canonical = new URL(path, SITE_URL).href;
+const image = resolveImagePath(featured.image);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: robots.length,
+    itemListElement: robots.map((r, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: getRobotDisplayName(r),
+      url: `${SITE_URL}/robot/${r.id}/`,
+    })),
+  },
+};
+const formats = ['buy', 'kit', 'build'];
+const columns = [
+  'open.hardware',
+  'open.software',
+  ...formats.map((k) => 'filters.project.' + k),
+  'open.buildCost',
+];
+---
+
+<Base
+  title={title + ' | ' + SITE_NAME}
+  description={description}
+  canonical={canonical}
+  jsonLd={jsonLd}
+  ogImage={new URL(image, SITE_URL).href}
+>
+  <Header />
+  <main id="main">
+    <div class="project-intro">
+      <div
+        class="mx-auto max-w-6xl px-4 py-8 md:py-12 grid gap-7 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_22rem] items-center"
+      >
+        <div>
+          <div class="flex flex-wrap gap-3 items-center text-sm text-white">
+            <span
+              class="inline-flex gap-1 rounded-md bg-teal-100 text-teal-950 px-2.5 py-1 font-bold"
+              >{robots.length}
+              <span data-i18n="hero.statRobots">{en['hero.statRobots']}</span></span
+            >
+            <span class="inline-flex gap-1"
+              ><span data-i18n="open.checked">{en['open.checked']}</span>
+              <time datetime={projectReviewDate}>{projectReviewDate}</time></span
+            >
+          </div>
+          <h1
+            class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 text-white [overflow-wrap:anywhere]"
+            data-i18n={titleKey}
+          >
+            {title}
+          </h1>
+          <p
+            class="mt-4 max-w-xl text-white text-base md:text-lg leading-relaxed"
+            data-i18n={introKey}
+          >
+            {description}
+          </p>
+          <div class="mt-6 flex items-center flex-wrap gap-x-5 gap-y-3">
+            <a
+              data-keep-language
+              href={topic.catalog}
+              class="min-h-12 inline-flex items-center gap-2 font-bold bg-white text-primary-dark rounded-xl px-5 hover:underline"
+            >
+              <i class="fas fa-sliders" aria-hidden="true"></i><span data-i18n="open.catalog"
+                >{en['open.catalog']}</span
+              >
+            </a>
+            <a
+              href="#method"
+              class="inline-flex items-center min-h-12 underline text-white"
+              data-i18n="open.how">{en['open.how']}</a
+            >
+          </div>
+        </div>
+        <a
+          class="flex md:flex-col items-center gap-3 bg-white text-slate-950 font-semibold overflow-hidden rounded-2xl p-3 md:p-4 hover:underline"
+          data-keep-language
+          href={`/robot/${featured.id}/#open-project`}
+        >
+          <img
+            class="w-24 h-20 md:w-full md:h-48 object-contain"
+            src={image}
+            alt=""
+            width="360"
+            height="240"
+            fetchpriority="high"
+          />
+          <span class="flex-1 w-full text-sm flex justify-between items-center gap-3"
+            ><span>{featured.model} · {featured.manufacturer}</span><i
+              class="fas fa-arrow-right"
+              aria-hidden="true"></i></span
+          >
+        </a>
+      </div>
+    </div>
+    <div class="mx-auto max-w-6xl px-4 py-7">
+      <nav class="flex flex-wrap gap-2" aria-label={en['open.topics']} data-i18n-aria="open.topics">
+        {
+          openTopics.map((item) => (
+            <a
+              data-keep-language
+              href={item.path}
+              aria-current={item.slug === topic.slug ? 'page' : undefined}
+              class="topic-link min-h-12 px-4 inline-flex items-center rounded-full text-sm font-semibold border border-border hover:underline"
+              data-i18n={item.titleKey}
+            >
+              {item.title}
+            </a>
+          ))
+        }
+      </nav>
+      <section aria-labelledby="formats" class="mt-8">
+        <h2 class="font-heading text-2xl font-bold" id="formats" data-i18n="open.formats">
+          {en['open.formats']}
+        </h2>
+        <p class="text-text-secondary mt-2 max-w-3xl" data-i18n="open.formatsIntro">
+          {en['open.formatsIntro']}
+        </p>
+        <p class="text-text-secondary mt-2 text-sm" id="table-guide" data-i18n="open.legend">
+          {en['open.legend']}
+        </p>
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="formats"
+          aria-describedby="table-guide"
+          class="project-scroll mt-5 border border-border rounded-2xl overflow-auto"
+        >
+          <table class="w-full text-sm text-left">
+            <caption class="sr-only" data-i18n={titleKey}>{title}</caption>
+            <thead
+              ><tr>
+                <th scope="col" data-i18n="open.models">{en['open.models']}</th>
+                {
+                  columns.map((label) => (
+                    <th scope="col" data-i18n={label}>
+                      {en[label]}
+                    </th>
+                  ))
+                }
+              </tr></thead
+            >
+            <tbody>
+              {
+                robots.map((robot) => {
+                  const project = robot.openProject;
+                  return (
+                    <tr>
+                      <th scope="row">
+                        <a
+                          class="block text-primary hover:underline"
+                          data-keep-language
+                          href={`/robot/${robot.id}/#open-project`}
+                        >
+                          {robot.model}
+                          <span class="block text-xs text-text-secondary font-medium mt-1">
+                            {robot.manufacturer}
+                          </span>
+                        </a>
+                      </th>
+                      <td>{project.hardware || '—'}</td>
+                      <td>{project.software || '—'}</td>
+                      {formats.map((mode) => (
+                        <td class="text-center">
+                          {project.modes?.includes(mode) ? (
+                            <>
+                              <i aria-hidden="true" class="fas fa-circle-check text-primary" />
+                              <span class="sr-only" data-i18n="open.yes">
+                                {en['open.yes']}
+                              </span>
+                            </>
+                          ) : (
+                            '—'
+                          )}
+                        </td>
+                      ))}
+                      <td data-project-de={project.buildCostDe}>{project.buildCost || '—'}</td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section
+        id="method"
+        class="my-8 p-5 md:p-7 rounded-2xl bg-surface border border-border scroll-mt-32"
+      >
+        <h2 class="font-heading font-bold text-xl" data-i18n="open.how">{en['open.how']}</h2>
+        <p class="mt-2 text-text-secondary leading-relaxed max-w-4xl" data-i18n="open.criteria">
+          {en['open.criteria']}
+        </p>
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary font-semibold">
+          <a class="underline" href="https://oshwa.org/definition/"
+            >Open Source Hardware Association</a
+          >
+          <a
+            class="underline"
+            data-keep-language
+            href="/?source=hardware"
+            data-i18n="filters.source.hardware">{en['filters.source.hardware']}</a
+          >
+          <a
+            class="underline"
+            data-keep-language
+            href="/?source=software"
+            data-i18n="filters.source.software">{en['filters.source.software']}</a
+          >
+          <a
+            class="underline"
+            data-keep-language
+            href="/?source=restricted"
+            data-i18n="filters.source.restricted">{en['filters.source.restricted']}</a
+          >
+          <a
+            class="underline"
+            data-keep-language
+            href="/?source=unconfirmed"
+            data-i18n="filters.source.unconfirmed">{en['filters.source.unconfirmed']}</a
+          >
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/i18n.js';
+    import '../scripts/dark-mode.js';
+  </script>
+</Base>
+<style>
+  .project-intro {
+    background: linear-gradient(115deg, #101d39 5%, #152f60 55%, #105652);
+  }
+  .topic-link {
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+  }
+  .topic-link[aria-current] {
+    color: white;
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+  }
+  .project-scroll {
+    position: relative;
+    max-height: 72vh;
+    container-type: inline-size;
+    scroll-padding-inline-start: 13rem;
+    scroll-padding-block-start: 5rem;
+  }
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  th,
+  td {
+    padding: 0.85rem 1rem;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  th {
+    position: sticky;
+    z-index: 1;
+  }
+  thead th {
+    top: 0;
+    background: var(--color-bg);
+    z-index: 2;
+  }
+  tr > :first-child {
+    left: 0;
+    min-width: 13rem;
+    max-width: 13rem;
+    overflow-wrap: anywhere;
+    border-right: 1px solid var(--color-border);
+  }
+  thead th:first-child {
+    z-index: 3;
+  }
+  td:last-child {
+    min-width: 12rem;
+  }
+  tbody tr:is(:hover, :focus-within) > * {
+    background: var(--color-bg);
+  }
+  @container (width < 42rem) {
+    th,
+    td {
+      padding: 0.7rem;
+    }
+    tr > :first-child {
+      min-width: 8rem;
+      max-width: 8rem;
+    }
+  }
+</style>

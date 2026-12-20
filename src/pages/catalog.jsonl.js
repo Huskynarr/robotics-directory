@@ -1,3 +1,4 @@
+import { exportProject } from '../data/open-robots.js';
 import { getMarketNote } from '../data/market.js';
 import { SITE_URL } from '../config/site.js';
 import { getAllBrands } from '../data/brands.js';
@@ -29,6 +30,7 @@ export function* catalogRecords() {
       video,
       ...fields
     } = robot;
+    delete fields.openProject;
     delete fields.tags;
     delete fields.image;
     delete fields.gallery;
@@ -49,6 +51,7 @@ export function* catalogRecords() {
       tags: tagsArray,
       specs: Object.fromEntries(Object.entries(fields).filter(([, value]) => value)),
       videoUrl: videoId ? `https://www.youtube.com/watch?v=${videoId}` : undefined,
+      openProject: exportProject(id),
       marketNote: getMarketNote(id),
       highlights: evidence?.highlights,
       sources: evidence?.sources.map(({ url, type, checkedAt }) => ({ url, type, checkedAt })),
