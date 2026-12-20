@@ -72,6 +72,13 @@ for (const [category, subcategory, robotId, checkedAt] of [
       new Set(await cards.evaluateAll((items) => items.map((item) => item.dataset.category))),
     ).toEqual(new Set([category]));
     const link = page.locator(`#robotsGrid a[href="/robot/${robotId}/"]`).first();
+    // A growing subcategory can push an existing model onto a later results page.
+    const next = page.locator('#pagination button[aria-label="Next page"]:enabled');
+    while (!(await link.count()) && (await next.count())) {
+      const target = await next.getAttribute('data-page');
+      await next.click();
+      await expect(page.locator('#pagination [aria-current]')).toHaveText(target);
+    }
     await expect(link).toBeVisible();
     await link.click();
     await expect(page.getByRole('heading', { name: 'Product highlights' })).toBeVisible();

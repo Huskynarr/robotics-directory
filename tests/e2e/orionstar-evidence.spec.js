@@ -20,11 +20,13 @@ async function compare(page) {
   await expect(page.locator('[data-comparison-state="ready"]')).toBeVisible();
   return page.locator('#compareTableContainer');
 }
-test('brand lists twelve English model cards and the separately retained regional identity', async ({
-  page,
-}) => {
+test('brand lists X1 and keeps the separate regional identity', async ({ page }) => {
   await page.goto('/brands/orionstar-robotics/');
-  await expect(page.locator('main .robot-card')).toHaveCount(19);
+  await expect(page.locator('main .robot-card')).toHaveCount(20);
+  await expect(page.locator('main .robot-card[data-robot-id="orionstar-x1"]')).toBeVisible();
+  await expect(
+    page.locator('main .robot-card[data-robot-id="orion-star-lucki-zhaocaibao"]'),
+  ).toBeVisible();
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText(
     'regional/revision equivalence is not certified',
   );

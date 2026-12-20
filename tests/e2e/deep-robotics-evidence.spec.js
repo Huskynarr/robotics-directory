@@ -21,13 +21,11 @@ async function compare(page) {
   await expect(page.locator('[data-comparison-state="ready"]')).toBeVisible();
   return page.locator('#compareTableContainer');
 }
-test('company page keeps legacy models and all three newly evidenced configurations', async ({
-  page,
-}) => {
+test('company page keeps legacy models and includes LYNX P50', async ({ page }) => {
   await page.goto(brand, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('main .robot-card')).toHaveCount(23);
+  await expect(page.locator('main .robot-card')).toHaveCount(24);
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText('M20_Piper');
-  for (const id of ['lite3-venture', 'lite3-edu', 'dr02-standard'])
+  for (const id of ['lite3-venture', 'lite3-edu', 'dr02-standard', 'lynx-p50'])
     await expect(
       page.locator(`main .robot-card[data-robot-id="deep-robotics-${id}"]`),
     ).toBeVisible();
