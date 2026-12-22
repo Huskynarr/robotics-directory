@@ -1,6 +1,6 @@
-# News radar review, 20 to 21 December 2026
+# News radar review, 20 to 22 December 2026
 
-Checked 66 unique source markers in issues #68 and #69, including comments, and added the matching sweep of Chinese, US and European launches.
+Checked 76 unique source markers in issues #68, #69 and #70 (as of the morning of 22 December), including comments, and added the matching sweep of Chinese, US and European launches.
 
 | Issue | Marker | Decision | Robot or reason |
 | --- | --- | --- | --- |
@@ -70,3 +70,13 @@ Checked 66 unique source markers in issues #68 and #69, including comments, and 
 | #69 | 23df8199ede4c0ac | not-robot | Sensors or electrical components |
 | #69 | c2694dafa95e7238 | not-robot | Palletizing deployment software |
 | #69 | 1932877ed92aa0f2 | new | Yale Relay Counterbalanced Stacker |
+| #70 | 7a472a173156e16d | new | Zeroth WALL-E |
+| #70 | 7099107b6fef62bd | listed | X Square Robot XCOCOBOT, added on 22 December |
+| #70 | 1bb15b28319d43f7 | excluded | Beihang wheel-legged hexapod: no product name and the article could not be opened |
+| #70 | 93103b05793f15f1 | listed | XPENG Iron |
+| #70 | fb38430a8ee39c55 | not-robot | Humanoid standards and fund news |
+| #70 | b58af06bf92b58b1 | not-robot | GPT-Ada is a model |
+| #70 | 75529b92600df422 | not-robot | GPT-Ada is a model |
+| #70 | 0b24f46b086dc7e9 | not-robot | Futronic actuators are components |
+| #70 | e2d8a9ac71ae14f6 | excluded | Faraday Future CES 2027 preview without a named new robot |
+| #70 | b09b4b12eaa46893 | listed | Mondo Robotics Beni |
