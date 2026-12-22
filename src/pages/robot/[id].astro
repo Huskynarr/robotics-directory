@@ -122,43 +122,46 @@ const quickSpecs = [
     <div
       class="absolute inset-0 opacity-20"
       style={`background: linear-gradient(135deg, ${catColor}, transparent 60%)`}
-    >
-    </div>
+    ></div>
     <!-- Circuit grid overlay -->
     <div
       class="absolute inset-0 opacity-[0.04]"
       style="background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 40px 40px;"
-    >
-    </div>
+    ></div>
     <!-- Diagonal accent line -->
     <div
       class="absolute bottom-0 left-0 right-0 h-1"
       style={`background: linear-gradient(90deg, ${catColor}, transparent)`}
-    >
-    </div>
+    ></div>
 
     <div class="relative max-w-5xl mx-auto px-4 py-8 md:py-12">
       <!-- Breadcrumb -->
       <nav class="text-sm mb-6" aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 flex-wrap text-white/50">
           <li>
-            <a href="/" class="hover:text-white transition-colors" data-i18n="breadcrumb.home"
-              >{t['breadcrumb.home']}</a
-            >
+            <a href="/" class="hover:text-white transition-colors" data-i18n="breadcrumb.home">
+              {t['breadcrumb.home']}
+            </a>
           </li>
-          <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
+          <li aria-hidden="true">
+            <i class="fas fa-chevron-right text-[10px]"></i>
+          </li>
           <li>
             <a
               href={`/category/${robot.category}/`}
               class="hover:text-white transition-colors"
-              data-i18n={`nav.${robot.category}`}>{catLabel}</a
+              data-i18n={`nav.${robot.category}`}
             >
+              {catLabel}
+            </a>
           </li>
-          <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
+          <li aria-hidden="true">
+            <i class="fas fa-chevron-right text-[10px]"></i>
+          </li>
           <li>
-            <a href={`/robot/${robot.id}/`} aria-current="page" class="font-semibold text-white/80"
-              >{robot.model}</a
-            >
+            <a href={`/robot/${robot.id}/`} aria-current="page" class="font-semibold text-white/80">
+              {robot.model}
+            </a>
           </li>
         </ol>
       </nav>
@@ -192,24 +195,22 @@ const quickSpecs = [
               <a
                 data-keep-language
                 href={`/brands/${brand.id}/`}
-                class="hover:text-white hover:underline">{robot.manufacturer}</a
+                class="hover:text-white hover:underline"
               >
-              {
-                site && (
-                  <a
-                    class="inline-flex items-center gap-1 text-sm text-white ml-3 underline"
-                    data-keep-language
-                    href={countryPath(site.country)}
-                  >
-                    <>
-                      <i class="fas fa-location-dot" aria-hidden="true" />
-                      <span data-i18n={'country.' + site.country}>
-                        {countries[site.country][0]}
-                      </span>
-                    </>
-                  </a>
-                )
-              }
+                {robot.manufacturer}
+              </a>
+              {site && (
+                <a
+                  class="inline-flex items-center gap-1 text-sm text-white ml-3 underline"
+                  data-keep-language
+                  href={countryPath(site.country)}
+                >
+                  <>
+                    <i class="fas fa-location-dot" aria-hidden="true" />
+                    <span data-i18n={'country.' + site.country}>{countries[site.country][0]}</span>
+                  </>
+                </a>
+              )}
             </p>
           </div>
         </div>
@@ -221,24 +222,22 @@ const quickSpecs = [
           >
             {formattedPrice}
           </p>
-          {
-            robot.website && robot.website !== 'N/A' && (
-              <a
-                href={robot.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white text-sm font-medium transition-colors"
-                style={`background: ${catColor}; hover:opacity 0.9`}
-              >
-                {publisher ? (
-                  <span>{publisher}</span>
-                ) : (
-                  <span data-i18n="details.website">{t['details.website']}</span>
-                )}
-                <i class="fas fa-external-link-alt text-xs" />
-              </a>
-            )
-          }
+          {robot.website && robot.website !== 'N/A' && (
+            <a
+              href={robot.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-white text-sm font-medium transition-colors"
+              style={`background: ${catColor}; hover:opacity 0.9`}
+            >
+              {publisher ? (
+                <span>{publisher}</span>
+              ) : (
+                <span data-i18n="details.website">{t['details.website']}</span>
+              )}
+              <i class="fas fa-external-link-alt text-xs" />
+            </a>
+          )}
           <button
             class="favorite-btn-detail w-10 h-10 rounded-lg flex items-center justify-center border border-white/20 text-white/50 hover:text-danger hover:border-danger transition-colors"
             data-robot-id={robot.id}
@@ -258,9 +257,7 @@ const quickSpecs = [
 
   <main id="main" class="flex-1 pb-8">
     <div class="max-w-5xl mx-auto px-4">
-      <div
-        class="relative z-10 -mt-5 md:-mt-8 mb-8 grid lg:grid-cols-[1.45fr_0.55fr] gap-5 items-stretch"
-      >
+      <div class="relative z-10 -mt-5 md:-mt-8 mb-8 grid lg:grid-cols-[1.45fr_0.55fr] gap-5 items-stretch">
         <!-- Image gallery -->
         <div class="overflow-hidden" id="imageGallery">
           <!-- Main image viewer -->
@@ -280,78 +277,70 @@ const quickSpecs = [
               width="800"
               height="600"
             />
-            {
-              allImages.length > 1 && (
-                <div class="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm">
-                  <i class="fas fa-images mr-1" />
-                  <span id="imageCounter">1 / {allImages.length}</span>
-                </div>
-              )
-            }
+            {allImages.length > 1 && (
+              <div class="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm">
+                <i class="fas fa-images mr-1" />
+                <span id="imageCounter">1 / {allImages.length}</span>
+              </div>
+            )}
           </div>
           <!-- Thumbnail strip -->
-          {
-            allImages.length > 1 && (
-              <div
-                class="flex gap-1.5 p-2.5 bg-bg/50 border-t border-border overflow-x-auto scrollbar-hide"
-                id="thumbStrip"
-              >
-                {allImages.map((img, i) => (
-                  <button
-                    class={`gallery-thumb shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden border-2 transition-all ${i === 0 ? 'border-primary ring-1 ring-primary/30' : 'border-transparent hover:border-white/30'}`}
-                    data-gallery-index={i}
-                    data-gallery-src={img.src}
-                    data-gallery-label={img.label}
-                    aria-label={img.label || `Image ${i + 1}`}
-                    type="button"
-                  >
-                    <img
-                      src={img.src}
-                      alt={img.label || `View ${i + 1}`}
-                      class="w-full h-full object-cover"
-                      loading="lazy"
-                      width="80"
-                      height="80"
-                    />
-                  </button>
-                ))}
-              </div>
-            )
-          }
+          {allImages.length > 1 && (
+            <div
+              class="flex gap-1.5 p-2.5 bg-bg/50 border-t border-border overflow-x-auto scrollbar-hide"
+              id="thumbStrip"
+            >
+              {allImages.map((img, i) => (
+                <button
+                  class={`gallery-thumb shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden border-2 transition-all ${i === 0 ? 'border-primary ring-1 ring-primary/30' : 'border-transparent hover:border-white/30'}`}
+                  data-gallery-index={i}
+                  data-gallery-src={img.src}
+                  data-gallery-label={img.label}
+                  aria-label={img.label || `Image ${i + 1}`}
+                  type="button"
+                >
+                  <img
+                    src={img.src}
+                    alt={img.label || `View ${i + 1}`}
+                    class="w-full h-full object-cover"
+                    loading="lazy"
+                    width="80"
+                    height="80"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <aside class="rounded-2xl bg-surface border border-border p-5 shadow-xl flex flex-col">
-          <span class="text-xs font-bold uppercase tracking-[0.14em] text-text-muted"
-            >At a glance</span
-          >
-          {
-            robot.description && robot.description.trim() && robot.description !== 'N/A' && (
-              <p
-                class="mt-3 text-sm text-text-secondary leading-relaxed line-clamp-4"
-                data-i18n-desc={hasDescriptionTranslations ? robot.id : undefined}
-              >
-                {robot.description}
-              </p>
-            )
-          }
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-text-muted">
+            At a glance
+          </span>
+          {robot.description && robot.description.trim() && robot.description !== 'N/A' && (
+            <p
+              class="mt-3 text-sm text-text-secondary leading-relaxed line-clamp-4"
+              data-i18n-desc={hasDescriptionTranslations ? robot.id : undefined}
+            >
+              {robot.description}
+            </p>
+          )}
           <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5 mt-5">
-            {
-              quickSpecs.map((spec) => (
-                <div class="flex items-center gap-3 rounded-xl bg-bg border border-border p-3">
-                  <span class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-900 text-primary dark:text-blue-100 flex items-center justify-center shrink-0">
-                    <i class={`fas ${spec.icon}`} aria-hidden="true" />
+            {quickSpecs.map((spec) => (
+              <div class="flex items-center gap-3 rounded-xl bg-bg border border-border p-3">
+                <span class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-primary-900 text-primary dark:text-blue-100 flex items-center justify-center shrink-0">
+                  <i class={`fas ${spec.icon}`} aria-hidden="true" />
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-[0.7rem] font-bold uppercase tracking-wide text-text-muted">
+                    {spec.label}
                   </span>
-                  <div class="min-w-0">
-                    <span class="block text-[0.7rem] font-bold uppercase tracking-wide text-text-muted">
-                      {spec.label}
-                    </span>
-                    <span class="block font-semibold text-sm text-text-base truncate">
-                      {spec.value}
-                    </span>
-                  </div>
+                  <span class="block font-semibold text-sm text-text-base truncate">
+                    {spec.value}
+                  </span>
                 </div>
-              ))
-            }
+              </div>
+            ))}
           </div>
           <a
             href={`/?category=${robot.category}`}
@@ -364,65 +353,61 @@ const quickSpecs = [
       </div>
 
       {robot.openProject && <OpenProject robotId={robot.id} />}
-      {
-        market && (
-          <section
-            aria-labelledby="market-update"
-            class="rounded-2xl border border-border bg-surface p-6 mb-8"
+      {market && (
+        <section
+          aria-labelledby="market-update"
+          class="rounded-2xl border border-border bg-surface p-6 mb-8"
+        >
+          <h2 class="font-heading text-xl font-semibold text-text-base mb-3" id="market-update">
+            Market review · December 2026
+          </h2>
+          <MarketNote entry={market} />
+          <a
+            class="inline-block mt-4 text-sm font-semibold text-primary underline"
+            href={marketPath}
+            data-i18n="market.title"
           >
-            <h2 class="font-heading text-xl font-semibold text-text-base mb-3" id="market-update">
-              Market review · December 2026
-            </h2>
-            <MarketNote entry={market} />
-            <a
-              class="inline-block mt-4 text-sm font-semibold text-primary underline"
-              href={marketPath}
-              data-i18n="market.title"
-            >
-              {t['market.title']}
-            </a>
-          </section>
-        )
-      }
-      {
-        insights && (
-          <section
-            class="rounded-2xl border border-border bg-surface p-6 mb-8"
-            aria-labelledby="product-highlights"
+            {t['market.title']}
+          </a>
+        </section>
+      )}
+      {insights && (
+        <section
+          class="rounded-2xl border border-border bg-surface p-6 mb-8"
+          aria-labelledby="product-highlights"
+        >
+          <h2
+            id="product-highlights"
+            class="font-heading text-xl font-semibold text-text-base mb-4"
           >
-            <h2
-              id="product-highlights"
-              class="font-heading text-xl font-semibold text-text-base mb-4"
-            >
-              Product highlights
-            </h2>
-            <ul class="list-disc pl-5 space-y-2 text-text-secondary">
-              {insights.highlights.map((highlight) => (
-                <li>{highlight}</li>
+            Product highlights
+          </h2>
+          <ul class="list-disc pl-5 space-y-2 text-text-secondary">
+            {insights.highlights.map((highlight) => (
+              <li>{highlight}</li>
+            ))}
+          </ul>
+          <div class="mt-5 pt-4 border-t border-border text-sm text-text-secondary">
+            <p class="font-semibold text-text-base mb-2">Product sources</p>
+            <ul class="space-y-2">
+              {insights.sources.map((source) => (
+                <li>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-primary underline hover:no-underline"
+                  >
+                    {source.name}
+                  </a>
+                  {` · ${productSourceLabel(source)} · Checked `}
+                  {source.checkedAt}
+                </li>
               ))}
             </ul>
-            <div class="mt-5 pt-4 border-t border-border text-sm text-text-secondary">
-              <p class="font-semibold text-text-base mb-2">Product sources</p>
-              <ul class="space-y-2">
-                {insights.sources.map((source) => (
-                  <li>
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="text-primary underline hover:no-underline"
-                    >
-                      {source.name}
-                    </a>
-                    {` · ${productSourceLabel(source)} · Checked `}
-                    {source.checkedAt}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )
-      }
+          </div>
+        </section>
+      )}
 
       <!-- Lightbox -->
       <div
@@ -440,30 +425,26 @@ const quickSpecs = [
         >
           <i class="fas fa-times text-lg"></i>
         </button>
-        {
-          allImages.length > 1 && (
-            <button
-              id="lightboxPrev"
-              class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
-              aria-label="Previous image"
-              type="button"
-            >
-              <i class="fas fa-chevron-left" />
-            </button>
-          )
-        }
-        {
-          allImages.length > 1 && (
-            <button
-              id="lightboxNext"
-              class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
-              aria-label="Next image"
-              type="button"
-            >
-              <i class="fas fa-chevron-right" />
-            </button>
-          )
-        }
+        {allImages.length > 1 && (
+          <button
+            id="lightboxPrev"
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+            aria-label="Previous image"
+            type="button"
+          >
+            <i class="fas fa-chevron-left" />
+          </button>
+        )}
+        {allImages.length > 1 && (
+          <button
+            id="lightboxNext"
+            class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+            aria-label="Next image"
+            type="button"
+          >
+            <i class="fas fa-chevron-right" />
+          </button>
+        )}
         <div class="max-w-[90vw] max-h-[85vh] flex items-center justify-center">
           <img
             id="lightboxImg"
@@ -479,46 +460,40 @@ const quickSpecs = [
             id="lightboxLabel"
             class="text-white/80 text-sm bg-black/50 px-3 py-1 rounded-full backdrop-blur-sm"
           ></span>
-          {
-            allImages.length > 1 && (
-              <span
-                id="lightboxCounter"
-                class="text-white/60 text-xs bg-black/50 px-2.5 py-1 rounded-full"
-              />
-            )
-          }
+          {allImages.length > 1 && (
+            <span
+              id="lightboxCounter"
+              class="text-white/60 text-xs bg-black/50 px-2.5 py-1 rounded-full"
+            />
+          )}
         </div>
       </div>
 
       <!-- Description -->
-      {
-        robot.description && robot.description.trim() && robot.description !== 'N/A' && (
-          <div class="bg-surface rounded-2xl border border-border p-6 mb-8">
-            <h2 class="font-heading text-lg font-semibold mb-4" data-i18n="details.description">
-              {t['details.description'] || 'Description'}
-            </h2>
-            <p
-              class="text-text-secondary leading-relaxed"
-              data-i18n-desc={hasDescriptionTranslations ? robot.id : undefined}
-            >
-              {robot.description}
-            </p>
-          </div>
-        )
-      }
+      {robot.description && robot.description.trim() && robot.description !== 'N/A' && (
+        <div class="bg-surface rounded-2xl border border-border p-6 mb-8">
+          <h2 class="font-heading text-lg font-semibold mb-4" data-i18n="details.description">
+            {t['details.description'] || 'Description'}
+          </h2>
+          <p
+            class="text-text-secondary leading-relaxed"
+            data-i18n-desc={hasDescriptionTranslations ? robot.id : undefined}
+          >
+            {robot.description}
+          </p>
+        </div>
+      )}
 
       <!-- Tags -->
-      {
-        robot.tagsArray && robot.tagsArray.length > 0 && (
-          <div data-robot-tags class="flex flex-wrap gap-2 mb-8">
-            {robot.tagsArray.map((tag) => (
-              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface border border-border text-text-secondary">
-                {tag}
-              </span>
-            ))}
-          </div>
-        )
-      }
+      {robot.tagsArray && robot.tagsArray.length > 0 && (
+        <div data-robot-tags class="flex flex-wrap gap-2 mb-8">
+          {robot.tagsArray.map((tag) => (
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-surface border border-border text-text-secondary">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
 
       <!-- Specs -->
       <div class="bg-surface rounded-2xl border border-border p-6 mb-8">
@@ -529,100 +504,92 @@ const quickSpecs = [
       </div>
 
       <!-- Video -->
-      {
-        videoId && (
-          <div class="mb-8">
-            <h2 class="font-heading text-lg font-semibold mb-4" data-i18n="details.video">
-              {t['details.video']}
-            </h2>
-            {/* Facade: the YouTube player (~1.5 s of main-thread work on phones) only loads on click. */}
-            <div class="video-embed">
-              <button
-                type="button"
-                class="video-facade"
-                data-video-id={videoId}
-                aria-label={`Play video: ${robot.manufacturer} ${robot.model}`}
-              >
-                <img
-                  src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                  width="480"
-                  height="360"
-                />
-                <span class="video-facade-play" aria-hidden="true">
-                  <i class="fas fa-play" />
-                </span>
-              </button>
-            </div>
+      {videoId && (
+        <div class="mb-8">
+          <h2 class="font-heading text-lg font-semibold mb-4" data-i18n="details.video">
+            {t['details.video']}
+          </h2>
+          {/* Facade: the YouTube player (~1.5 s of main-thread work on phones) only loads on click. */}
+          <div class="video-embed">
+            <button
+              type="button"
+              class="video-facade"
+              data-video-id={videoId}
+              aria-label={`Play video: ${robot.manufacturer} ${robot.model}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="480"
+                height="360"
+              />
+              <span class="video-facade-play" aria-hidden="true">
+                <i class="fas fa-play" />
+              </span>
+            </button>
           </div>
-        )
-      }
+        </div>
+      )}
 
-      {
-        pair && (
-          <a
-            class="flex flex-wrap gap-2 items-center rounded-xl bg-surface border border-border p-4 mb-8 text-primary hover:underline font-semibold"
-            data-keep-language
-            href={pair.path}
-          >
-            <i class="fas fa-scale-balanced" aria-hidden="true" />
-            {pair.name} <i class="fas fa-arrow-right ml-auto" aria-hidden="true" />
-          </a>
-        )
-      }
+      {pair && (
+        <a
+          class="flex flex-wrap gap-2 items-center rounded-xl bg-surface border border-border p-4 mb-8 text-primary hover:underline font-semibold"
+          data-keep-language
+          href={pair.path}
+        >
+          <i class="fas fa-scale-balanced" aria-hidden="true" />
+          {pair.name} <i class="fas fa-arrow-right ml-auto" aria-hidden="true" />
+        </a>
+      )}
       <!-- Related robots -->
-      {
-        related.length > 0 && (
-          <div class="mb-8">
-            <h2 class="font-heading text-lg font-semibold mb-4" data-i18n="details.related">
-              {t['details.related']}
-            </h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {related.map((r) => (
-                <a href={`/robot/${r.id}/`} class="robot-card block no-underline">
-                  <div class="card-image">
-                    <img
-                      src={resolveImagePath(r.image)}
-                      alt={`${r.model}`}
-                      loading="lazy"
-                      width="400"
-                      height="300"
-                    />
-                  </div>
-                  <div class="card-info">
-                    <h3 class="text-sm">{r.model}</h3>
-                    <p class="manufacturer text-xs">{r.manufacturer}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
+      {related.length > 0 && (
+        <div class="mb-8">
+          <h2 class="font-heading text-lg font-semibold mb-4" data-i18n="details.related">
+            {t['details.related']}
+          </h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {related.map((r) => (
+              <a href={`/robot/${r.id}/`} class="robot-card block no-underline">
+                <div class="card-image">
+                  <img
+                    src={resolveImagePath(r.image)}
+                    alt={`${r.model}`}
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                  />
+                </div>
+                <div class="card-info">
+                  <h3 class="text-sm">{r.model}</h3>
+                  <p class="manufacturer text-xs">{r.manufacturer}</p>
+                </div>
+              </a>
+            ))}
           </div>
-        )
-      }
+        </div>
+      )}
 
-      {
-        robotTypeLinks.length > 0 && (
-          <nav class="mb-8" aria-labelledby="browse-similar">
-            <h2 id="browse-similar" class="font-heading text-lg font-semibold mb-3">
-              Browse similar robots
-            </h2>
-            <ul class="flex flex-wrap gap-2">
-              {robotTypeLinks.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border hover:border-primary hover:text-primary transition-colors"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )
-      }
+      {robotTypeLinks.length > 0 && (
+        <nav class="mb-8" aria-labelledby="browse-similar">
+          <h2 id="browse-similar" class="font-heading text-lg font-semibold mb-3">
+            Browse similar robots
+          </h2>
+          <ul class="flex flex-wrap gap-2">
+            {robotTypeLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border hover:border-primary hover:text-primary transition-colors"
+                >
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <!-- Back link -->
       <a

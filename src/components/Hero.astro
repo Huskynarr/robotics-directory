@@ -20,25 +20,19 @@ const categoryHighlights = CATEGORIES.slice(0, 4).map((category) => ({
 
 <section id="catalogHero" class="relative overflow-hidden py-11 md:py-15 border-b border-white/10">
   <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-primary-dark to-teal-900"></div>
-  <div
-    class="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(103,232,249,0.12),transparent_30%),radial-gradient(circle_at_16%_90%,rgba(129,140,248,0.16),transparent_34%)]"
-  >
-  </div>
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_78%_20%,rgba(103,232,249,0.12),transparent_30%),radial-gradient(circle_at_16%_90%,rgba(129,140,248,0.16),transparent_34%)]"></div>
   <div
     class="absolute inset-0 opacity-[0.04]"
     style="background-image: linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px); background-size: 56px 56px; mask-image: linear-gradient(to bottom, black, transparent);"
-  >
-  </div>
+  ></div>
 
-  <div
-    class="relative max-w-7xl mx-auto px-4 grid lg:grid-cols-[1.25fr_0.75fr] gap-10 items-center"
-  >
+  <div class="relative max-w-7xl mx-auto px-4 grid lg:grid-cols-[1.25fr_0.75fr] gap-10 items-center">
     <div>
-      <div
-        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white mb-3"
-      >
+      <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white mb-3">
         <i id="heroBadgeIcon" class="fas fa-robot" aria-hidden="true"></i>
-        <span id="heroBadgeText" data-i18n="hero.badge">Robot Catalog</span>
+        <span id="heroBadgeText" data-i18n="hero.badge">
+          Robot Catalog
+        </span>
       </div>
       <h1
         id="heroTitle"
@@ -67,55 +61,49 @@ const categoryHighlights = CATEGORIES.slice(0, 4).map((category) => ({
           href="/open-source-robots/"
           class="inline-flex self-start items-center gap-2 min-h-12 font-semibold text-sm text-white hover:underline"
         >
-          <i class="fas fa-code-branch" aria-hidden="true"></i><span data-i18n="open.title"
-            >{t['open.title']}</span
-          >
+          <i class="fas fa-code-branch" aria-hidden="true"></i>
+          <span data-i18n="open.title">{t['open.title']}</span>
         </a>
         <a
           data-keep-language
           href="/countries/"
           class="inline-flex items-center gap-2 min-h-12 font-semibold text-sm text-white hover:underline"
         >
-          <i class="fas fa-earth-europe" aria-hidden="true"></i><span data-i18n="atlas.title"
-            >{t['atlas.title']}</span
-          >
+          <i class="fas fa-earth-europe" aria-hidden="true"></i>
+          <span data-i18n="atlas.title">{t['atlas.title']}</span>
         </a>
         <dl id="heroStats" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white">
-          {
-            stats.map((stat) => (
-              <div class="flex items-baseline gap-1.5">
-                <dt class="order-2 font-medium" data-i18n={stat.key}>
-                  {stat.label}
-                </dt>
-                <dd class="font-heading font-bold text-lg tabular-nums">{stat.value}</dd>
-              </div>
-            ))
-          }
+          {stats.map((stat) => (
+            <div class="flex items-baseline gap-1.5">
+              <dt class="order-2 font-medium" data-i18n={stat.key}>
+                {stat.label}
+              </dt>
+              <dd class="font-heading font-bold text-lg tabular-nums">{stat.value}</dd>
+            </div>
+          ))}
         </dl>
       </div>
     </div>
     <aside class="hidden lg:block" aria-label="Popular robot categories">
       <div class="grid grid-cols-2 gap-3">
-        {
-          categoryHighlights.map((category) => (
-            <a
-              href={`/category/${category.id}/`}
-              class="group rounded-2xl border border-white/30 bg-slate-950/35 p-4 text-white no-underline backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-white/70 hover:bg-slate-950/55 focus-visible:border-white"
-            >
-              <span class="flex items-center justify-between gap-3">
-                <i class={`fas ${category.icon} text-lg`} aria-hidden="true" />
-                <i
-                  class="fas fa-arrow-up-right-from-square text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </span>
-              <strong class="block mt-5 text-base" data-i18n={`nav.${category.id}`}>
-                {category.label}
-              </strong>
-              <span class="block mt-0.5 text-sm text-white">{category.count} robots</span>
-            </a>
-          ))
-        }
+        {categoryHighlights.map((category) => (
+          <a
+            href={`/category/${category.id}/`}
+            class="group rounded-2xl border border-white/30 bg-slate-950/35 p-4 text-white no-underline backdrop-blur-sm transition-all hover:-translate-y-1 hover:border-white/70 hover:bg-slate-950/55 focus-visible:border-white"
+          >
+            <span class="flex items-center justify-between gap-3">
+              <i class={`fas ${category.icon} text-lg`} aria-hidden="true" />
+              <i
+                class="fas fa-arrow-up-right-from-square text-xs transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </span>
+            <strong class="block mt-5 text-base" data-i18n={`nav.${category.id}`}>
+              {category.label}
+            </strong>
+            <span class="block mt-0.5 text-sm text-white">{category.count} robots</span>
+          </a>
+        ))}
       </div>
     </aside>
   </div>

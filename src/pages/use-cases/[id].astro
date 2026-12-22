@@ -55,8 +55,12 @@ const jsonLd = {
     <section class="border-b border-border bg-surface">
       <div class="mx-auto max-w-7xl px-4 py-10 md:py-14">
         <nav class="mb-5 text-sm" aria-label="Breadcrumb">
-          <a class="text-primary hover:underline" href="/">Home</a>
-          <span class="mx-2 text-text-muted" aria-hidden="true">/</span>
+          <a class="text-primary hover:underline" href="/">
+            Home
+          </a>
+          <span class="mx-2 text-text-muted" aria-hidden="true">
+            /
+          </span>
           <span aria-current="page">{guide.title}</span>
         </nav>
         <h1 class="font-heading text-3xl font-bold md:text-4xl">{guide.title}</h1>
@@ -72,41 +76,43 @@ const jsonLd = {
 
     <div class="mx-auto max-w-7xl px-4 py-8">
       <section aria-labelledby="guide-types">
-        <h2 class="font-heading text-xl font-semibold" id="guide-types">Robot types</h2>
+        <h2 class="font-heading text-xl font-semibold" id="guide-types">
+          Robot types
+        </h2>
         <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {
-            types.map(({ name, href, count }) => (
-              <li>
-                <a
-                  class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-primary"
-                  href={href}
-                >
-                  <span class="block font-semibold text-text-base">{name}</span>
-                  <span class="text-sm text-text-muted">{count} models</span>
-                </a>
-              </li>
-            ))
-          }
+          {types.map(({ name, href, count }) => (
+            <li>
+              <a
+                class="block h-full rounded-xl border border-border bg-surface p-4 hover:border-primary"
+                href={href}
+              >
+                <span class="block font-semibold text-text-base">{name}</span>
+                <span class="text-sm text-text-muted">{count} models</span>
+              </a>
+            </li>
+          ))}
         </ul>
       </section>
 
       <section class="my-8" aria-labelledby="guide-checklist">
-        <h2 class="font-heading text-xl font-semibold" id="guide-checklist">What to compare</h2>
+        <h2 class="font-heading text-xl font-semibold" id="guide-checklist">
+          What to compare
+        </h2>
         <ul class="mt-3 list-disc space-y-2 pl-5 text-text-secondary">
-          {guide.checks.map((check: string) => <li>{check}</li>)}
+          {guide.checks.map((check: string) => (
+            <li>{check}</li>
+          ))}
         </ul>
       </section>
 
-      {
-        examples.size > 0 && (
-          <section aria-labelledby="guide-models">
-            <h2 class="mb-4 font-heading text-xl font-semibold" id="guide-models">
-              Example models
-            </h2>
-            <LandingRobotGrid robots={[...examples]} />
-          </section>
-        )
-      }
+      {examples.size > 0 && (
+        <section aria-labelledby="guide-models">
+          <h2 class="mb-4 font-heading text-xl font-semibold" id="guide-models">
+            Example models
+          </h2>
+          <LandingRobotGrid robots={[...examples]} />
+        </section>
+      )}
     </div>
   </main>
   <Footer />

@@ -20,14 +20,13 @@ const { manufacturers } = Astro.props;
   data-i18n-aria="hero.badge"
 >
   <div class="max-w-6xl mx-auto px-4">
-    <div
-      class="rounded-2xl border border-border bg-surface/95 p-3 md:p-4 shadow-[0_12px_40px_rgba(15,23,42,0.1)] backdrop-blur-xl"
-    >
+    <div class="rounded-2xl border border-border bg-surface/95 p-3 md:p-4 shadow-[0_12px_40px_rgba(15,23,42,0.1)] backdrop-blur-xl">
       <div class="grid lg:grid-cols-[minmax(0,1fr)_auto] gap-2.5">
         <div class="relative flex-1">
           <i
             class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
-            aria-hidden="true"></i>
+            aria-hidden="true"
+          ></i>
           <input
             type="search"
             id="searchInput"
@@ -54,13 +53,27 @@ const { manufacturers } = Astro.props;
             aria-label={t['filters.sort']}
             data-i18n-aria="filters.sort"
           >
-            <option value="recommended" data-i18n="filters.sort.recommended">Recommended</option>
-            <option value="newest" data-i18n="filters.sort.newest">Newest</option>
-            <option value="name" data-i18n="filters.sort.name">Name</option>
-            <option value="manufacturer" data-i18n="filters.sort.manufacturer">Manufacturer</option>
-            <option value="price" data-i18n="filters.sort.price">Price</option>
-            <option value="price-desc" data-i18n="filters.sort.priceDesc">Price ↓</option>
-            <option value="weight" data-i18n="spec.weight">Weight</option>
+            <option value="recommended" data-i18n="filters.sort.recommended">
+              Recommended
+            </option>
+            <option value="newest" data-i18n="filters.sort.newest">
+              Newest
+            </option>
+            <option value="name" data-i18n="filters.sort.name">
+              Name
+            </option>
+            <option value="manufacturer" data-i18n="filters.sort.manufacturer">
+              Manufacturer
+            </option>
+            <option value="price" data-i18n="filters.sort.price">
+              Price
+            </option>
+            <option value="price-desc" data-i18n="filters.sort.priceDesc">
+              Price ↓
+            </option>
+            <option value="weight" data-i18n="spec.weight">
+              Weight
+            </option>
           </select>
           <button
             id="advancedToggle"
@@ -71,16 +84,22 @@ const { manufacturers } = Astro.props;
             data-i18n-aria="filters.advanced"
           >
             <i class="fas fa-sliders" aria-hidden="true"></i>
-            <span class="filter-toggle-label" data-i18n="filters.advanced">Filters</span>
+            <span class="filter-toggle-label" data-i18n="filters.advanced">
+              Filters
+            </span>
           </button>
         </div>
       </div>
 
       <div id="catalogStatus" class="mt-3 text-sm text-text-secondary" role="status" hidden>
-        <span data-catalog-loading hidden>Loading robot catalog…</span>
+        <span data-catalog-loading hidden>
+          Loading robot catalog…
+        </span>
         <span data-catalog-error hidden>
           The robot catalog could not be loaded.
-          <button type="button" class="text-primary underline" data-catalog-retry>Try again</button>
+          <button type="button" class="text-primary underline" data-catalog-retry>
+            Try again
+          </button>
         </span>
       </div>
       <div id="productSearchStatus" class="hidden mt-3 text-sm text-text-muted" role="status"></div>
@@ -93,20 +112,20 @@ const { manufacturers } = Astro.props;
           class="category-pill active shrink-0"
           data-category="all"
           aria-pressed="true"
-          data-i18n="nav.all">All</button
+          data-i18n="nav.all"
         >
-        {
-          CATEGORIES.map((category) => (
-            <button
-              class="category-pill shrink-0"
-              data-category={category.id}
-              aria-pressed="false"
-              data-i18n={`nav.${category.id}`}
-            >
-              {t[`nav.${category.id}`]}
-            </button>
-          ))
-        }
+          All
+        </button>
+        {CATEGORIES.map((category) => (
+          <button
+            class="category-pill shrink-0"
+            data-category={category.id}
+            aria-pressed="false"
+            data-i18n={`nav.${category.id}`}
+          >
+            {t[`nav.${category.id}`]}
+          </button>
+        ))}
       </div>
 
       <div id="activeFilters" class="flex flex-wrap gap-2 pt-3 empty:hidden"></div>
@@ -123,12 +142,12 @@ const { manufacturers } = Astro.props;
               name="mfr"
               class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
             >
-              <option value="" data-i18n="filters.all">{t['filters.all']}</option>
-              {
-                manufacturers.map((manufacturer) => (
-                  <option value={manufacturer}>{manufacturer}</option>
-                ))
-              }
+              <option value="" data-i18n="filters.all">
+                {t['filters.all']}
+              </option>
+              {manufacturers.map((manufacturer) => (
+                <option value={manufacturer}>{manufacturer}</option>
+              ))}
             </select>
           </label>
           <label
@@ -141,14 +160,14 @@ const { manufacturers } = Astro.props;
               name="form"
               class="form-control form-select mt-2 w-full min-w-0 text-sm rounded-lg px-3 py-2.5"
             >
-              <option value="" data-i18n="filters.all">{t['filters.all']}</option>
-              {
-                Object.keys(ROBOT_FORMS).map((key) => (
-                  <option value={key} data-i18n={`filters.form.${key}`}>
-                    {t[`filters.form.${key}`]}
-                  </option>
-                ))
-              }
+              <option value="" data-i18n="filters.all">
+                {t['filters.all']}
+              </option>
+              {Object.keys(ROBOT_FORMS).map((key) => (
+                <option value={key} data-i18n={`filters.form.${key}`}>
+                  {t[`filters.form.${key}`]}
+                </option>
+              ))}
             </select>
           </label>
           <fieldset class="min-w-0 md:col-span-2 lg:col-span-1">
@@ -159,19 +178,17 @@ const { manufacturers } = Astro.props;
               {t['filters.useCase']}
             </legend>
             <div class="flex gap-2 overflow-x-auto scrollbar-hide" id="useCasePills">
-              {
-                USE_CASES.map((useCase) => (
-                  <button
-                    class="usecase-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-border bg-bg text-text-secondary hover:border-current transition-all"
-                    data-usecase={useCase.id}
-                    aria-pressed="false"
-                    style={`--uc-color: ${useCase.color}`}
-                  >
-                    <i class={`fas ${useCase.icon} text-[0.65rem]`} aria-hidden="true" />
-                    <span data-i18n={useCase.i18nKey}>{t[useCase.i18nKey] || useCase.id}</span>
-                  </button>
-                ))
-              }
+              {USE_CASES.map((useCase) => (
+                <button
+                  class="usecase-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-border bg-bg text-text-secondary hover:border-current transition-all"
+                  data-usecase={useCase.id}
+                  aria-pressed="false"
+                  style={`--uc-color: ${useCase.color}`}
+                >
+                  <i class={`fas ${useCase.icon} text-[0.65rem]`} aria-hidden="true" />
+                  <span data-i18n={useCase.i18nKey}>{t[useCase.i18nKey] || useCase.id}</span>
+                </button>
+              ))}
             </div>
           </fieldset>
         </div>
@@ -186,58 +203,57 @@ const { manufacturers } = Astro.props;
               name="country"
               class="form-control form-select mt-2 w-full min-w-0 rounded-lg px-3 py-2.5"
             >
-              <option value="" data-i18n="filters.all">{t['filters.all']}</option>
+              <option value="" data-i18n="filters.all">
+                {t['filters.all']}
+              </option>
               <option value="DACH">DACH (DE, AT, CH)</option>
-              {
-                Object.entries(countries).map(([code, [name]]) => (
-                  <option value={code} data-i18n={'country.' + code}>
-                    {name}
-                  </option>
-                ))
-              }
+              {Object.entries(countries).map(([code, [name]]) => (
+                <option value={code} data-i18n={'country.' + code}>
+                  {name}
+                </option>
+              ))}
             </select>
           </label>
-          {
-            Object.entries({ source: SOURCE_FILTERS, project: PROJECT_FILTERS }).map(
-              ([name, options]) => (
-                <label
-                  for={name + 'Filter'}
-                  class="min-w-0 text-xs font-bold text-text-secondary uppercase tracking-wider"
+          {Object.entries({ source: SOURCE_FILTERS, project: PROJECT_FILTERS }).map(
+            ([name, options]) => (
+              <label
+                for={name + 'Filter'}
+                class="min-w-0 text-xs font-bold text-text-secondary uppercase tracking-wider"
+              >
+                <span data-i18n={`filters.${name}`}>{t[`filters.${name}`]}</span>
+                <select
+                  name={name}
+                  id={name + 'Filter'}
+                  class="form-control form-select mt-2 w-full min-w-0 rounded-lg px-3 py-2.5"
                 >
-                  <span data-i18n={`filters.${name}`}>{t[`filters.${name}`]}</span>
-                  <select
-                    name={name}
-                    id={name + 'Filter'}
-                    class="form-control form-select mt-2 w-full min-w-0 rounded-lg px-3 py-2.5"
-                  >
-                    <option value="" data-i18n="filters.all">
-                      {t['filters.all']}
+                  <option value="" data-i18n="filters.all">
+                    {t['filters.all']}
+                  </option>
+                  {options.map((value) => (
+                    <option value={value} data-i18n={`filters.${name}.${value}`}>
+                      {t[`filters.${name}.${value}`]}
                     </option>
-                    {options.map((value) => (
-                      <option value={value} data-i18n={`filters.${name}.${value}`}>
-                        {t[`filters.${name}.${value}`]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ),
-            )
-          }
+                  ))}
+                </select>
+              </label>
+            ),
+          )}
           <div class="flex flex-col items-start">
             <a
               data-keep-language
               class="inline-flex items-center min-h-10 text-primary hover:underline font-semibold text-sm"
               href="/countries/"
-              data-i18n="atlas.title">{t['atlas.title']}</a
+              data-i18n="atlas.title"
             >
+              {t['atlas.title']}
+            </a>
             <a
               class="inline-flex items-center gap-2 min-h-10 font-semibold text-sm text-primary hover:underline"
               data-keep-language
               href="/open-source-robots/"
             >
-              <span data-i18n="open.title">{t['open.title']}</span><i
-                class="fas fa-arrow-right"
-                aria-hidden="true"></i>
+              <span data-i18n="open.title">{t['open.title']}</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
           </div>
         </div>
@@ -252,59 +268,77 @@ const { manufacturers } = Astro.props;
                 class="price-pill"
                 aria-pressed="false"
                 data-price="low"
-                data-i18n="filters.price.low">Under $5,000</button
+                data-i18n="filters.price.low"
               >
+                Under $5,000
+              </button>
               <button
                 class="price-pill"
                 aria-pressed="false"
                 data-price="medium"
-                data-i18n="filters.price.medium">$5,000–$50,000</button
+                data-i18n="filters.price.medium"
               >
+                $5,000–$50,000
+              </button>
               <button
                 class="price-pill"
                 aria-pressed="false"
                 data-price="high"
-                data-i18n="filters.price.high">Over $50,000</button
+                data-i18n="filters.price.high"
               >
+                Over $50,000
+              </button>
               <button
                 class="price-pill"
                 aria-pressed="false"
                 data-price="request"
-                data-i18n="filters.price.request">On request</button
+                data-i18n="filters.price.request"
               >
+                On request
+              </button>
             </div>
           </fieldset>
 
           <fieldset>
             <legend
               class="text-xs font-bold text-text-secondary uppercase tracking-wider mb-2"
-              data-i18n="filter.size">Size</legend
+              data-i18n="filter.size"
             >
+              Size
+            </legend>
             <div class="flex flex-wrap gap-2">
               <button
                 class="filter-pill"
                 aria-pressed="false"
                 data-size="verysmall"
-                data-i18n="filter.size.verySmall">Very small</button
+                data-i18n="filter.size.verySmall"
               >
+                Very small
+              </button>
               <button
                 class="filter-pill"
                 aria-pressed="false"
                 data-size="small"
-                data-i18n="filter.size.small">Small</button
+                data-i18n="filter.size.small"
               >
+                Small
+              </button>
               <button
                 class="filter-pill"
                 aria-pressed="false"
                 data-size="medium"
-                data-i18n="filter.size.medium">Medium</button
+                data-i18n="filter.size.medium"
               >
+                Medium
+              </button>
               <button
                 class="filter-pill"
                 aria-pressed="false"
                 data-size="large"
-                data-i18n="filter.size.large">Large</button
+                data-i18n="filter.size.large"
               >
+                Large
+              </button>
             </div>
           </fieldset>
 
@@ -319,10 +353,18 @@ const { manufacturers } = Astro.props;
                 name="weight"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
-                <option value="" data-i18n="filters.all">All</option>
-                <option value="light" data-i18n="filters.weight.light">Light</option>
-                <option value="medium" data-i18n="filters.weight.medium">Medium</option>
-                <option value="heavy" data-i18n="filters.weight.heavy">Heavy</option>
+                <option value="" data-i18n="filters.all">
+                  All
+                </option>
+                <option value="light" data-i18n="filters.weight.light">
+                  Light
+                </option>
+                <option value="medium" data-i18n="filters.weight.medium">
+                  Medium
+                </option>
+                <option value="heavy" data-i18n="filters.weight.heavy">
+                  Heavy
+                </option>
               </select>
             </label>
             <label
@@ -335,10 +377,18 @@ const { manufacturers } = Astro.props;
                 name="battery"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
-                <option value="" data-i18n="filters.all">All</option>
-                <option value="short" data-i18n="filters.battery.short">Short</option>
-                <option value="medium" data-i18n="filters.battery.medium">Medium</option>
-                <option value="long" data-i18n="filters.battery.long">Long</option>
+                <option value="" data-i18n="filters.all">
+                  All
+                </option>
+                <option value="short" data-i18n="filters.battery.short">
+                  Short
+                </option>
+                <option value="medium" data-i18n="filters.battery.medium">
+                  Medium
+                </option>
+                <option value="long" data-i18n="filters.battery.long">
+                  Long
+                </option>
               </select>
             </label>
           </div>
@@ -354,8 +404,12 @@ const { manufacturers } = Astro.props;
                 name="ipRating"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
-                <option value="" data-i18n="filters.all">All</option>
-                <option value="any" data-i18n="filters.ip.any">Any rating</option>
+                <option value="" data-i18n="filters.all">
+                  All
+                </option>
+                <option value="any" data-i18n="filters.ip.any">
+                  Any rating
+                </option>
               </select>
             </label>
             <label
@@ -368,8 +422,12 @@ const { manufacturers } = Astro.props;
                 name="video"
                 class="form-control form-select mt-2 w-full text-sm rounded-lg px-3 py-2.5"
               >
-                <option value="" data-i18n="filters.all">All</option>
-                <option value="yes" data-i18n="filters.video">Has video</option>
+                <option value="" data-i18n="filters.all">
+                  All
+                </option>
+                <option value="yes" data-i18n="filters.video">
+                  Has video
+                </option>
               </select>
             </label>
           </div>
@@ -378,8 +436,10 @@ const { manufacturers } = Astro.props;
           <button
             id="resetFilters"
             class="text-sm text-text-secondary hover:text-danger font-bold transition-colors"
-            data-i18n="filters.reset">Reset filters</button
+            data-i18n="filters.reset"
           >
+            Reset filters
+          </button>
         </div>
       </div>
     </div>

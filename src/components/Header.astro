@@ -56,23 +56,31 @@ const mobileData = getNavigationCategories();
       </span>
       <span
         class="font-heading font-semibold text-text-base text-sm md:text-base tracking-tight truncate"
-        data-i18n="app.title">{t['app.title']}</span
+        data-i18n="app.title"
       >
+        {t['app.title']}
+      </span>
     </a>
 
     <div class="hidden md:flex items-center gap-1 shrink-0">
       <nav class="flex items-center gap-0.5" aria-label="Site">
         <a href="/brands/" class="header-link" title="Brands">
           <i class="fas fa-building" aria-hidden="true"></i>
-          <span class="header-link-label" data-i18n="nav.brands">{t['nav.brands']}</span>
+          <span class="header-link-label" data-i18n="nav.brands">
+            {t['nav.brands']}
+          </span>
         </a>
         <a href="/finder/" class="header-link" title="Robot Finder">
           <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
-          <span class="header-link-label" data-i18n="finder.title">{t['finder.title']}</span>
+          <span class="header-link-label" data-i18n="finder.title">
+            {t['finder.title']}
+          </span>
         </a>
         <a href="/stats/" class="header-link" title="Statistics">
           <i class="fas fa-chart-column" aria-hidden="true"></i>
-          <span class="header-link-label" data-i18n="stats.title">{t['stats.title']}</span>
+          <span class="header-link-label" data-i18n="stats.title">
+            {t['stats.title']}
+          </span>
         </a>
       </nav>
       <span class="w-px h-6 bg-border mx-2" aria-hidden="true"></span>
@@ -82,7 +90,9 @@ const mobileData = getNavigationCategories();
         aria-label="Language"
         data-i18n-aria="lang.label"
       >
-        {availableLanguages.map((lang) => <option value={lang}>{lang.toUpperCase()}</option>)}
+        {availableLanguages.map((lang) => (
+          <option value={lang}>{lang.toUpperCase()}</option>
+        ))}
       </select>
       <button
         id="darkModeToggle"
@@ -100,8 +110,9 @@ const mobileData = getNavigationCategories();
         <span
           id="favoritesCount"
           class="absolute -top-1 -right-1 bg-danger text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center hidden"
-          >0</span
         >
+          0
+        </span>
       </button>
     </div>
 
@@ -134,28 +145,26 @@ const mobileData = getNavigationCategories();
         >
           {t['nav.all']}
         </button>
-        {
-          CATEGORIES.map((cat) => (
-            <button
-              class="mega-tab inline-flex items-center gap-1.5 px-2.5 text-sm font-medium cursor-pointer select-none whitespace-nowrap relative shrink-0"
-              data-category={cat.id}
-              data-megatab={cat.id}
-              role="tab"
-              aria-selected="false"
-              aria-haspopup="true"
-              aria-expanded="false"
-              aria-controls={`megapanel-${cat.id}`}
-              id={`megatab-${cat.id}`}
-            >
-              <i class={`fas ${cat.icon} mega-tab-icon`} aria-hidden="true" />
-              <span data-i18n={`nav.${cat.id}`}>{t[`nav.${cat.id}`]}</span>
-              <i
-                class="fas fa-chevron-down mega-tab-chevron text-[0.55rem] transition-transform duration-200"
-                aria-hidden="true"
-              />
-            </button>
-          ))
-        }
+        {CATEGORIES.map((cat) => (
+          <button
+            class="mega-tab inline-flex items-center gap-1.5 px-2.5 text-sm font-medium cursor-pointer select-none whitespace-nowrap relative shrink-0"
+            data-category={cat.id}
+            data-megatab={cat.id}
+            role="tab"
+            aria-selected="false"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls={`megapanel-${cat.id}`}
+            id={`megatab-${cat.id}`}
+          >
+            <i class={`fas ${cat.icon} mega-tab-icon`} aria-hidden="true" />
+            <span data-i18n={`nav.${cat.id}`}>{t[`nav.${cat.id}`]}</span>
+            <i
+              class="fas fa-chevron-down mega-tab-chevron text-[0.55rem] transition-transform duration-200"
+              aria-hidden="true"
+            />
+          </button>
+        ))}
       </nav>
 
       <div id="categoryMore" class="relative shrink-0 flex items-stretch is-collapsed">
@@ -169,7 +178,8 @@ const mobileData = getNavigationCategories();
           <span data-i18n="nav.more">{t['nav.more']}</span>
           <i
             class="fas fa-chevron-down mega-tab-chevron text-[0.55rem] transition-transform duration-200"
-            aria-hidden="true"></i>
+            aria-hidden="true"
+          ></i>
         </button>
         <div
           id="categoryMoreMenu"
@@ -177,18 +187,16 @@ const mobileData = getNavigationCategories();
           role="menu"
           hidden
         >
-          {
-            CATEGORIES.map((cat) => (
-              <button
-                class="category-more-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-left text-text-secondary cursor-pointer"
-                data-more-for={cat.id}
-                role="menuitem"
-              >
-                <i class={`fas ${cat.icon} w-4 text-center text-text-muted`} aria-hidden="true" />
-                <span data-i18n={`nav.${cat.id}`}>{t[`nav.${cat.id}`]}</span>
-              </button>
-            ))
-          }
+          {CATEGORIES.map((cat) => (
+            <button
+              class="category-more-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-left text-text-secondary cursor-pointer"
+              data-more-for={cat.id}
+              role="menuitem"
+            >
+              <i class={`fas ${cat.icon} w-4 text-center text-text-muted`} aria-hidden="true" />
+              <span data-i18n={`nav.${cat.id}`}>{t[`nav.${cat.id}`]}</span>
+            </button>
+          ))}
         </div>
       </div>
     </div>
@@ -205,9 +213,9 @@ const mobileData = getNavigationCategories();
 <nav id="mobileDrawer" class="mobile-drawer" aria-label="Mobile navigation">
   <div class="p-5">
     <div class="flex items-center justify-between mb-6">
-      <span class="font-heading font-semibold text-lg text-text-base" data-i18n="app.title"
-        >{t['app.title']}</span
-      >
+      <span class="font-heading font-semibold text-lg text-text-base" data-i18n="app.title">
+        {t['app.title']}
+      </span>
       <button
         id="mobileMenuClose"
         class="w-9 h-9 flex items-center justify-center text-text-secondary"
@@ -222,49 +230,49 @@ const mobileData = getNavigationCategories();
       <button
         class="mobile-nav-item active w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
         data-category="all"
-        data-i18n="nav.all">{t['nav.all']}</button
+        data-i18n="nav.all"
       >
+        {t['nav.all']}
+      </button>
 
-      {
-        mobileData.map((cat) => (
-          <div class="mobile-accordion" data-accordion={cat.id}>
+      {mobileData.map((cat) => (
+        <div class="mobile-accordion" data-accordion={cat.id}>
+          <button
+            class="mobile-accordion-trigger mobile-nav-item flex items-center w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-text-secondary hover:bg-bg"
+            data-category={cat.id}
+            data-i18n={`nav.${cat.id}`}
+            aria-expanded="false"
+          >
+            <i class={`fas ${cat.icon} mr-2`} />
+            <span data-i18n={`nav.${cat.id}`}>{t[`nav.${cat.id}`]}</span>
+            <span class="ml-auto flex items-center gap-2">
+              <span class="text-xs text-text-muted">{cat.totalCount}</span>
+              <i class="fas fa-chevron-down text-[0.6rem] text-text-muted transition-transform duration-200 mobile-accordion-arrow" />
+            </span>
+          </button>
+          <div class="mobile-accordion-panel pl-6 py-1" hidden>
             <button
-              class="mobile-accordion-trigger mobile-nav-item flex items-center w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-text-secondary hover:bg-bg"
+              class="flex items-center justify-between w-full text-left px-3 py-2 rounded-md text-sm transition-colors text-text-secondary hover:bg-bg hover:text-text-base cursor-pointer bg-transparent border-none"
               data-category={cat.id}
-              data-i18n={`nav.${cat.id}`}
-              aria-expanded="false"
+              data-mobile-viewall
             >
-              <i class={`fas ${cat.icon} mr-2`} />
-              <span data-i18n={`nav.${cat.id}`}>{t[`nav.${cat.id}`]}</span>
-              <span class="ml-auto flex items-center gap-2">
-                <span class="text-xs text-text-muted">{cat.totalCount}</span>
-                <i class="fas fa-chevron-down text-[0.6rem] text-text-muted transition-transform duration-200 mobile-accordion-arrow" />
-              </span>
+              <span data-i18n="mega.viewAll">{t['mega.viewAll']}</span>
+              <span class="text-xs text-text-muted">{cat.totalCount}</span>
             </button>
-            <div class="mobile-accordion-panel pl-6 py-1" hidden>
-              <button
-                class="flex items-center justify-between w-full text-left px-3 py-2 rounded-md text-sm transition-colors text-text-secondary hover:bg-bg hover:text-text-base cursor-pointer bg-transparent border-none"
-                data-category={cat.id}
-                data-mobile-viewall
+            {cat.subcategories.map((sub) => (
+              <a
+                href={sub.href}
+                class="flex items-center justify-between w-full text-left px-3 py-2 rounded-md text-sm transition-colors text-text-secondary hover:bg-bg hover:text-text-base cursor-pointer bg-transparent border-none no-underline"
+                data-subcategory={sub.id}
+                data-subcategory-category={cat.id}
               >
-                <span data-i18n="mega.viewAll">{t['mega.viewAll']}</span>
-                <span class="text-xs text-text-muted">{cat.totalCount}</span>
-              </button>
-              {cat.subcategories.map((sub) => (
-                <a
-                  href={sub.href}
-                  class="flex items-center justify-between w-full text-left px-3 py-2 rounded-md text-sm transition-colors text-text-secondary hover:bg-bg hover:text-text-base cursor-pointer bg-transparent border-none no-underline"
-                  data-subcategory={sub.id}
-                  data-subcategory-category={cat.id}
-                >
-                  <span data-i18n={sub.i18nKey}>{t[sub.i18nKey] || sub.id}</span>
-                  <span class="text-xs text-text-muted">{sub.count}</span>
-                </a>
-              ))}
-            </div>
+                <span data-i18n={sub.i18nKey}>{t[sub.i18nKey] || sub.id}</span>
+                <span class="text-xs text-text-muted">{sub.count}</span>
+              </a>
+            ))}
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
 
     <hr class="border-border mb-4" />
@@ -300,19 +308,19 @@ const mobileData = getNavigationCategories();
     <div class="mb-4">
       <label
         class="text-xs font-medium text-text-muted uppercase tracking-wider mb-2 block"
-        data-i18n="lang.label">{t['lang.label']}</label
+        data-i18n="lang.label"
       >
+        {t['lang.label']}
+      </label>
       <select
         id="languageSelectMobile"
         class="form-control form-select w-full text-sm rounded-lg px-3 py-2.5"
         aria-label="Language"
         data-i18n-aria="lang.label"
       >
-        {
-          availableLanguages.map((lang) => (
-            <option value={lang}>{LANG_NAMES[lang] || lang.toUpperCase()}</option>
-          ))
-        }
+        {availableLanguages.map((lang) => (
+          <option value={lang}>{LANG_NAMES[lang] || lang.toUpperCase()}</option>
+        ))}
       </select>
     </div>
 
@@ -336,8 +344,9 @@ const mobileData = getNavigationCategories();
       <span
         id="favoritesCountMobile"
         class="ml-auto bg-danger text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center hidden"
-        >0</span
       >
+        0
+      </span>
     </button>
   </div>
 </nav>

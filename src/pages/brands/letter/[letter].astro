@@ -44,10 +44,18 @@ const description = `${brands.length} robot brands and companies starting with $
     <section class="border-b border-border bg-surface">
       <div class="max-w-7xl mx-auto px-4 py-10 md:py-12">
         <nav aria-label="Breadcrumb" class="text-sm text-text-muted mb-5">
-          <a href="/" class="hover:text-primary">Home</a>
-          <span aria-hidden="true" class="mx-2">/</span>
-          <a href="/brands/" class="hover:text-primary">Brands</a>
-          <span aria-hidden="true" class="mx-2">/</span>
+          <a href="/" class="hover:text-primary">
+            Home
+          </a>
+          <span aria-hidden="true" class="mx-2">
+            /
+          </span>
+          <a href="/brands/" class="hover:text-primary">
+            Brands
+          </a>
+          <span aria-hidden="true" class="mx-2">
+            /
+          </span>
           <span aria-current="page">{group.label}</span>
         </nav>
         <h1 class="font-heading text-3xl md:text-4xl font-bold">{heading}</h1>
@@ -79,9 +87,11 @@ const description = `${brands.length} robot brands and companies starting with $
           autocomplete="off"
         />
         <p id="brand-search-help" class="text-sm text-text-muted mt-2">
-          Filters this page only. <a href="/brands/" class="text-primary hover:underline"
-            >Search all brands</a
-          > across every letter.
+          Filters this page only.{' '}
+          <a href="/brands/" class="text-primary hover:underline">
+            Search all brands
+          </a>{' '}
+          across every letter.
         </p>
       </div>
       <p
@@ -94,16 +104,20 @@ const description = `${brands.length} robot brands and companies starting with $
         {brands.length} brand profiles
       </p>
       <ul id="brand-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" role="list">
-        {brands.map((brand) => <BrandCard brand={brand} search={getBrandSearchText(brand)} />)}
+        {brands.map((brand) => (
+          <BrandCard brand={brand} search={getBrandSearchText(brand)} />
+        ))}
       </ul>
       <p
         id="brand-empty"
         hidden
         class="rounded-xl border border-border bg-surface p-6 text-text-secondary"
       >
-        No brands on this page match. <a href="/brands/" class="text-primary hover:underline"
-          >Search all brands</a
-        > instead.
+        No brands on this page match.{' '}
+        <a href="/brands/" class="text-primary hover:underline">
+          Search all brands
+        </a>{' '}
+        instead.
       </p>
     </section>
   </main>

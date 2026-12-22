@@ -25,22 +25,20 @@ const detailUrl = `/robot/${robot.id}/`;
     class="block no-underline"
   >
     <div class="card-image">
-      <span class="category-badge" data-i18n={`nav.${robot.category}`}
-        >{t[`nav.${robot.category}`] || robot.category}</span
-      >
-      {
-        robot.image && (
-          <img
-            src={imagePath}
-            alt=""
-            class="card-image-backdrop"
-            aria-hidden="true"
-            width="400"
-            height="300"
-            loading={eager ? 'eager' : 'lazy'}
-          />
-        )
-      }
+      <span class="category-badge" data-i18n={`nav.${robot.category}`}>
+        {t[`nav.${robot.category}`] || robot.category}
+      </span>
+      {robot.image && (
+        <img
+          src={imagePath}
+          alt=""
+          class="card-image-backdrop"
+          aria-hidden="true"
+          width="400"
+          height="300"
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      )}
       <img
         src={imagePath}
         alt={`${robot.model} by ${robot.manufacturer}`}
@@ -54,14 +52,14 @@ const detailUrl = `/robot/${robot.id}/`;
     <div class="card-info">
       <h3>{robot.model}</h3>
       <p class="manufacturer">{robot.manufacturer}</p>
-      <p class="price" data-raw-price={robot.price}>{formattedPrice}</p>
-      {
-        badge && (
-          <span class="project-badge" data-i18n={badge}>
-            {t[badge]}
-          </span>
-        )
-      }
+      <p class="price" data-raw-price={robot.price}>
+        {formattedPrice}
+      </p>
+      {badge && (
+        <span class="project-badge" data-i18n={badge}>
+          {t[badge]}
+        </span>
+      )}
     </div>
   </a>
   <button class="favorite-btn" data-robot-id={robot.id} aria-label="Add to favorites" type="button">
@@ -73,8 +71,10 @@ const detailUrl = `/robot/${robot.id}/`;
     data-compare-id={robot.id}
     aria-label={`Compare ${robot.model}`}
     aria-pressed="false"
-    data-i18n="compare.label">{t['compare.label']}</button
+    data-i18n="compare.label"
   >
+    {t['compare.label']}
+  </button>
 </div>
 
 <script>

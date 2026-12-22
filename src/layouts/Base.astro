@@ -68,9 +68,11 @@ const globalJsonLd = [
     <meta name="description" content={description} />
     <meta
       name="robots"
-      content={noindex
-        ? 'noindex, follow'
-        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+      content={
+        noindex
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      }
     />
     <meta name="author" content={SITE_AUTHOR} />
     <meta name="theme-color" content="#1e40af" />
@@ -98,7 +100,8 @@ const globalJsonLd = [
       defer
       fetchpriority="low"
       data-domain="robodirectory.huskynarr.de"
-      src="https://plausible.io/js/script.js"></script>
+      src="https://plausible.io/js/script.js"
+    ></script>
     <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={spaceGroteskLatin} crossorigin />
     <link
@@ -107,19 +110,19 @@ const globalJsonLd = [
       href={iconsCss}
       onload="this.onload=null;this.rel='stylesheet'"
     />
-    <noscript><link rel="stylesheet" href={iconsCss} /></noscript>
+    <noscript>
+      <link rel="stylesheet" href={iconsCss} />
+    </noscript>
     <script
       type="application/ld+json"
       set:html={JSON.stringify(globalJsonLd).replace(/</g, '\\u003c')}
     />
-    {
-      jsonLd && (
-        <script
-          type="application/ld+json"
-          set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
-        />
-      )
-    }
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+      />
+    )}
     <script is:inline define:vars={{ supportedLanguages }}>
       // Inline appearance and language init to prevent theme/language flashes.
       (function () {
@@ -154,7 +157,9 @@ const globalJsonLd = [
     </script>
   </head>
   <body class="min-h-screen flex flex-col bg-bg text-text-base">
-    <a href="#main" class="skip-to-content">Skip to content</a>
+    <a href="#main" class="skip-to-content">
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

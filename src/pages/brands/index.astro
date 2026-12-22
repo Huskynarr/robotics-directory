@@ -32,8 +32,12 @@ const description =
     <section class="border-b border-border bg-surface">
       <div class="max-w-7xl mx-auto px-4 py-10 md:py-14">
         <nav aria-label="Breadcrumb" class="text-sm text-text-muted mb-5">
-          <a href="/" class="hover:text-primary">Home</a>
-          <span aria-hidden="true" class="mx-2">/</span>
+          <a href="/" class="hover:text-primary">
+            Home
+          </a>
+          <span aria-hidden="true" class="mx-2">
+            /
+          </span>
           <span aria-current="page">Brands</span>
         </nav>
         <h1 class="font-heading text-3xl md:text-4xl font-bold" data-i18n="atlas.brandTitle">
@@ -45,40 +49,38 @@ const description =
         <p class="text-sm text-text-muted mt-3">
           {brands.length} brand profiles · {withModels} with catalog models
         </p>
-        <div
-          class="bg-bg rounded-2xl border border-border p-4 mt-5 flex items-center flex-wrap gap-x-6 gap-y-2"
-        >
+        <div class="bg-bg rounded-2xl border border-border p-4 mt-5 flex items-center flex-wrap gap-x-6 gap-y-2">
           <a
             data-keep-language
             href="/countries/"
             class="inline-flex items-center min-h-11 text-primary font-bold hover:underline gap-2"
           >
-            <i class="fas fa-earth-europe" aria-hidden="true"></i><span data-i18n="atlas.title"
-              >{en['atlas.title']}</span
-            ><i class="fas fa-arrow-right" aria-hidden="true"></i></a
-          >
-          <span class="inline-flex gap-1 text-sm"
-            >{atlas.length}
+            <i class="fas fa-earth-europe" aria-hidden="true"></i>
+            <span data-i18n="atlas.title">{en['atlas.title']}</span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <span class="inline-flex gap-1 text-sm">
+            {atlas.length}
             <span data-i18n="atlas.countries">{en['atlas.countries']}</span> · {sites.length}
-            <span data-i18n="atlas.brands">{en['atlas.brands']}</span></span
-          >
+            <span data-i18n="atlas.brands">{en['atlas.brands']}</span>
+          </span>
           <a
             href="/countries/?region=DACH"
             data-keep-language
-            class="inline-flex items-center min-h-11 underline font-semibold text-primary">DACH</a
+            class="inline-flex items-center min-h-11 underline font-semibold text-primary"
           >
-          {
-            atlas.slice(0, 3).map((c) => (
-              <a
-                data-keep-language
-                class="text-primary min-h-11 inline-flex items-center underline"
-                href={c.path}
-                data-i18n={'country.' + c.code}
-              >
-                {c.name}
-              </a>
-            ))
-          }
+            DACH
+          </a>
+          {atlas.slice(0, 3).map((c) => (
+            <a
+              data-keep-language
+              class="text-primary min-h-11 inline-flex items-center underline"
+              href={c.path}
+              data-i18n={'country.' + c.code}
+            >
+              {c.name}
+            </a>
+          ))}
         </div>
       </div>
     </section>
@@ -133,7 +135,9 @@ const description =
         class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
         role="list"
       >
-        {featured.map((brand) => <BrandCard brand={brand} />)}
+        {featured.map((brand) => (
+          <BrandCard brand={brand} />
+        ))}
       </ul>
       <p
         id="brand-empty"
@@ -142,11 +146,11 @@ const description =
       >
         No brands match your search. Try another brand, alias, category, product theme or model.
       </p>
-      <noscript
-        ><p class="mt-5 text-sm text-text-muted">
+      <noscript>
+        <p class="mt-5 text-sm text-text-muted">
           Enable JavaScript to search, or browse every brand by its first letter above.
-        </p></noscript
-      >
+        </p>
+      </noscript>
     </section>
   </main>
   <FavoritesDrawer />

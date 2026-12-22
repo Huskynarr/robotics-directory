@@ -10,30 +10,28 @@ const { url, start, end, total, currentPage, lastPage } = page;
 const withTrailingSlash = (path: string) => path.replace(/\/?$/, '/');
 ---
 
-{
-  lastPage > 1 && (
-    <nav aria-label="Model pages" class="pagination">
-      <span class="pagination-info">
-        {start + 1}–{end + 1} of {total} models
-      </span>
-      {currentPage > 2 && url.first && (
-        <a class="pagination-btn" href={withTrailingSlash(url.first)}>
-          First
-        </a>
-      )}
-      {url.prev && (
-        <a class="pagination-btn" href={withTrailingSlash(url.prev)} aria-label="Previous page">
-          Previous
-        </a>
-      )}
-      <span class="pagination-info" aria-current="page">
-        Page {currentPage} of {lastPage}
-      </span>
-      {url.next && (
-        <a class="pagination-btn" href={withTrailingSlash(url.next)} aria-label="Next page">
-          Next
-        </a>
-      )}
-    </nav>
-  )
-}
+{lastPage > 1 && (
+  <nav aria-label="Model pages" class="pagination">
+    <span class="pagination-info">
+      {start + 1}–{end + 1} of {total} models
+    </span>
+    {currentPage > 2 && url.first && (
+      <a class="pagination-btn" href={withTrailingSlash(url.first)}>
+        First
+      </a>
+    )}
+    {url.prev && (
+      <a class="pagination-btn" href={withTrailingSlash(url.prev)} aria-label="Previous page">
+        Previous
+      </a>
+    )}
+    <span class="pagination-info" aria-current="page">
+      Page {currentPage} of {lastPage}
+    </span>
+    {url.next && (
+      <a class="pagination-btn" href={withTrailingSlash(url.next)} aria-label="Next page">
+        Next
+      </a>
+    )}
+  </nav>
+)}

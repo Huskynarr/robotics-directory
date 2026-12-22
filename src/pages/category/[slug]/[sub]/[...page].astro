@@ -134,29 +134,35 @@ const jsonLd = [
   <Header />
   <main id="main">
     <section class="relative overflow-hidden border-b border-border">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      </div>
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"></div>
       <div
         class="absolute inset-0 opacity-20"
         style={`background: linear-gradient(135deg, ${catColor}, transparent 60%)`}
-      >
-      </div>
+      ></div>
       <div class="relative max-w-7xl mx-auto px-4 py-10 md:py-14">
         <nav class="text-sm mb-6" aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 flex-wrap text-white/50">
             <li>
-              <a href="/" class="hover:text-white transition-colors" data-i18n="breadcrumb.home"
-                >{t['breadcrumb.home']}</a
-              >
+              <a href="/" class="hover:text-white transition-colors" data-i18n="breadcrumb.home">
+                {t['breadcrumb.home']}
+              </a>
             </li>
-            <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
+            <li aria-hidden="true">
+              <i class="fas fa-chevron-right text-[10px]"></i>
+            </li>
             <li>
-              <a href={`/category/${cat.id}/`} class="hover:text-white transition-colors"
-                >{catLabelPlural}</a
-              >
+              <a href={`/category/${cat.id}/`} class="hover:text-white transition-colors">
+                {catLabelPlural}
+              </a>
             </li>
-            <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
-            <li><span class="text-white/80" aria-current="page">{seo.name}</span></li>
+            <li aria-hidden="true">
+              <i class="fas fa-chevron-right text-[10px]"></i>
+            </li>
+            <li>
+              <span class="text-white/80" aria-current="page">
+                {seo.name}
+              </span>
+            </li>
           </ol>
         </nav>
         <div class="flex items-center gap-4">
@@ -171,68 +177,64 @@ const jsonLd = [
               {seo.name}
             </h1>
             <p class="text-white/60 mt-1">
-              {robots.length} models · {manufacturerTotal} manufacturers{
-                priceSpans.length > 0 && ` · List prices ${priceSpans.join(' · ')}`
-              }
+              {robots.length} models · {manufacturerTotal} manufacturers
+              {priceSpans.length > 0 && ` · List prices ${priceSpans.join(' · ')}`}
             </p>
           </div>
         </div>
         <p class="mt-5 text-white/70 max-w-2xl leading-relaxed">
-          {detail && `${detail}. `}{pageDesc}
+          {detail && `${detail}. `}
+          {pageDesc}
         </p>
 
-        {
-          siblings.length > 0 && (
-            <div class="mt-6 flex flex-wrap gap-2">
+        {siblings.length > 0 && (
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a
+              href={`/category/${cat.id}/`}
+              class="px-3 py-1.5 rounded-full text-sm font-medium text-white/90 transition-colors"
+              style={`background: ${catColor}33; border: 1px solid ${catColor}55`}
+            >
+              All {catLabelPlural.toLowerCase()}
+            </a>
+            {siblings.map((s) => (
               <a
-                href={`/category/${cat.id}/`}
-                class="px-3 py-1.5 rounded-full text-sm font-medium text-white/90 transition-colors"
-                style={`background: ${catColor}33; border: 1px solid ${catColor}55`}
+                href={s.href}
+                class="px-3 py-1.5 rounded-full text-sm font-medium text-white/70 hover:text-white transition-colors border border-white/15 hover:border-white/40"
               >
-                All {catLabelPlural.toLowerCase()}
+                {s.label}
               </a>
-              {siblings.map((s) => (
-                <a
-                  href={s.href}
-                  class="px-3 py-1.5 rounded-full text-sm font-medium text-white/70 hover:text-white transition-colors border border-white/15 hover:border-white/40"
-                >
-                  {s.label}
-                </a>
-              ))}
-            </div>
-          )
-        }
+            ))}
+          </div>
+        )}
       </div>
     </section>
 
     <div class="max-w-7xl mx-auto px-4 py-8">
-      {
-        topManufacturers.length > 1 && (
-          <section class="mb-8" aria-labelledby="top-makers">
-            <h2 id="top-makers" class="font-heading text-lg font-semibold mb-3">
-              Leading manufacturers of {seo.name.toLowerCase()}
-            </h2>
-            <ul class="flex flex-wrap gap-2">
-              {topManufacturers.map((m) => (
-                <li>
-                  {m.href ? (
-                    <a
-                      href={m.href}
-                      class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border hover:border-primary hover:text-primary transition-colors"
-                    >
-                      {m.name} <span class="text-text-muted">({m.count})</span>
-                    </a>
-                  ) : (
-                    <span class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border">
-                      {m.name} <span class="text-text-muted">({m.count})</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )
-      }
+      {topManufacturers.length > 1 && (
+        <section class="mb-8" aria-labelledby="top-makers">
+          <h2 id="top-makers" class="font-heading text-lg font-semibold mb-3">
+            Leading manufacturers of {seo.name.toLowerCase()}
+          </h2>
+          <ul class="flex flex-wrap gap-2">
+            {topManufacturers.map((m) => (
+              <li>
+                {m.href ? (
+                  <a
+                    href={m.href}
+                    class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border hover:border-primary hover:text-primary transition-colors"
+                  >
+                    {m.name} <span class="text-text-muted">({m.count})</span>
+                  </a>
+                ) : (
+                  <span class="inline-block px-3 py-1.5 rounded-lg text-sm border border-border">
+                    {m.name} <span class="text-text-muted">({m.count})</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <h2 class="sr-only">All {seo.name.toLowerCase()}</h2>
       <LandingRobotGrid robots={page.data} />

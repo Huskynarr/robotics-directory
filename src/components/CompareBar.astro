@@ -8,7 +8,9 @@ const t = translations.en;
     <div id="compareBarItems" class="flex items-center gap-2 flex-1 overflow-x-auto scrollbar-hide">
       <!-- Thumbnails injected by JS -->
     </div>
-    <span id="compareBarCount" class="text-sm font-medium text-text-secondary shrink-0">0</span>
+    <span id="compareBarCount" class="text-sm font-medium text-text-secondary shrink-0">
+      0
+    </span>
     <button
       id="compareBarBtn"
       class="px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors shrink-0"
@@ -40,13 +42,17 @@ const t = translations.en;
             hidden
             id="share-comparison"
             class="text-primary underline text-sm font-semibold py-2"
-            data-i18n="pair.link">{t['pair.link']}</a
+            data-i18n="pair.link"
           >
+            {t['pair.link']}
+          </a>
           <button
             id="compareClear"
             class="px-3 py-1.5 rounded-lg text-sm text-text-muted hover:text-danger transition-colors"
-            data-i18n="compare.clear">{t['compare.clear']}</button
+            data-i18n="compare.clear"
           >
+            {t['compare.clear']}
+          </button>
           <button
             id="compareClose"
             class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-bg text-text-secondary transition-colors"

@@ -17,8 +17,10 @@ const t = translations.en;
         <button
           id="clearFavorites"
           class="text-sm text-text-muted hover:text-danger transition-colors"
-          data-i18n="favorites.clear">{t['favorites.clear']}</button
+          data-i18n="favorites.clear"
         >
+          {t['favorites.clear']}
+        </button>
         <button
           id="favoritesClose"
           class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-bg text-text-secondary"
@@ -35,7 +37,9 @@ const t = translations.en;
 
     <div id="noFavorites" class="text-center py-8">
       <i class="fas fa-heart text-3xl text-text-muted mb-3"></i>
-      <p class="text-sm text-text-secondary" data-i18n="favorites.empty">{t['favorites.empty']}</p>
+      <p class="text-sm text-text-secondary" data-i18n="favorites.empty">
+        {t['favorites.empty']}
+      </p>
     </div>
   </div>
 </aside>

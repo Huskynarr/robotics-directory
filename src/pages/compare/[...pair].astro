@@ -55,62 +55,53 @@ const jsonLd = {
 >
   <Header />
   <main id="main" class="min-w-0 w-full max-w-6xl mx-auto px-4 py-8">
-    {
-      pair && (
-        <a
-          data-keep-language
-          class="text-primary underline"
-          href="/compare/"
-          data-i18n="pair.title"
-        >
-          {en['pair.title']}
-        </a>
-      )
-    }
+    {pair && (
+      <a data-keep-language class="text-primary underline" href="/compare/" data-i18n="pair.title">
+        {en['pair.title']}
+      </a>
+    )}
     <h1
       class="font-heading text-3xl md:text-4xl font-bold mt-4"
       data-i18n={pair ? undefined : 'pair.title'}
     >
       {title}
     </h1>
-    {
-      pair ? (
-        <div class="grid md:grid-cols-2 gap-4 mt-6">
-          {pair.models.map((r, i) => (
-            <article class="bg-surface rounded-2xl p-5 border border-border">
-              <a
-                data-keep-language
-                class="flex gap-4 items-center font-semibold text-primary hover:underline"
-                href={'/robot/' + r.id + '/'}
-              >
-                {r.image && (
-                  <img
-                    src={resolveImagePath(r.image)}
-                    width="112"
-                    height="96"
-                    class="object-contain w-28 h-24 bg-white rounded-xl p-1"
-                    alt=""
-                    fetchpriority={i === 0 ? 'high' : 'auto'}
-                  />
-                )}
-                <h2>{getRobotDisplayName(r)}</h2>
-              </a>
-              <p
-                class="text-sm leading-relaxed mt-4 text-text-secondary"
-                lang="en"
-                data-project-de={pairNotesDe[r.id]}
-              >
-                {r.description}
-              </p>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <p class="max-w-3xl mt-4 text-text-secondary" data-i18n="pair.intro">
-          {description}
-        </p>
-      )
-    }
+    {pair ? (
+      <div class="grid md:grid-cols-2 gap-4 mt-6">
+        {pair.models.map((r, i) => (
+          <article class="bg-surface rounded-2xl p-5 border border-border">
+            <a
+              data-keep-language
+              class="flex gap-4 items-center font-semibold text-primary hover:underline"
+              href={'/robot/' + r.id + '/'}
+            >
+              {r.image && (
+                <img
+                  src={resolveImagePath(r.image)}
+                  width="112"
+                  height="96"
+                  class="object-contain w-28 h-24 bg-white rounded-xl p-1"
+                  alt=""
+                  fetchpriority={i === 0 ? 'high' : 'auto'}
+                />
+              )}
+              <h2>{getRobotDisplayName(r)}</h2>
+            </a>
+            <p
+              class="text-sm leading-relaxed mt-4 text-text-secondary"
+              lang="en"
+              data-project-de={pairNotesDe[r.id]}
+            >
+              {r.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <p class="max-w-3xl mt-4 text-text-secondary" data-i18n="pair.intro">
+        {description}
+      </p>
+    )}
     <section
       class="mt-6 min-w-0"
       data-shared-models={pair?.ids.join(',') || ''}
@@ -130,63 +121,68 @@ const jsonLd = {
           class="min-h-11 px-4 rounded-xl bg-primary text-white text-sm font-semibold"
           id="copy-comparison"
           hidden
-          data-i18n="pair.copy">{en['pair.copy']}</button
+          data-i18n="pair.copy"
         >
+          {en['pair.copy']}
+        </button>
       </div>
       <div role="status" id="copy-status" class="text-sm mt-2 text-text-secondary"></div>
-      <p class="text-sm text-text-secondary" data-i18n="pair.foot">{en['pair.foot']}</p>
+      <p class="text-sm text-text-secondary" data-i18n="pair.foot">
+        {en['pair.foot']}
+      </p>
       <div
         id="compareTableContainer"
         tabindex="0"
         role="region"
         aria-labelledby="selection-name"
         class="compare-table relative rounded-2xl border border-border bg-surface p-3 mt-4"
-      >
-      </div>
+      ></div>
     </section>
     <a
       href="/"
       class="inline-flex min-h-12 items-center mt-4 text-primary underline font-semibold"
       data-keep-language
-      data-i18n="pair.browse">{en['pair.browse']}</a
+      data-i18n="pair.browse"
     >
+      {en['pair.browse']}
+    </a>
     <h2 class="mt-7 mb-4 font-heading text-2xl font-bold" data-i18n="pair.review">
       {en['pair.review']}
     </h2>
     <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" role="list">
-      {
-        pairs
-          .filter((p) => p.slug !== pair?.slug)
-          .map((p) => (
-            <li>
-              <a
-                data-keep-language
-                class="h-full block p-4 border border-border bg-surface rounded-xl text-center font-semibold text-primary hover:underline"
-                href={p.path}
-              >
-                <span class="flex items-center justify-center gap-2 mb-3">
-                  {p.models.map((r, i) => (
-                    <>
-                      {i === 1 && <span class="text-xs text-text-secondary">VS</span>}
-                      <img
-                        src={resolveImagePath(r.image)}
-                        loading="lazy"
-                        alt=""
-                        width="112"
-                        height="96"
-                        class="object-contain bg-white w-2/5 max-w-28 h-24 rounded-lg"
-                      />
-                    </>
-                  ))}
-                </span>
-                {p.name}
-              </a>
-            </li>
-          ))
-      }
+      {pairs
+        .filter((p) => p.slug !== pair?.slug)
+        .map((p) => (
+          <li>
+            <a
+              data-keep-language
+              class="h-full block p-4 border border-border bg-surface rounded-xl text-center font-semibold text-primary hover:underline"
+              href={p.path}
+            >
+              <span class="flex items-center justify-center gap-2 mb-3">
+                {p.models.map((r, i) => (
+                  <>
+                    {i === 1 && <span class="text-xs text-text-secondary">VS</span>}
+                    <img
+                      src={resolveImagePath(r.image)}
+                      loading="lazy"
+                      alt=""
+                      width="112"
+                      height="96"
+                      class="object-contain bg-white w-2/5 max-w-28 h-24 rounded-lg"
+                    />
+                  </>
+                ))}
+              </span>
+              {p.name}
+            </a>
+          </li>
+        ))}
     </ul>
   </main>
-  <FavoritesDrawer /><Footer /><CatalogData />
+  <FavoritesDrawer />
+  <Footer />
+  <CatalogData />
   <script>
     import '../../scripts/i18n.js';
     import '../../scripts/dark-mode.js';

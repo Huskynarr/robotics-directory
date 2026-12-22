@@ -17,76 +17,74 @@ const panelData = getNavigationCategories();
   <!-- Subtle circuit-board grid background -->
   <div class="mega-menu-bg absolute inset-0"></div>
 
-  {
-    panelData.map((cat) => (
-      <div
-        class="mega-panel relative max-w-7xl mx-auto px-4 py-6"
-        data-panel={cat.id}
-        hidden
-        role="tabpanel"
-        aria-labelledby={`megatab-${cat.id}`}
-        style={`--cat-accent: ${CATEGORY_COLORS[cat.id] || '#2563eb'}`}
-      >
-        {/* Panel header */}
-        <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10 dark:border-white/5">
-          <div class="flex items-center gap-3">
-            <div class="mega-cat-icon w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg">
-              <i class={`fas ${cat.icon}`} />
-            </div>
-            <div>
-              <span
-                class="font-heading text-base font-bold text-text-base tracking-wide"
-                data-i18n={`nav.${cat.id}`}
-              >
-                {t[`nav.${cat.id}`]}
-              </span>
-              <span class="block text-xs text-text-muted mt-0.5">
-                {cat.totalCount} <span data-i18n="mega.robots">{t['mega.robots']}</span>
-              </span>
-            </div>
+  {panelData.map((cat) => (
+    <div
+      class="mega-panel relative max-w-7xl mx-auto px-4 py-6"
+      data-panel={cat.id}
+      hidden
+      role="tabpanel"
+      aria-labelledby={`megatab-${cat.id}`}
+      style={`--cat-accent: ${CATEGORY_COLORS[cat.id] || '#2563eb'}`}
+    >
+      {/* Panel header */}
+      <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10 dark:border-white/5">
+        <div class="flex items-center gap-3">
+          <div class="mega-cat-icon w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg">
+            <i class={`fas ${cat.icon}`} />
           </div>
-          <button
-            class="mega-view-all group inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer border-none"
-            data-category={cat.id}
-            data-i18n="mega.viewAll"
-          >
-            {t['mega.viewAll']}
-            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5" />
-          </button>
-        </div>
-
-        {/* Subcategory grid */}
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
-          {cat.subcategories.map((sub) => (
-            <a
-              href={sub.href}
-              class="mega-subcategory group relative flex flex-col items-start px-4 py-3.5 rounded-xl text-left transition-all cursor-pointer border no-underline"
-              data-subcategory={sub.id}
-              data-subcategory-category={cat.id}
+          <div>
+            <span
+              class="font-heading text-base font-bold text-text-base tracking-wide"
+              data-i18n={`nav.${cat.id}`}
             >
-              <span
-                class="text-sm font-bold text-text-base group-hover:text-white transition-colors"
-                data-i18n={sub.i18nKey}
-              >
-                {t[sub.i18nKey] || sub.id}
-              </span>
-              <span
-                class="text-xs mt-1 text-text-muted group-hover:text-white/70 transition-colors"
-                data-i18n={sub.detailKey}
-              >
-                {t[sub.detailKey] || ''}
-              </span>
-              <span class="mega-subcategory-count text-xs font-bold mt-2 tabular-nums">
-                {sub.count}
-              </span>
-              {/* Hover glow */}
-              <div class="mega-subcategory-glow absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
-            </a>
-          ))}
+              {t[`nav.${cat.id}`]}
+            </span>
+            <span class="block text-xs text-text-muted mt-0.5">
+              {cat.totalCount} <span data-i18n="mega.robots">{t['mega.robots']}</span>
+            </span>
+          </div>
         </div>
+        <button
+          class="mega-view-all group inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all cursor-pointer border-none"
+          data-category={cat.id}
+          data-i18n="mega.viewAll"
+        >
+          {t['mega.viewAll']}
+          <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-0.5" />
+        </button>
       </div>
-    ))
-  }
+
+      {/* Subcategory grid */}
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+        {cat.subcategories.map((sub) => (
+          <a
+            href={sub.href}
+            class="mega-subcategory group relative flex flex-col items-start px-4 py-3.5 rounded-xl text-left transition-all cursor-pointer border no-underline"
+            data-subcategory={sub.id}
+            data-subcategory-category={cat.id}
+          >
+            <span
+              class="text-sm font-bold text-text-base group-hover:text-white transition-colors"
+              data-i18n={sub.i18nKey}
+            >
+              {t[sub.i18nKey] || sub.id}
+            </span>
+            <span
+              class="text-xs mt-1 text-text-muted group-hover:text-white/70 transition-colors"
+              data-i18n={sub.detailKey}
+            >
+              {t[sub.detailKey] || ''}
+            </span>
+            <span class="mega-subcategory-count text-xs font-bold mt-2 tabular-nums">
+              {sub.count}
+            </span>
+            {/* Hover glow */}
+            <div class="mega-subcategory-glow absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
 </div>
 
 <style>

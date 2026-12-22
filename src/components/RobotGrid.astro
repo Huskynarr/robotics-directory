@@ -12,9 +12,9 @@ const { robots, total } = Astro.props;
 <section class="pt-2 pb-8 md:pt-4 md:pb-12" aria-label="Robot catalog" id="robotGrid">
   <div class="max-w-6xl mx-auto px-4">
     <h2 class="mb-1 md:mb-3 min-h-5 text-sm font-semibold text-text-secondary">
-      <span id="catalogResultCount" role="status" aria-atomic="true"
-        >Robots ({total.toLocaleString('en')})</span
-      >
+      <span id="catalogResultCount" role="status" aria-atomic="true">
+        Robots ({total.toLocaleString('en')})
+      </span>
     </h2>
     <div
       id="robotsGrid"
@@ -22,7 +22,9 @@ const { robots, total } = Astro.props;
       class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5"
       role="list"
     >
-      {robots.map((robot, index) => <RobotCard robot={robot} index={index} />)}
+      {robots.map((robot, index) => (
+        <RobotCard robot={robot} index={index} />
+      ))}
     </div>
 
     <div id="noResults" class="hidden text-center py-16">

@@ -119,7 +119,9 @@ const coverage = [
     <!-- Heading -->
     <div class="mb-8">
       <nav class="text-sm text-text-muted mb-2">
-        <a href="/" class="hover:text-primary transition-colors" data-i18n="nav.home">Home</a>
+        <a href="/" class="hover:text-primary transition-colors" data-i18n="nav.home">
+          Home
+        </a>
         <span class="mx-1">/</span>
         <span data-i18n="stats.title">Statistics</span>
       </nav>
@@ -133,26 +135,26 @@ const coverage = [
         Live insights across the whole catalog — generated at build time from {total} robot entries.
       </p>
       <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary font-medium">
-        <a class="hover:underline" href="/catalog.jsonl" download="catalog.jsonl"
-          >Download catalog (JSONL)</a
-        >
-        <a class="hover:underline" href="/videos/">Watch robot demos</a>
+        <a class="hover:underline" href="/catalog.jsonl" download="catalog.jsonl">
+          Download catalog (JSONL)
+        </a>
+        <a class="hover:underline" href="/videos/">
+          Watch robot demos
+        </a>
       </div>
     </div>
 
     <!-- KPI cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-      {
-        kpis.map((k) => (
-          <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-1">
-            <i class={`fas ${k.icon} text-primary text-lg mb-1`} />
-            <span class="text-3xl font-bold text-text-base tabular-nums">{k.value}</span>
-            <span class="text-sm text-text-secondary" data-i18n={k.i18n}>
-              {k.label}
-            </span>
-          </div>
-        ))
-      }
+      {kpis.map((k) => (
+        <div class="bg-surface border border-border rounded-xl p-5 flex flex-col gap-1">
+          <i class={`fas ${k.icon} text-primary text-lg mb-1`} />
+          <span class="text-3xl font-bold text-text-base tabular-nums">{k.value}</span>
+          <span class="text-sm text-text-secondary" data-i18n={k.i18n}>
+            {k.label}
+          </span>
+        </div>
+      ))}
     </section>
 
     <section class="mb-12" aria-labelledby="coverage-heading">
@@ -167,36 +169,34 @@ const coverage = [
         </div>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {
-          coverage.map((item) => (
-            <article class="stats-chart-row bg-surface border border-border rounded-xl p-4">
-              <div class="flex items-center justify-between gap-3 mb-3">
-                <span class="flex items-center gap-2 font-semibold text-text-base">
-                  <i class={`fas ${item.icon} text-primary`} aria-hidden="true" />
-                  {item.label}
-                </span>
-                <strong class="text-text-base tabular-nums">{item.percent}%</strong>
-              </div>
-              <div
-                class="h-2.5 rounded-full bg-bg overflow-hidden border border-border"
-                role="progressbar"
-                aria-label={`${item.label} coverage`}
-                aria-valuenow={item.percent}
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <span
-                  class="stats-chart-bar block h-full bg-primary rounded-full"
-                  style={`width:${item.percent}%`}
-                  title={`${item.percent}% ${item.label} coverage`}
-                />
-              </div>
-              <p class="text-xs text-text-muted mt-2 tabular-nums">
-                {item.value} of {total} robots
-              </p>
-            </article>
-          ))
-        }
+        {coverage.map((item) => (
+          <article class="stats-chart-row bg-surface border border-border rounded-xl p-4">
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="flex items-center gap-2 font-semibold text-text-base">
+                <i class={`fas ${item.icon} text-primary`} aria-hidden="true" />
+                {item.label}
+              </span>
+              <strong class="text-text-base tabular-nums">{item.percent}%</strong>
+            </div>
+            <div
+              class="h-2.5 rounded-full bg-bg overflow-hidden border border-border"
+              role="progressbar"
+              aria-label={`${item.label} coverage`}
+              aria-valuenow={item.percent}
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span
+                class="stats-chart-bar block h-full bg-primary rounded-full"
+                style={`width:${item.percent}%`}
+                title={`${item.percent}% ${item.label} coverage`}
+              />
+            </div>
+            <p class="text-xs text-text-muted mt-2 tabular-nums">
+              {item.value} of {total} robots
+            </p>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -209,29 +209,27 @@ const coverage = [
         Robots by category
       </h2>
       <div class="bg-surface border border-border rounded-xl p-5 space-y-3">
-        {
-          byCategory.map((c) => (
-            <a
-              href={`/category/${c.id}/`}
-              class="stats-chart-row group flex items-center gap-3 no-underline"
-            >
-              <span class="w-32 shrink-0 flex items-center gap-2 text-sm text-text-base">
-                <i class={`fas ${c.icon}`} style={`color:${c.color}`} />
-                <span data-i18n={`nav.${c.id}`}>{c.label}</span>
-              </span>
-              <span class="flex-1 h-6 rounded bg-bg overflow-hidden">
-                <span
-                  class="stats-chart-bar block h-full rounded transition-all group-hover:opacity-80"
-                  style={`width:${Math.round((c.count / maxCat) * 100)}%;background:${c.color}`}
-                  title={`${c.count} ${c.label} robots`}
-                />
-              </span>
-              <span class="w-12 text-right text-sm font-semibold text-text-base tabular-nums">
-                {c.count}
-              </span>
-            </a>
-          ))
-        }
+        {byCategory.map((c) => (
+          <a
+            href={`/category/${c.id}/`}
+            class="stats-chart-row group flex items-center gap-3 no-underline"
+          >
+            <span class="w-32 shrink-0 flex items-center gap-2 text-sm text-text-base">
+              <i class={`fas ${c.icon}`} style={`color:${c.color}`} />
+              <span data-i18n={`nav.${c.id}`}>{c.label}</span>
+            </span>
+            <span class="flex-1 h-6 rounded bg-bg overflow-hidden">
+              <span
+                class="stats-chart-bar block h-full rounded transition-all group-hover:opacity-80"
+                style={`width:${Math.round((c.count / maxCat) * 100)}%;background:${c.color}`}
+                title={`${c.count} ${c.label} robots`}
+              />
+            </span>
+            <span class="w-12 text-right text-sm font-semibold text-text-base tabular-nums">
+              {c.count}
+            </span>
+          </a>
+        ))}
       </div>
     </section>
 
@@ -246,29 +244,27 @@ const coverage = [
           Top manufacturers
         </h2>
         <div class="bg-surface border border-border rounded-xl p-5 space-y-2.5">
-          {
-            topManufacturers.map((m, i) => (
-              <a
-                href={`/?mfr=${encodeURIComponent(m.name)}`}
-                class="stats-chart-row group flex items-center gap-3 no-underline"
-              >
-                <span class="w-5 text-right text-xs text-text-muted tabular-nums">{i + 1}</span>
-                <span class="w-36 shrink-0 truncate text-sm text-text-base" title={m.name}>
-                  {m.name}
-                </span>
-                <span class="flex-1 h-4 rounded bg-bg overflow-hidden">
-                  <span
-                    class="stats-chart-bar block h-full rounded bg-primary transition-all group-hover:opacity-80"
-                    style={`width:${Math.round((m.count / maxMfr) * 100)}%`}
-                    title={`${m.name}: ${m.count} robots`}
-                  />
-                </span>
-                <span class="w-8 text-right text-sm font-semibold text-text-base tabular-nums">
-                  {m.count}
-                </span>
-              </a>
-            ))
-          }
+          {topManufacturers.map((m, i) => (
+            <a
+              href={`/?mfr=${encodeURIComponent(m.name)}`}
+              class="stats-chart-row group flex items-center gap-3 no-underline"
+            >
+              <span class="w-5 text-right text-xs text-text-muted tabular-nums">{i + 1}</span>
+              <span class="w-36 shrink-0 truncate text-sm text-text-base" title={m.name}>
+                {m.name}
+              </span>
+              <span class="flex-1 h-4 rounded bg-bg overflow-hidden">
+                <span
+                  class="stats-chart-bar block h-full rounded bg-primary transition-all group-hover:opacity-80"
+                  style={`width:${Math.round((m.count / maxMfr) * 100)}%`}
+                  title={`${m.name}: ${m.count} robots`}
+                />
+              </span>
+              <span class="w-8 text-right text-sm font-semibold text-text-base tabular-nums">
+                {m.count}
+              </span>
+            </a>
+          ))}
         </div>
         <p class="text-xs text-text-muted mt-2">
           <span data-i18n="stats.soloNote">Manufacturers with a single model:</span>
@@ -285,65 +281,61 @@ const coverage = [
           Price distribution
         </h2>
         <div class="bg-surface border border-border rounded-xl p-5 space-y-3 mb-4">
-          {
-            buckets.map((b) => (
-              <div class="stats-chart-row flex items-center gap-3">
-                <span class="w-28 shrink-0 text-sm text-text-secondary">{b.label}</span>
-                <span class="flex-1 h-5 rounded bg-bg overflow-hidden">
-                  <span
-                    class="stats-chart-bar block h-full rounded bg-accent transition-all"
-                    style={`width:${maxBucket ? Math.round((b.count / maxBucket) * 100) : 0}%`}
-                    title={`${b.label}: ${b.count} robots`}
-                  />
-                </span>
-                <span class="w-10 text-right text-sm font-semibold text-text-base tabular-nums">
-                  {b.count}
-                </span>
-              </div>
-            ))
-          }
+          {buckets.map((b) => (
+            <div class="stats-chart-row flex items-center gap-3">
+              <span class="w-28 shrink-0 text-sm text-text-secondary">{b.label}</span>
+              <span class="flex-1 h-5 rounded bg-bg overflow-hidden">
+                <span
+                  class="stats-chart-bar block h-full rounded bg-accent transition-all"
+                  style={`width:${maxBucket ? Math.round((b.count / maxBucket) * 100) : 0}%`}
+                  title={`${b.label}: ${b.count} robots`}
+                />
+              </span>
+              <span class="w-10 text-right text-sm font-semibold text-text-base tabular-nums">
+                {b.count}
+              </span>
+            </div>
+          ))}
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div class="bg-surface border border-border rounded-xl p-3 text-center">
-            <div class="text-xs text-text-muted mb-0.5" data-i18n="stats.median">Median</div>
+            <div class="text-xs text-text-muted mb-0.5" data-i18n="stats.median">
+              Median
+            </div>
             <div class="text-lg font-bold text-text-base">{usd(median)}</div>
           </div>
-          {
-            cheapest && (
-              <a
-                href={`/robot/${cheapest.id}/`}
-                class="bg-surface border border-border rounded-xl p-3 text-center no-underline hover:border-primary transition-colors"
-              >
-                <div class="text-xs text-text-muted mb-0.5" data-i18n="stats.cheapest">
-                  Cheapest
-                </div>
-                <div class="text-lg font-bold text-text-base">
-                  {usd(getPriceValue(cheapest.price))}
-                </div>
-                <div class="text-[11px] text-text-muted truncate">
-                  {cheapest.manufacturer} {cheapest.model}
-                </div>
-              </a>
-            )
-          }
-          {
-            priciest && (
-              <a
-                href={`/robot/${priciest.id}/`}
-                class="bg-surface border border-border rounded-xl p-3 text-center no-underline hover:border-primary transition-colors"
-              >
-                <div class="text-xs text-text-muted mb-0.5" data-i18n="stats.priciest">
-                  Most expensive
-                </div>
-                <div class="text-lg font-bold text-text-base">
-                  {usd(getPriceValue(priciest.price))}
-                </div>
-                <div class="text-[11px] text-text-muted truncate">
-                  {priciest.manufacturer} {priciest.model}
-                </div>
-              </a>
-            )
-          }
+          {cheapest && (
+            <a
+              href={`/robot/${cheapest.id}/`}
+              class="bg-surface border border-border rounded-xl p-3 text-center no-underline hover:border-primary transition-colors"
+            >
+              <div class="text-xs text-text-muted mb-0.5" data-i18n="stats.cheapest">
+                Cheapest
+              </div>
+              <div class="text-lg font-bold text-text-base">
+                {usd(getPriceValue(cheapest.price))}
+              </div>
+              <div class="text-[11px] text-text-muted truncate">
+                {cheapest.manufacturer} {cheapest.model}
+              </div>
+            </a>
+          )}
+          {priciest && (
+            <a
+              href={`/robot/${priciest.id}/`}
+              class="bg-surface border border-border rounded-xl p-3 text-center no-underline hover:border-primary transition-colors"
+            >
+              <div class="text-xs text-text-muted mb-0.5" data-i18n="stats.priciest">
+                Most expensive
+              </div>
+              <div class="text-lg font-bold text-text-base">
+                {usd(getPriceValue(priciest.price))}
+              </div>
+              <div class="text-[11px] text-text-muted truncate">
+                {priciest.manufacturer} {priciest.model}
+              </div>
+            </a>
+          )}
         </div>
         <p class="text-xs text-text-muted mt-2">
           <span data-i18n="stats.priceNote">Based on</span>
@@ -362,14 +354,12 @@ const coverage = [
         Most common capabilities
       </h2>
       <div class="bg-surface border border-border rounded-xl p-5 flex flex-wrap gap-2">
-        {
-          topTags.map((t) => (
-            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-bg border border-border text-sm text-text-base">
-              {prettyTag(t.tag)}
-              <span class="text-xs font-semibold text-text-muted tabular-nums">{t.count}</span>
-            </span>
-          ))
-        }
+        {topTags.map((t) => (
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-bg border border-border text-sm text-text-base">
+            {prettyTag(t.tag)}
+            <span class="text-xs font-semibold text-text-muted tabular-nums">{t.count}</span>
+          </span>
+        ))}
       </div>
     </section>
 

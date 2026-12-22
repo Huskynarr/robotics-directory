@@ -125,11 +125,6 @@ const videoLd = videoId
   type="application/ld+json"
   set:html={JSON.stringify(breadcrumbLd).replace(/</g, '\\u003c')}
 />
-{
-  videoLd && (
-    <script
-      type="application/ld+json"
-      set:html={JSON.stringify(videoLd).replace(/</g, '\\u003c')}
-    />
-  )
-}
+{videoLd && (
+  <script type="application/ld+json" set:html={JSON.stringify(videoLd).replace(/</g, '\\u003c')} />
+)}

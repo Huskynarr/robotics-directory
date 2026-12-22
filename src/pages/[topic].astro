@@ -53,20 +53,17 @@ const columns = [
   <Header />
   <main id="main">
     <div class="project-intro">
-      <div
-        class="mx-auto max-w-6xl px-4 py-8 md:py-12 grid gap-7 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_22rem] items-center"
-      >
+      <div class="mx-auto max-w-6xl px-4 py-8 md:py-12 grid gap-7 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_22rem] items-center">
         <div>
           <div class="flex flex-wrap gap-3 items-center text-sm text-white">
-            <span
-              class="inline-flex gap-1 rounded-md bg-teal-100 text-teal-950 px-2.5 py-1 font-bold"
-              >{robots.length}
-              <span data-i18n="hero.statRobots">{en['hero.statRobots']}</span></span
-            >
-            <span class="inline-flex gap-1"
-              ><span data-i18n="open.checked">{en['open.checked']}</span>
-              <time datetime={projectReviewDate}>{projectReviewDate}</time></span
-            >
+            <span class="inline-flex gap-1 rounded-md bg-teal-100 text-teal-950 px-2.5 py-1 font-bold">
+              {robots.length}
+              <span data-i18n="hero.statRobots">{en['hero.statRobots']}</span>
+            </span>
+            <span class="inline-flex gap-1">
+              <span data-i18n="open.checked">{en['open.checked']}</span>
+              <time datetime={projectReviewDate}>{projectReviewDate}</time>
+            </span>
           </div>
           <h1
             class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold mt-4 text-white [overflow-wrap:anywhere]"
@@ -86,15 +83,16 @@ const columns = [
               href={topic.catalog}
               class="min-h-12 inline-flex items-center gap-2 font-bold bg-white text-primary-dark rounded-xl px-5 hover:underline"
             >
-              <i class="fas fa-sliders" aria-hidden="true"></i><span data-i18n="open.catalog"
-                >{en['open.catalog']}</span
-              >
+              <i class="fas fa-sliders" aria-hidden="true"></i>
+              <span data-i18n="open.catalog">{en['open.catalog']}</span>
             </a>
             <a
               href="#method"
               class="inline-flex items-center min-h-12 underline text-white"
-              data-i18n="open.how">{en['open.how']}</a
+              data-i18n="open.how"
             >
+              {en['open.how']}
+            </a>
           </div>
         </div>
         <a
@@ -110,29 +108,28 @@ const columns = [
             height="240"
             fetchpriority="high"
           />
-          <span class="flex-1 w-full text-sm flex justify-between items-center gap-3"
-            ><span>{featured.model} · {featured.manufacturer}</span><i
-              class="fas fa-arrow-right"
-              aria-hidden="true"></i></span
-          >
+          <span class="flex-1 w-full text-sm flex justify-between items-center gap-3">
+            <span>
+              {featured.model} · {featured.manufacturer}
+            </span>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </span>
         </a>
       </div>
     </div>
     <div class="mx-auto max-w-6xl px-4 py-7">
       <nav class="flex flex-wrap gap-2" aria-label={en['open.topics']} data-i18n-aria="open.topics">
-        {
-          openTopics.map((item) => (
-            <a
-              data-keep-language
-              href={item.path}
-              aria-current={item.slug === topic.slug ? 'page' : undefined}
-              class="topic-link min-h-12 px-4 inline-flex items-center rounded-full text-sm font-semibold border border-border hover:underline"
-              data-i18n={item.titleKey}
-            >
-              {item.title}
-            </a>
-          ))
-        }
+        {openTopics.map((item) => (
+          <a
+            data-keep-language
+            href={item.path}
+            aria-current={item.slug === topic.slug ? 'page' : undefined}
+            class="topic-link min-h-12 px-4 inline-flex items-center rounded-full text-sm font-semibold border border-border hover:underline"
+            data-i18n={item.titleKey}
+          >
+            {item.title}
+          </a>
+        ))}
       </nav>
       <section aria-labelledby="formats" class="mt-8">
         <h2 class="font-heading text-2xl font-bold" id="formats" data-i18n="open.formats">
@@ -152,58 +149,58 @@ const columns = [
           class="project-scroll mt-5 border border-border rounded-2xl overflow-auto"
         >
           <table class="w-full text-sm text-left">
-            <caption class="sr-only" data-i18n={titleKey}>{title}</caption>
-            <thead
-              ><tr>
-                <th scope="col" data-i18n="open.models">{en['open.models']}</th>
-                {
-                  columns.map((label) => (
-                    <th scope="col" data-i18n={label}>
-                      {en[label]}
-                    </th>
-                  ))
-                }
-              </tr></thead
-            >
+            <caption class="sr-only" data-i18n={titleKey}>
+              {title}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="open.models">
+                  {en['open.models']}
+                </th>
+                {columns.map((label) => (
+                  <th scope="col" data-i18n={label}>
+                    {en[label]}
+                  </th>
+                ))}
+              </tr>
+            </thead>
             <tbody>
-              {
-                robots.map((robot) => {
-                  const project = robot.openProject;
-                  return (
-                    <tr>
-                      <th scope="row">
-                        <a
-                          class="block text-primary hover:underline"
-                          data-keep-language
-                          href={`/robot/${robot.id}/#open-project`}
-                        >
-                          {robot.model}
-                          <span class="block text-xs text-text-secondary font-medium mt-1">
-                            {robot.manufacturer}
-                          </span>
-                        </a>
-                      </th>
-                      <td>{project.hardware || '—'}</td>
-                      <td>{project.software || '—'}</td>
-                      {formats.map((mode) => (
-                        <td class="text-center">
-                          {project.modes?.includes(mode) ? (
-                            <>
-                              <i aria-hidden="true" class="fas fa-circle-check text-primary" />
-                              <span class="sr-only" data-i18n="open.yes">
-                                {en['open.yes']}
-                              </span>
-                            </>
-                          ) : (
-                            '—'
-                          )}
-                        </td>
-                      ))}
-                      <td data-project-de={project.buildCostDe}>{project.buildCost || '—'}</td>
-                    </tr>
-                  );
-                })
-              }
+              {robots.map((robot) => {
+                const project = robot.openProject;
+                return (
+                  <tr>
+                    <th scope="row">
+                      <a
+                        class="block text-primary hover:underline"
+                        data-keep-language
+                        href={`/robot/${robot.id}/#open-project`}
+                      >
+                        {robot.model}
+                        <span class="block text-xs text-text-secondary font-medium mt-1">
+                          {robot.manufacturer}
+                        </span>
+                      </a>
+                    </th>
+                    <td>{project.hardware || '—'}</td>
+                    <td>{project.software || '—'}</td>
+                    {formats.map((mode) => (
+                      <td class="text-center">
+                        {project.modes?.includes(mode) ? (
+                          <>
+                            <i aria-hidden="true" class="fas fa-circle-check text-primary" />
+                            <span class="sr-only" data-i18n="open.yes">
+                              {en['open.yes']}
+                            </span>
+                          </>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
+                    ))}
+                    <td data-project-de={project.buildCostDe}>{project.buildCost || '—'}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
@@ -212,38 +209,48 @@ const columns = [
         id="method"
         class="my-8 p-5 md:p-7 rounded-2xl bg-surface border border-border scroll-mt-32"
       >
-        <h2 class="font-heading font-bold text-xl" data-i18n="open.how">{en['open.how']}</h2>
+        <h2 class="font-heading font-bold text-xl" data-i18n="open.how">
+          {en['open.how']}
+        </h2>
         <p class="mt-2 text-text-secondary leading-relaxed max-w-4xl" data-i18n="open.criteria">
           {en['open.criteria']}
         </p>
         <div class="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm text-primary font-semibold">
-          <a class="underline" href="https://oshwa.org/definition/"
-            >Open Source Hardware Association</a
-          >
+          <a class="underline" href="https://oshwa.org/definition/">
+            Open Source Hardware Association
+          </a>
           <a
             class="underline"
             data-keep-language
             href="/?source=hardware"
-            data-i18n="filters.source.hardware">{en['filters.source.hardware']}</a
+            data-i18n="filters.source.hardware"
           >
+            {en['filters.source.hardware']}
+          </a>
           <a
             class="underline"
             data-keep-language
             href="/?source=software"
-            data-i18n="filters.source.software">{en['filters.source.software']}</a
+            data-i18n="filters.source.software"
           >
+            {en['filters.source.software']}
+          </a>
           <a
             class="underline"
             data-keep-language
             href="/?source=restricted"
-            data-i18n="filters.source.restricted">{en['filters.source.restricted']}</a
+            data-i18n="filters.source.restricted"
           >
+            {en['filters.source.restricted']}
+          </a>
           <a
             class="underline"
             data-keep-language
             href="/?source=unconfirmed"
-            data-i18n="filters.source.unconfirmed">{en['filters.source.unconfirmed']}</a
+            data-i18n="filters.source.unconfirmed"
           >
+            {en['filters.source.unconfirmed']}
+          </a>
         </div>
       </section>
     </div>

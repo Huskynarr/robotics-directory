@@ -78,23 +78,25 @@ const jsonLd = [
       class="relative overflow-hidden border-b border-border"
       style={`--cat-color: ${catColor}`}
     >
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      </div>
+      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"></div>
       <div
         class="absolute inset-0 opacity-20"
         style={`background: linear-gradient(135deg, ${catColor}, transparent 60%)`}
-      >
-      </div>
+      ></div>
       <div class="relative max-w-7xl mx-auto px-4 py-10 md:py-14">
         <nav class="text-sm mb-6" aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 flex-wrap text-white/50">
             <li>
-              <a href="/" class="hover:text-white transition-colors" data-i18n="breadcrumb.home"
-                >{t['breadcrumb.home']}</a
-              >
+              <a href="/" class="hover:text-white transition-colors" data-i18n="breadcrumb.home">
+                {t['breadcrumb.home']}
+              </a>
             </li>
-            <li aria-hidden="true"><i class="fas fa-chevron-right text-[10px]"></i></li>
-            <li><span class="text-white/80">{catLabelPlural}</span></li>
+            <li aria-hidden="true">
+              <i class="fas fa-chevron-right text-[10px]"></i>
+            </li>
+            <li>
+              <span class="text-white/80">{catLabelPlural}</span>
+            </li>
           </ol>
         </nav>
         <div class="flex items-center gap-4">
@@ -108,32 +110,32 @@ const jsonLd = [
             <h1 class="font-heading text-2xl md:text-4xl font-bold text-white tracking-wide">
               {catLabelPlural}
             </h1>
-            <p class="text-white/60 mt-1">{robots.length} models · {manufacturers} manufacturers</p>
+            <p class="text-white/60 mt-1">
+              {robots.length} models · {manufacturers} manufacturers
+            </p>
           </div>
         </div>
         <p class="mt-5 text-white/70 max-w-2xl leading-relaxed">{pageDesc}</p>
 
-        {
-          subcats.length > 0 && (
-            <div class="mt-6 flex flex-wrap gap-2">
+        {subcats.length > 0 && (
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a
+              href={`/?category=${cat.id}`}
+              class="px-3 py-1.5 rounded-full text-sm font-medium text-white/90 transition-colors"
+              style={`background: ${catColor}33; border: 1px solid ${catColor}55`}
+            >
+              {t['mega.viewAll']} · {robots.length}
+            </a>
+            {subcats.map((sub) => (
               <a
-                href={`/?category=${cat.id}`}
-                class="px-3 py-1.5 rounded-full text-sm font-medium text-white/90 transition-colors"
-                style={`background: ${catColor}33; border: 1px solid ${catColor}55`}
+                href={sub.href}
+                class="px-3 py-1.5 rounded-full text-sm font-medium text-white/70 hover:text-white transition-colors border border-white/15 hover:border-white/40"
               >
-                {t['mega.viewAll']} · {robots.length}
+                {sub.label}
               </a>
-              {subcats.map((sub) => (
-                <a
-                  href={sub.href}
-                  class="px-3 py-1.5 rounded-full text-sm font-medium text-white/70 hover:text-white transition-colors border border-white/15 hover:border-white/40"
-                >
-                  {sub.label}
-                </a>
-              ))}
-            </div>
-          )
-        }
+            ))}
+          </div>
+        )}
       </div>
     </section>
 

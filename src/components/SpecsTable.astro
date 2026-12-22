@@ -121,56 +121,25 @@ const additionalSpecs = Object.entries(robot)
   }));
 ---
 
-{
-  review && (
-    <p class="text-sm text-text-muted mb-4" data-i18n="spec.reviewScope">
-      {t['spec.reviewScope']}
-    </p>
-  )
-}
+{review && (
+  <p class="text-sm text-text-muted mb-4" data-i18n="spec.reviewScope">
+    {t['spec.reviewScope']}
+  </p>
+)}
 <table class="specs-table">
   <tbody>
-    {
-      specsToShow.map((spec) => {
-        const val = robot[spec.key];
-        if (!val || typeof val !== 'string' || val.trim() === '' || val.trim().startsWith('N/A'))
-          return null;
-        const display =
-          spec.format === 'price'
-            ? formatPrice(val, 'en', (k: string, fb: string) => fb || k)
-            : formatSpec(val, 'en');
-        return (
-          <tr>
-            <td>
-              <span data-i18n={spec.labelKey}>{t[spec.labelKey]}</span>
-              {review?.fields[spec.key] && (
-                <a
-                  href={review.sources[0].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="block whitespace-normal text-xs text-primary hover:underline mt-1"
-                  data-spec-source={spec.key}
-                  data-review-status={review.fields[spec.key].status}
-                  title={review.fields[spec.key].note || review.sources[0].name}
-                >
-                  <span data-i18n="spec.sourceReview">{t['spec.sourceReview']}</span>
-                  {' · '}
-                  <time datetime={review.sources[0].checkedAt}>{review.sources[0].checkedAt}</time>
-                </a>
-              )}
-            </td>
-            <td data-spec-key={spec.key} data-raw-value={val}>
-              {display}
-            </td>
-          </tr>
-        );
-      })
-    }
-    {
-      additionalSpecs.map((spec) => (
+    {specsToShow.map((spec) => {
+      const val = robot[spec.key];
+      if (!val || typeof val !== 'string' || val.trim() === '' || val.trim().startsWith('N/A'))
+        return null;
+      const display =
+        spec.format === 'price'
+          ? formatPrice(val, 'en', (k: string, fb: string) => fb || k)
+          : formatSpec(val, 'en');
+      return (
         <tr>
           <td>
-            {spec.label}
+            <span data-i18n={spec.labelKey}>{t[spec.labelKey]}</span>
             {review?.fields[spec.key] && (
               <a
                 href={review.sources[0].url}
@@ -187,11 +156,36 @@ const additionalSpecs = Object.entries(robot)
               </a>
             )}
           </td>
-          <td data-spec-key={spec.key} data-raw-value={spec.value}>
-            {formatSpec(spec.value, 'en')}
+          <td data-spec-key={spec.key} data-raw-value={val}>
+            {display}
           </td>
         </tr>
-      ))
-    }
+      );
+    })}
+    {additionalSpecs.map((spec) => (
+      <tr>
+        <td>
+          {spec.label}
+          {review?.fields[spec.key] && (
+            <a
+              href={review.sources[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block whitespace-normal text-xs text-primary hover:underline mt-1"
+              data-spec-source={spec.key}
+              data-review-status={review.fields[spec.key].status}
+              title={review.fields[spec.key].note || review.sources[0].name}
+            >
+              <span data-i18n="spec.sourceReview">{t['spec.sourceReview']}</span>
+              {' · '}
+              <time datetime={review.sources[0].checkedAt}>{review.sources[0].checkedAt}</time>
+            </a>
+          )}
+        </td>
+        <td data-spec-key={spec.key} data-raw-value={spec.value}>
+          {formatSpec(spec.value, 'en')}
+        </td>
+      </tr>
+    ))}
   </tbody>
 </table>

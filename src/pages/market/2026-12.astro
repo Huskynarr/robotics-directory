@@ -61,49 +61,45 @@ const jsonLd = {
         </p>
         <h1 class="font-heading text-3xl font-bold md:text-4xl">{title}</h1>
         <p class="mt-4 max-w-3xl text-text-secondary leading-relaxed">
-          Compare {marketEntries.length} models and families, from stationary assembly arms to wheeled
-          robots in factories and homes. Dates refer to announcements and reports. Check the status of
-          each platform before planning a purchase.
+          Compare {marketEntries.length} models and families, from stationary assembly arms to
+          wheeled robots in factories and homes. Dates refer to announcements and reports. Check the
+          status of each platform before planning a purchase.
         </p>
         <nav class="mt-5 flex flex-wrap gap-2" aria-label="Filter the full catalog by design">
-          {
-            Object.keys(ROBOT_FORMS).map((key) => (
-              <a
-                href={`/?form=${key}`}
-                class="rounded-full border border-border px-3 py-2 text-sm font-semibold text-text-base hover:border-primary"
-                data-i18n={`filters.form.${key}`}
-              >
-                {en[`filters.form.${key}`]}
-              </a>
-            ))
-          }
+          {Object.keys(ROBOT_FORMS).map((key) => (
+            <a
+              href={`/?form=${key}`}
+              class="rounded-full border border-border px-3 py-2 text-sm font-semibold text-text-base hover:border-primary"
+              data-i18n={`filters.form.${key}`}
+            >
+              {en[`filters.form.${key}`]}
+            </a>
+          ))}
         </nav>
       </div>
     </div>
     <div class="mx-auto max-w-6xl px-4 py-8 space-y-10">
-      {
-        sections.map((section) => (
-          <section aria-labelledby={section.id}>
-            <h2 class="font-heading text-xl font-bold mb-4" id={section.id}>
-              {section.name}
-            </h2>
-            <div class="grid md:grid-cols-2 gap-4">
-              {section.entries.map((entry) => (
-                <article class="rounded-xl border border-border bg-surface p-5 min-w-0">
-                  <h3 class="font-heading text-lg font-bold mb-2 flex flex-wrap gap-x-4 gap-y-1">
-                    {entry.robots.map((robot) => (
-                      <a class="text-primary hover:underline" href={`/robot/${robot.id}/`}>
-                        {getRobotDisplayName(robot)}
-                      </a>
-                    ))}
-                  </h3>
-                  <MarketNote entry={entry} />
-                </article>
-              ))}
-            </div>
-          </section>
-        ))
-      }
+      {sections.map((section) => (
+        <section aria-labelledby={section.id}>
+          <h2 class="font-heading text-xl font-bold mb-4" id={section.id}>
+            {section.name}
+          </h2>
+          <div class="grid md:grid-cols-2 gap-4">
+            {section.entries.map((entry) => (
+              <article class="rounded-xl border border-border bg-surface p-5 min-w-0">
+                <h3 class="font-heading text-lg font-bold mb-2 flex flex-wrap gap-x-4 gap-y-1">
+                  {entry.robots.map((robot) => (
+                    <a class="text-primary hover:underline" href={`/robot/${robot.id}/`}>
+                      {getRobotDisplayName(robot)}
+                    </a>
+                  ))}
+                </h3>
+                <MarketNote entry={entry} />
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </main>
   <Footer />
