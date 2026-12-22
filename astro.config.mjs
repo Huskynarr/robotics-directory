@@ -70,5 +70,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // Astro leaves its own `cookie` dependency external in the prerender bundle. pnpm does not
+    // hoist it, so Node could pick up an unrelated older copy from a parent directory.
+    environments: { prerender: { resolve: { noExternal: ['cookie'] } } },
   },
 });
