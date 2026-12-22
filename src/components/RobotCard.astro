@@ -65,15 +65,9 @@ const detailUrl = `/robot/${robot.id}/`;
   <button class="favorite-btn" data-robot-id={robot.id} aria-label="Add to favorites" type="button">
     <i class="far fa-heart"></i>
   </button>
-  <button
-    class="compare-add-btn"
-    type="button"
-    data-compare-id={robot.id}
-    aria-label={`Compare ${robot.model}`}
-    aria-pressed="false"
-    data-i18n="compare.label"
-  >
-    {t['compare.label']}
+  <button class="compare-add-btn" type="button" data-compare-id={robot.id} aria-pressed="false">
+    <span data-i18n="compare.label">{t['compare.label']}</span>
+    <span class="sr-only">{robot.model}</span>
   </button>
 </div>
 

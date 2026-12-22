@@ -46,8 +46,8 @@ const { brand, search } = Astro.props;
   <a
     href={`/brands/${brand.id}/`}
     class="inline-flex min-h-6 items-center gap-1 mt-5 text-sm font-semibold text-primary hover:underline"
-    aria-label={`View ${brand.name} brand profile`}
   >
-    View brand profile <span aria-hidden="true">→</span>
+    View brand profile<span class="sr-only">: {brand.name}</span>
+    <span aria-hidden="true">→</span>
   </a>
 </li>
