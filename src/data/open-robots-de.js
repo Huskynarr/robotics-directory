@@ -37,6 +37,8 @@ export const projectNotesDe = {
   'clearpath-robotics-turtlebot-4-lite': turtlebot4,
   'comau-e-do':
     'Comau beschreibt die Steuerung von e.DO als offen. Auf der Produktseite fehlt eine konkrete Lizenz für die gesamte Baugruppe.',
+  'ecovacs-bajie':
+    'Das SDK umfasst Steuerschnittstellen, Beispiele und Kursnotebooks für Bajie. Die mechanische Konstruktion ist nicht Teil des Repositorys.',
   'enactic-openarm-1-0':
     'Für Führungs- und Folgearm von OpenArm 1.0 gibt es STEP-Dateien, Druckteile und Schaltpläne. Wähle im Hardware-Repository die passende Version.',
   'enactic-openarm-2-0':
@@ -86,6 +88,8 @@ export const projectNotesDe = {
   'kinova-movo': 'Kinova veröffentlicht die ROS-Software für MOVO unter einer BSD-Lizenz.',
   'leju-robot-kuavo-3-0':
     'Die öffentlichen ROS-Pakete für Kuavo decken mehrere Generationen ab. Prüfe vor der Auswahl eines Entwicklungszweigs, ob er Version 3.0 unterstützt.',
+  'luwu-dynamics-xgo-duck':
+    'Konstruktion, Druckdaten und Platinendateien dürfen nur nicht kommerziell genutzt werden. Für die separate Laufzeitsoftware ist keine übergreifende Lizenz angegeben.',
   'luwu-dynamics-xgo-lite3':
     'Das Trainingsprojekt von Luwu enthält Laufaufgaben für Lite3 in der Simulation und beim bestärkenden Lernen.',
   'luwu-dynamics-xgo-rider':

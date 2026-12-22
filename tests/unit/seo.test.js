@@ -23,6 +23,9 @@ describe('robot page search metadata', () => {
     expect(getReferencePublisher('https://robotsguide.com/robots/kuri')).toBe('IEEE Robots Guide');
     expect(getReferencePublisher('https://www.ithome.com/1/043/534.htm')).toBe('IT Home');
     expect(getReferencePublisher('https://m.ithome.com/html/1036498.htm')).toBe('IT Home');
+    expect(getReferencePublisher('https://www.eurekalert.org/news-releases/1155760')).toBe(
+      'EurekAlert!',
+    );
     expect(
       getReferencePublisher('https://www.ubtrobot.com/cn/humanoid/products/walker-s3/'),
     ).toBeNull();
