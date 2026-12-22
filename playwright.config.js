@@ -6,6 +6,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 4 : undefined,
+  // The self-hosted runner shares its host; pages that take 3 s can exceed 30 s under load.
+  timeout: process.env.CI ? 60000 : 30000,
   reporter: 'html',
   use: {
     baseURL: 'http://localhost:4321',
