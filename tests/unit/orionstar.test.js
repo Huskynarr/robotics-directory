@@ -14,7 +14,7 @@ const legacy = () => all.find((r) => r.id === 'orion-star-lucki-zhaocaibao');
 
 describe('OrionStar current lineup and regional specification boundaries', () => {
   it('includes X1 and the five service robots without treating accessories or software as new models', () => {
-    expect(all.filter((r) => r.manufacturer === 'OrionStar')).toHaveLength(19);
+    expect(all.filter((r) => r.manufacturer === 'OrionStar')).toHaveLength(22);
     for (const id of [
       'x1',
       'greetingbot-ad',
@@ -136,7 +136,7 @@ describe('OrionStar current lineup and regional specification boundaries', () =>
       expect(matchesSubcategoryFilter(robot(id), commercialCleaning.filter)).toBe(true);
     }
     const brand = getAllBrands().find((b) => b.id === 'orionstar-robotics');
-    expect(brand.robots).toHaveLength(20);
+    expect(brand.robots).toHaveLength(23);
     expect(getCompanyInsights(brand).primary.highlights.join(' ')).toContain(
       'regional/revision equivalence is not certified',
     );
