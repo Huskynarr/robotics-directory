@@ -861,7 +861,15 @@ for (const [subcategory, product, otherProduct, search] of [
       await page.locator(`#mobileDrawer [data-subcategory="${subcategory}"]`).click();
     } else {
       await page.locator(`[data-megatab="${category}"]`).click();
-      await page.locator(`#megaMenu [data-subcategory="${subcategory}"]`).click();
+      const link = page.locator(`#megaMenu [data-subcategory="${subcategory}"]`);
+      await expect(link).toBeVisible();
+      // A click retried during the fade-in scrolls the page, and scrolling closes the menu.
+      await page
+        .locator('#megaMenu')
+        .evaluate((menu) =>
+          Promise.allSettled(menu.getAnimations({ subtree: true }).map((a) => a.finished)),
+        );
+      await link.click();
     }
     await expect(page).toHaveURL(new RegExp(`sub=${subcategory}`));
     await expect(page.locator('#robotsGrid .robot-card').first()).toHaveAttribute(
