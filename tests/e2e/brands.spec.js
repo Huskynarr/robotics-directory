@@ -881,6 +881,20 @@ for (const [subcategory, product, otherProduct, search] of [
   });
 }
 
+test('clicking a category tab keeps the menu that hovering opened', async ({ page, viewport }) => {
+  test.skip(viewport.width < 768, 'The mega menu is desktop only');
+  await page.goto('/');
+  const tab = page.locator('[data-megatab="commercial"]');
+  const link = page.locator('#megaMenu [data-subcategory="commercial-telepresence"]');
+  await tab.hover();
+  await expect(link).toBeVisible();
+  await tab.click();
+  await expect(tab).toHaveAttribute('aria-expanded', 'true');
+  await expect(link).toBeVisible();
+  await tab.click();
+  await expect(tab).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('comparison includes depth and payload rather than hiding category-specific specifications', async ({
   page,
 }) => {

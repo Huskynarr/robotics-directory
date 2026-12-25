@@ -3,6 +3,7 @@
  */
 
 let openPanel = null;
+let openedByHover = false;
 let hoverTimeout = null;
 let closeTimeout = null;
 
@@ -24,7 +25,11 @@ function setupDesktop() {
     tab.addEventListener('mouseenter', () => {
       clearTimeout(closeTimeout);
       clearTimeout(hoverTimeout);
-      hoverTimeout = setTimeout(() => openMegaPanel(tab.dataset.megatab), HOVER_DELAY);
+      hoverTimeout = setTimeout(() => {
+        if (openPanel === tab.dataset.megatab) return;
+        openMegaPanel(tab.dataset.megatab);
+        openedByHover = true;
+      }, HOVER_DELAY);
     });
 
     tab.addEventListener('mouseleave', () => {
@@ -37,7 +42,10 @@ function setupDesktop() {
       clearTimeout(hoverTimeout);
       clearTimeout(closeTimeout);
       const catId = tab.dataset.megatab;
-      if (openPanel === catId) {
+      if (openPanel === catId && openedByHover) {
+        // The pointer already opened this panel: the first click keeps it open.
+        openedByHover = false;
+      } else if (openPanel === catId) {
         closeMegaMenu();
       } else {
         openMegaPanel(catId);
@@ -98,6 +106,7 @@ function openMegaPanel(catId) {
     panel.hidden = false;
     megaMenu.classList.add('open');
     openPanel = catId;
+    openedByHover = false;
 
     panel.querySelectorAll('.mega-subcategory').forEach((card, i) => {
       card.style.animationDelay = `${i * 40}ms`;
@@ -123,6 +132,7 @@ function closeMegaMenu() {
     p.hidden = true;
   });
   openPanel = null;
+  openedByHover = false;
 
   document.querySelectorAll('[data-megatab]').forEach((tab) => {
     tab.classList.remove('mega-tab-open');
