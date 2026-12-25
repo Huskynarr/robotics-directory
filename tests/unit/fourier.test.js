@@ -16,7 +16,7 @@ const highlights = (model) => getProductInsights(robot(model).id).highlights.joi
 describe('Fourier configuration and manufacturer-source boundaries', () => {
   it('retains named generations, editions and a desktop platform without promoting software or sensors', () => {
     const brand = getAllBrands().find((entry) => entry.id === 'fourier');
-    expect(brand.modelCount).toBe(19);
+    expect(brand.modelCount).toBe(20);
     for (const model of [
       'GR-3C',
       'GR-3C Ultra',
