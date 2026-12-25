@@ -1,0 +1,1 @@
+import"./dark-mode.DawPnucR.js";import"./favorites.BHqRpRib.js";import"./compare.BFO13Gun.js";document.querySelectorAll(`.robot-card .favorite-btn`).forEach(e=>{e.addEventListener(`click`,t=>{t.preventDefault(),t.stopPropagation(),e.dataset.robotId&&window.__toggleFavorite&&window.__toggleFavorite(e.dataset.robotId)})});
