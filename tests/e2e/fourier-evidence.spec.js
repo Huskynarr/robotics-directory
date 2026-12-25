@@ -25,11 +25,11 @@ async function compare(page) {
   return page.locator('#compareTableContainer');
 }
 
-test('brand profile exposes eighteen distinct models and configurations with dated company scope', async ({
+test('brand profile exposes nineteen distinct models and configurations with dated company scope', async ({
   page,
 }) => {
   await page.goto(brand);
-  await expect(page.locator('main .robot-card')).toHaveCount(18);
+  await expect(page.locator('main .robot-card')).toHaveCount(19);
   await expect(page.locator('section[aria-labelledby="company-focus"]')).toContainText(
     'formerly Fourier Intelligence',
   );
