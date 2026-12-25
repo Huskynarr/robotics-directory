@@ -22,7 +22,7 @@ async function compare(page) {
 }
 test('brand lists X1 and keeps the separate regional identity', async ({ page }) => {
   await page.goto('/brands/orionstar-robotics/');
-  await expect(page.locator('main .robot-card')).toHaveCount(23);
+  await expect(page.locator('main .robot-card')).toHaveCount(24);
   await expect(page.locator('main .robot-card[data-robot-id="orionstar-x1"]')).toBeVisible();
   await expect(
     page.locator('main .robot-card[data-robot-id="orion-star-lucki-zhaocaibao"]'),

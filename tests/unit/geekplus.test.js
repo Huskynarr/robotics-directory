@@ -123,10 +123,21 @@ describe('Geek+ model identity and measured scope', () => {
   });
   it('keeps cycle life, resource dates and ROI wording out of robot lifetime, launch and offers', () => {
     const geek = all.filter((r) => r.manufacturer === 'Geek+');
-    expect(geek).toHaveLength(33);
+    expect(geek).toHaveLength(40);
     for (const r of geek) {
-      // Press-documented launches (Gino 1: 10 Feb 2026, RoboShuttle Hyper: 12 Aug 2026), not resource dates.
-      if (!['Gino 1', 'RoboShuttle Hyper'].includes(r.model)) expect(r.releaseDate).toBe('');
+      // Press-documented launches, not resource dates.
+      const launched = {
+        'Gino 1': '2026',
+        'RoboShuttle Hyper': '2026',
+        Lavender: '2020',
+        Jasmin: '2020',
+        M600C: '2020',
+        M1000C: '2020',
+        M1000T: '2020',
+        F16R: '2019',
+        F35C: '2020',
+      };
+      expect(r.releaseDate).toBe(launched[r.model] || '');
       expect(r.ipRating).toBe('');
       expect(getStructuredOffer(r.price)).toBeNull();
       expect(r.batteryLife).not.toMatch(/2000|years|24x7/);
