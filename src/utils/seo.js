@@ -105,7 +105,6 @@ const publishers = new Map([
   ['ifanr.com', 'ifanr'],
   ['163.com', 'NetEase'],
   ['tech.ifeng.com', 'iFeng'],
-  ['interestingengineering.com', 'Interesting Engineering'],
   ['absolutegeeks.com', 'Absolute Geeks'],
   ['stdaily.com', 'Science and Technology Daily'],
   ['fonearena.com', 'Fone Arena'],
