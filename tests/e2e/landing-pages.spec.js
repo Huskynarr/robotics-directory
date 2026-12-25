@@ -55,10 +55,11 @@ test('sitemaps and model metadata agree about published URLs', async ({ page, re
   expect(pageSitemap).toContain('/category/commercial/2/</loc>');
   expect(pageSitemap).not.toContain('/category/commercial/passenger-mobility/');
   const images = await (await request.get('/sitemap-images.xml')).text();
-  const path = '/robot/dreame-w10-pro/';
+  // An entry whose photo is still hosted externally.
+  const path = '/robot/deep-robotics-yunju/';
   await page.goto(path);
   const image = await page.locator('meta[property="og:image"]').getAttribute('content');
-  expect(new URL(image).hostname).toBe('global.dreametech.com');
+  expect(new URL(image).hostname).toBe('www.globaltimes.cn');
   expect(images).toContain(image);
   const product = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .map((value) => JSON.parse(value))
