@@ -9,19 +9,6 @@ import '../styles/global.css';
 
 const { allRobots } = getAllRobots();
 
-// Slim payload for the client-side finder — only the fields the scorer needs.
-const robotsLite = allRobots.map((r) => ({
-  id: r.id,
-  manufacturer: r.manufacturer,
-  model: r.model,
-  category: r.category,
-  price: r.price || '',
-  image: r.image || '',
-  tagsArray: r.tagsArray || [],
-  ageRange: r.ageRange || '',
-  releaseDate: r.releaseDate || '',
-}));
-
 const title = `Robot Finder – find the right robot in a few questions | ${SITE_NAME}`;
 const description = `Answer a few quick questions and we match you to the best robot from ${allRobots.length} models across ${CATEGORIES.length} categories — by purpose, budget and the features that matter to you.`;
 const canonical = `${SITE_URL}/finder/`;
@@ -381,11 +368,6 @@ const jsonLd = {
       margin-bottom: 0.35rem;
     }
   </style>
-
-  <!-- Embed slim robot data for the client-side finder -->
-  <script is:inline define:vars={{ robotsLite: JSON.stringify(robotsLite) }}>
-    window.__ROBOTS_DATA__ = JSON.parse(robotsLite);
-  </script>
 
   <script>
     import '../scripts/finder.js';

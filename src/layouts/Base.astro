@@ -5,8 +5,8 @@ import { SITE_URL, SITE_NAME, SITE_AUTHOR, GOOGLE_VERIFICATION } from '../config
 import { translations } from '../data/translations.js';
 // Same files the @fontsource CSS in global.css references, so the preload is reused.
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-// Icon font: loaded without blocking render, like the CDN copy it replaces.
-import iconsCss from '@fortawesome/fontawesome-free/css/all.min.css?url';
+// Only the icons in use (see scripts/build-icons.mjs), loaded without blocking render.
+import iconsCss from '../assets/icons/icons.css?url';
 import spaceGroteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 
 const { allRobots } = getAllRobots();

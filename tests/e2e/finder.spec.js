@@ -45,6 +45,24 @@ test.describe('Robot Finder', () => {
     expect(href).toMatch(/^\/robot\/.+\/$/);
   });
 
+  test('offers another attempt when the robots cannot be loaded', async ({ page }) => {
+    let blocked = true;
+    await page.route('**/finder-data.json', (route) =>
+      blocked ? route.abort() : route.continue(),
+    );
+    await page.locator('#finderStep .finder-option[data-value="humanoid"]').click();
+    await expect(page.locator('#finderStep .finder-option-title').first()).toContainText('USD');
+    await page.locator('#finderStep .finder-option[data-value="any"]').click();
+    await page.locator('#finderStep .finder-option[data-value="r2"]').waitFor();
+    await page.locator('#finderStep .finder-option[data-value="any"]').click();
+    await page.locator('#finderSkip').click();
+    const retry = page.locator('#finderRetry');
+    await expect(retry).toBeVisible();
+    blocked = false;
+    await retry.click();
+    await expect(page.locator('#finderResults .finder-result').first()).toBeVisible();
+  });
+
   test('skipping features still produces results', async ({ page }) => {
     await page.locator('#finderStep .finder-option[data-value="humanoid"]').click();
     await page.waitForTimeout(350);

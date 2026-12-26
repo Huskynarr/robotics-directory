@@ -30,6 +30,12 @@ const UI = {
     de: 'Aus dem ganzen Katalog nach deinen Antworten sortiert.',
   },
   match: { en: 'match', de: 'Treffer' },
+  loading: { en: 'Loading your matches…', de: 'Treffer werden geladen…' },
+  loadFailed: {
+    en: 'The robots could not be loaded.',
+    de: 'Die Roboter konnten nicht geladen werden.',
+  },
+  retry: { en: 'Try again', de: 'Erneut versuchen' },
   restart: { en: 'Start over', de: 'Neu starten' },
   refine: { en: 'Change answers', de: 'Antworten ändern' },
   viewAll: { en: 'Browse all in the catalog', de: 'Alle im Katalog ansehen' },
@@ -422,6 +428,24 @@ const AGE_BONUS = 25;
 const RECENCY_BONUS = 20;
 
 let ROBOTS = [];
+let robotsRequest;
+
+/** Only the result list needs the catalog, so it loads once the visitor starts answering. */
+function loadRobots() {
+  robotsRequest ||= fetch('/finder-data.json')
+    .then((response) => {
+      if (!response.ok) throw new Error('Finder data unavailable');
+      return response.json();
+    })
+    .then((rows) => {
+      ROBOTS = rows;
+    })
+    .catch((error) => {
+      robotsRequest = undefined; // allow another attempt
+      throw error;
+    });
+  return robotsRequest;
+}
 const answers = { need: null, budget: null, recency: null, features: [], age: null };
 let index = 0;
 
@@ -663,6 +687,7 @@ function renderNav(id, isMulti) {
 }
 
 function onOption(stepId, value) {
+  loadRobots().catch(() => {}); // renderResults reports a failure
   if (stepId === 'features') {
     const i = answers.features.indexOf(value);
     if (i >= 0) answers.features.splice(i, 1);
@@ -721,7 +746,26 @@ function resultCard(entry, pct) {
   </a>`;
 }
 
+function renderPendingResults(failed) {
+  const wizard = document.getElementById('finderWizard');
+  const results = document.getElementById('finderResults');
+  wizard.classList.add('hidden');
+  results.classList.remove('hidden');
+  results.innerHTML = `
+    <div class="finder-empty" role="status">
+      <i class="fas fa-robot"></i>
+      <h3>${escapeHTML(L(failed ? UI.loadFailed : UI.loading))}</h3>
+      ${failed ? `<button type="button" id="finderRetry" class="finder-btn finder-btn-primary">${escapeHTML(L(UI.retry))}</button>` : ''}
+    </div>`;
+  document.getElementById('finderRetry')?.addEventListener('click', renderResults);
+}
+
 function renderResults() {
+  if (!ROBOTS.length) {
+    renderPendingResults(false);
+    loadRobots().then(renderResults, () => renderPendingResults(true));
+    return;
+  }
   renderProgress();
   const bar = document.getElementById('finderProgressBar');
   if (bar) bar.style.width = '100%';
@@ -795,7 +839,6 @@ function rerender() {
 }
 
 function start() {
-  ROBOTS = window.__ROBOTS_DATA__ || [];
   if (!stepEl()) return;
   // Re-render in the new language when the visitor switches it in the header.
   document.addEventListener('languageChanged', (e) => {

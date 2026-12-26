@@ -16,6 +16,7 @@
     "format:check": "prettier --check src/",
     "audit:data": "node scripts/audit-data.mjs",
     "audit:data:links": "node scripts/audit-data.mjs --links",
+    "icons": "node scripts/build-icons.mjs",
     "sync:open-robots": "node scripts/sync-open-robots.mjs",
     "research:refresh": "node scripts/audit-competitor-coverage.mjs && python3 scripts/refresh-competitor-gaps.py && node scripts/export-competitor-review.mjs",
     "test:unit": "vitest run",
@@ -34,6 +35,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@10.15.0",
