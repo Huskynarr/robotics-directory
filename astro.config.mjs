@@ -70,6 +70,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // The Content Security Policy only allows fonts from our own files, not data: URLs.
+    build: { assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined) },
     // Astro leaves its own `cookie` dependency external in the prerender bundle. pnpm does not
     // hoist it, so Node could pick up an unrelated older copy from a parent directory.
     environments: { prerender: { resolve: { noExternal: ['cookie'] } } },
