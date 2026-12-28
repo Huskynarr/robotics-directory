@@ -52,7 +52,8 @@ for (const robot of allRobots) {
     const imagePath = path.resolve('public', robot.image.replace(/^\//, ''));
     if (!fs.existsSync(imagePath)) {
       errors.push(`${robot.id}: missing image ${robot.image}`);
-    } else {
+    } else if (!robot.image.includes('/series/')) {
+      // Series photos are shared on purpose and carry a visible hint.
       const hash = crypto.createHash('sha256').update(fs.readFileSync(imagePath)).digest('hex');
       addToMap(imageHashes, hash, `${robot.id} (${robot.image})`);
     }
@@ -90,7 +91,8 @@ if (process.argv.includes('--links')) {
   };
   await Promise.all(Array.from({ length: 16 }, worker));
   const inaccessible = results.filter(
-    ({ status }) => status === 'network' || (Number(status) >= 400 && ![401, 403, 429].includes(status)),
+    ({ status }) =>
+      status === 'network' || (Number(status) >= 400 && ![401, 403, 429].includes(status)),
   );
   for (const result of inaccessible) {
     warnings.push(`${result.id}: URL returned ${result.status} (${result.url})`);

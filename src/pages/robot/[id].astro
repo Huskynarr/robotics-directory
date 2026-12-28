@@ -24,6 +24,7 @@ import {
   extractYouTubeId,
   parseGallery,
   getPriceValue,
+  isSeriesImage,
 } from '../../utils/format.js';
 import { CATEGORIES, CATEGORY_LABELS, CATEGORY_COLORS } from '../../data/categories.js';
 import { translations } from '../../data/translations.js';
@@ -276,6 +277,7 @@ const quickSpecs = [
               fetchpriority="high"
               width="800"
               height="600"
+              aria-describedby={isSeriesImage(robot.image) ? 'seriesImageNote' : undefined}
             />
             {allImages.length > 1 && (
               <div class="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2.5 py-1 rounded-full backdrop-blur-sm">
@@ -284,6 +286,15 @@ const quickSpecs = [
               </div>
             )}
           </div>
+          {isSeriesImage(robot.image) && (
+            <p
+              id="seriesImageNote"
+              class="px-3 pb-2 text-center text-sm text-text-secondary"
+              data-i18n="image.seriesNote"
+            >
+              {t['image.seriesNote']}
+            </p>
+          )}
           <!-- Thumbnail strip -->
           {allImages.length > 1 && (
             <div
@@ -560,6 +571,11 @@ const quickSpecs = [
                     width="400"
                     height="300"
                   />
+                  {isSeriesImage(r.image) && (
+                    <span class="series-badge" data-i18n="image.series">
+                      {t['image.series']}
+                    </span>
+                  )}
                 </div>
                 <div class="card-info">
                   <h3 class="text-sm">{r.model}</h3>

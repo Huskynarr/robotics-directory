@@ -1,6 +1,12 @@
 // Guided robot finder: a small wizard that scores every robot in the catalog
 // against the visitor's answers and shows the best matches with reasons.
-import { formatPrice, getPriceValue, resolveImagePath, escapeHTML } from '../utils/format.js';
+import {
+  formatPrice,
+  getPriceValue,
+  resolveImagePath,
+  isSeriesImage,
+  escapeHTML,
+} from '../utils/format.js';
 
 // Mirror i18n.js language detection so the wizard matches the rest of the page.
 // Only en/de have dedicated copy here; every other language falls back to en.
@@ -30,6 +36,7 @@ const UI = {
     de: 'Aus dem ganzen Katalog nach deinen Antworten sortiert.',
   },
   match: { en: 'match', de: 'Treffer' },
+  seriesPhoto: { en: 'Series photo', de: 'Serienbild' },
   loading: { en: 'Loading your matches…', de: 'Treffer werden geladen…' },
   loadFailed: {
     en: 'The robots could not be loaded.',
@@ -736,6 +743,7 @@ function resultCard(entry, pct) {
       <span class="category-badge">${escapeHTML(cat)}</span>
       ${pct != null ? `<span class="finder-match-badge">${pct}% ${escapeHTML(L(UI.match))}</span>` : ''}
       <img src="${escapeHTML(img)}" alt="${escapeHTML(r.model + ' by ' + r.manufacturer)}" loading="lazy" width="400" height="300" />
+      ${isSeriesImage(r.image) ? `<span class="series-badge">${escapeHTML(L(UI.seriesPhoto))}</span>` : ''}
     </div>
     <div class="card-info">
       <h3>${escapeHTML(r.model)}</h3>

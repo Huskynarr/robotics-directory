@@ -77,6 +77,8 @@ const base = {
   'compare.title': 'Compare Robots',
   'compare.clear': 'Clear All',
   'compare.label': 'Compare',
+  'image.series': 'Series photo',
+  'image.seriesNote': 'The photo shows the series, not necessarily this exact model.',
   'compare.minimum': 'Add at least two robots to compare them.',
   'compare.specification': 'Specification',
   'spec.manufacturer': 'Manufacturer',

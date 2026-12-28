@@ -1,5 +1,5 @@
 ---
-import { resolveImagePath, formatPrice } from '../utils/format.js';
+import { resolveImagePath, formatPrice, isSeriesImage } from '../utils/format.js';
 import { projectBadge } from '../utils/open-robots.js';
 import { translations } from '../data/translations.js';
 
@@ -48,6 +48,11 @@ const detailUrl = `/robot/${robot.id}/`;
         width="400"
         height="300"
       />
+      {isSeriesImage(robot.image) && (
+        <span class="series-badge" data-i18n="image.series">
+          {t['image.series']}
+        </span>
+      )}
     </div>
     <div class="card-info">
       <h3>{robot.model}</h3>

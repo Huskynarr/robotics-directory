@@ -230,3 +230,8 @@ export function extractYouTubeId(url) {
   }
   return null;
 }
+
+/** Shared photos of a model series live in a `series` folder and need a hint next to them. */
+export function isSeriesImage(imagePath) {
+  return /(?:^|\/)images\/[a-z-]+\/series\//.test(imagePath || '');
+}

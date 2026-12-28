@@ -1,5 +1,6 @@
 ---
-import { resolveImagePath, formatPrice } from '../utils/format.js';
+import { resolveImagePath, formatPrice, isSeriesImage } from '../utils/format.js';
+import { translations } from '../data/translations.js';
 
 interface Props {
   robots: Array<Record<string, string>>;
@@ -20,6 +21,11 @@ const { robots } = Astro.props;
           width="400"
           height="300"
         />
+        {isSeriesImage(robot.image) && (
+          <span class="series-badge" data-i18n="image.series">
+            {translations.en['image.series']}
+          </span>
+        )}
       </div>
       <div class="card-info">
         <h3 class="text-sm">{robot.model}</h3>

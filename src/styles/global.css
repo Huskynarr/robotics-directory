@@ -398,6 +398,11 @@ button:disabled {
   color: #ffffff;
   border-color: #3b82f6;
 }
+.robot-card .series-badge {
+  @apply absolute bottom-2 left-2 z-10 px-2 py-0.5 rounded text-xs font-medium;
+  background: #1f2937;
+  color: #ffffff;
+}
 
 html[data-i18n-loading] [data-i18n],
 html[data-i18n-loading] [data-i18n-placeholder] {

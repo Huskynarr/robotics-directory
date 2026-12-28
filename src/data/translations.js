@@ -4,6 +4,8 @@ import { en, directoryLabels } from './translations-en.js';
 export const translations = {
   en,
   de: {
+    'image.series': 'Serienbild',
+    'image.seriesNote': 'Die Abbildung zeigt die Baureihe, nicht unbedingt genau dieses Modell.',
     'app.title': 'Robotik Verzeichnis',
     'lang.label': 'Sprache',
     'darkMode.dark': 'Zum Dunkelmodus wechseln',
@@ -217,6 +219,8 @@ export const translations = {
     'filters.ip.any': 'Beliebige IP-Schutzart',
   },
   fr: {
+    'image.series': 'Photo de la gamme',
+    'image.seriesNote': 'La photo montre la gamme, pas forcément ce modèle précis.',
     'app.title': 'Répertoire de Robotique',
     'lang.label': 'Langue',
     'darkMode.dark': 'Passer en mode sombre',
@@ -398,6 +402,8 @@ export const translations = {
     'filters.ip.any': 'Tout indice IP',
   },
   es: {
+    'image.series': 'Foto de la serie',
+    'image.seriesNote': 'La foto muestra la serie, no necesariamente este modelo exacto.',
     'app.title': 'Directorio de Robótica',
     'lang.label': 'Idioma',
     'darkMode.dark': 'Cambiar a modo oscuro',
@@ -578,6 +584,8 @@ export const translations = {
     'filters.ip.any': 'Cualquier grado IP',
   },
   zh: {
+    'image.series': '系列图片',
+    'image.seriesNote': '图片展示的是该系列，不一定是此具体型号。',
     'app.title': '机器人目录',
     'lang.label': '语言',
     'darkMode.dark': '切换到深色模式',
@@ -757,6 +765,8 @@ export const translations = {
     'filters.ip.any': '任意防护等级',
   },
   ja: {
+    'image.series': 'シリーズ画像',
+    'image.seriesNote': '写真はシリーズを示すもので、このモデルそのものとは限りません。',
     'app.title': 'ロボティクスディレクトリ',
     'lang.label': '言語',
     'darkMode.dark': 'ダークモードに切り替え',
@@ -936,6 +946,8 @@ export const translations = {
     'filters.ip.any': 'すべてのIP等級',
   },
   ko: {
+    'image.series': '시리즈 사진',
+    'image.seriesNote': '사진은 시리즈를 보여 주며, 정확히 이 모델이 아닐 수 있습니다.',
     'app.title': '로봇 디렉토리',
     'lang.label': '언어',
     'darkMode.dark': '다크 모드로 전환',
@@ -1115,6 +1127,8 @@ export const translations = {
     'filters.ip.any': '모든 IP 등급',
   },
   pt: {
+    'image.series': 'Foto da série',
+    'image.seriesNote': 'A foto mostra a série, não necessariamente este modelo exato.',
     'app.title': 'Diretório de Robótica',
     'lang.label': 'Idioma',
     'darkMode.dark': 'Mudar para modo escuro',
@@ -1295,6 +1309,8 @@ export const translations = {
     'filters.ip.any': 'Qualquer grau de proteção IP',
   },
   it: {
+    'image.series': 'Foto della serie',
+    'image.seriesNote': 'La foto mostra la serie, non necessariamente questo modello esatto.',
     'app.title': 'Directory di Robotica',
     'lang.label': 'Lingua',
     'darkMode.dark': 'Passa alla modalita scura',
@@ -1476,6 +1492,8 @@ export const translations = {
     'filters.ip.any': 'Qualsiasi grado IP',
   },
   ru: {
+    'image.series': 'Фото серии',
+    'image.seriesNote': 'На фото показана серия, а не обязательно именно эта модель.',
     'app.title': 'Каталог роботов',
     'lang.label': 'Язык',
     'darkMode.dark': 'Переключить на тёмный режим',
@@ -1656,6 +1674,8 @@ export const translations = {
     'filters.ip.any': 'Любой класс защиты IP',
   },
   ar: {
+    'image.series': 'صورة السلسلة',
+    'image.seriesNote': 'تُظهر الصورة السلسلة، وليس بالضرورة هذا الطراز تحديدًا.',
     'app.title': 'دليل الروبوتات',
     'lang.label': 'اللغة',
     'darkMode.dark': 'التبديل إلى الوضع الداكن',
@@ -1835,6 +1855,8 @@ export const translations = {
     'filters.ip.any': 'أي تصنيف IP',
   },
   hi: {
+    'image.series': 'सीरीज़ की तस्वीर',
+    'image.seriesNote': 'तस्वीर सीरीज़ दिखाती है, ज़रूरी नहीं कि ठीक यही मॉडल हो।',
     'app.title': 'रोबोटिक्स डायरेक्टरी',
     'lang.label': 'भाषा',
     'darkMode.dark': 'डार्क मोड पर स्विच करें',
@@ -2014,6 +2036,8 @@ export const translations = {
     'filters.ip.any': 'कोई भी IP रेटिंग',
   },
   tr: {
+    'image.series': 'Seri fotoğrafı',
+    'image.seriesNote': 'Fotoğraf seriyi gösterir, tam olarak bu model olmayabilir.',
     'app.title': 'Robotik Rehberi',
     'lang.label': 'Dil',
     'darkMode.dark': 'Karanlik moda gec',
@@ -2194,6 +2218,8 @@ export const translations = {
     'filters.ip.any': 'Herhangi bir IP Sınıfı',
   },
   pl: {
+    'image.series': 'Zdjęcie serii',
+    'image.seriesNote': 'Zdjęcie przedstawia serię, niekoniecznie dokładnie ten model.',
     'app.title': 'Katalog robotów',
     'lang.label': 'Język',
     'darkMode.dark': 'Przełącz na tryb ciemny',
@@ -2374,6 +2400,8 @@ export const translations = {
     'filters.ip.any': 'Dowolna klasa IP',
   },
   nl: {
+    'image.series': 'Seriefoto',
+    'image.seriesNote': 'De foto toont de serie, niet per se precies dit model.',
     'app.title': 'Robotgids',
     'lang.label': 'Taal',
     'darkMode.dark': 'Schakel naar donkere modus',
@@ -2555,6 +2583,8 @@ export const translations = {
     'filters.ip.any': 'Elke IP-classificatie',
   },
   sv: {
+    'image.series': 'Seriebild',
+    'image.seriesNote': 'Bilden visar serien, inte nödvändigtvis just den här modellen.',
     'app.title': 'Robotkatalogen',
     'lang.label': 'Språk',
     'darkMode.dark': 'Byt till mörkt läge',
@@ -2735,6 +2765,8 @@ export const translations = {
     'filters.ip.any': 'Valfri IP-klass',
   },
   da: {
+    'image.series': 'Seriefoto',
+    'image.seriesNote': 'Billedet viser serien, ikke nødvendigvis præcis denne model.',
     'app.title': 'Robotkataloget',
     'lang.label': 'Sprog',
     'darkMode.dark': 'Skift til mørk tilstand',
@@ -2915,6 +2947,8 @@ export const translations = {
     'filters.ip.any': 'Enhver IP-klasse',
   },
   no: {
+    'image.series': 'Seriebilde',
+    'image.seriesNote': 'Bildet viser serien, ikke nødvendigvis akkurat denne modellen.',
     'app.title': 'Robotkatalogen',
     'lang.label': 'Språk',
     'darkMode.dark': 'Bytt til mørk modus',
@@ -3095,6 +3129,8 @@ export const translations = {
     'filters.ip.any': 'Alle IP-klasser',
   },
   fi: {
+    'image.series': 'Mallisarjan kuva',
+    'image.seriesNote': 'Kuva esittää mallisarjaa, ei välttämättä juuri tätä mallia.',
     'app.title': 'Robottihakemisto',
     'lang.label': 'Kieli',
     'darkMode.dark': 'Vaihda tummaan tilaan',
@@ -3274,6 +3310,8 @@ export const translations = {
     'filters.ip.any': 'Mikä tahansa IP-luokitus',
   },
   cs: {
+    'image.series': 'Foto řady',
+    'image.seriesNote': 'Fotografie ukazuje řadu, ne nutně přesně tento model.',
     'app.title': 'Katalog robotů',
     'lang.label': 'Jazyk',
     'darkMode.dark': 'Přepnout na tmavý režim',
@@ -3453,6 +3491,8 @@ export const translations = {
     'filters.ip.any': 'Libovolné krytí IP',
   },
   hu: {
+    'image.series': 'Sorozatfotó',
+    'image.seriesNote': 'A kép a sorozatot mutatja, nem feltétlenül pontosan ezt a modellt.',
     'app.title': 'Robotkatalógus',
     'lang.label': 'Nyelv',
     'darkMode.dark': 'Váltás sötét módra',
@@ -3633,6 +3673,8 @@ export const translations = {
     'filters.ip.any': 'Bármilyen IP-besorolás',
   },
   ro: {
+    'image.series': 'Fotografia seriei',
+    'image.seriesNote': 'Fotografia arată seria, nu neapărat exact acest model.',
     'app.title': 'Director de roboți',
     'lang.label': 'Limbă',
     'darkMode.dark': 'Comutare la modul întunecat',
@@ -3813,6 +3855,8 @@ export const translations = {
     'filters.ip.any': 'Orice grad de protecție IP',
   },
   uk: {
+    'image.series': 'Фото серії',
+    'image.seriesNote': 'На фото показано серію, а не обов’язково саме цю модель.',
     'app.title': 'Каталог роботів',
     'lang.label': 'Мова',
     'darkMode.dark': 'Перемкнути на темний режим',
@@ -3993,6 +4037,8 @@ export const translations = {
     'filters.ip.any': 'Будь-який клас захисту IP',
   },
   th: {
+    'image.series': 'ภาพของซีรีส์',
+    'image.seriesNote': 'ภาพแสดงซีรีส์ ไม่จำเป็นต้องเป็นรุ่นนี้โดยตรง',
     'app.title': 'ไดเรกทอรีหุ่นยนต์',
     'lang.label': 'ภาษา',
     'darkMode.dark': 'เปลี่ยนเป็นโหมดมืด',
@@ -4172,6 +4218,8 @@ export const translations = {
     'filters.ip.any': 'ระดับ IP ใดก็ได้',
   },
   vi: {
+    'image.series': 'Ảnh dòng sản phẩm',
+    'image.seriesNote': 'Ảnh thể hiện dòng sản phẩm, không nhất thiết đúng mẫu này.',
     'app.title': 'Danh bạ Robot',
     'lang.label': 'Ngôn ngữ',
     'darkMode.dark': 'Chuyển sang chế độ tối',
@@ -4351,6 +4399,8 @@ export const translations = {
     'filters.ip.any': 'Mọi chuẩn IP',
   },
   id: {
+    'image.series': 'Foto seri',
+    'image.seriesNote': 'Foto menampilkan seri, belum tentu persis model ini.',
     'app.title': 'Direktori Robot',
     'lang.label': 'Bahasa',
     'darkMode.dark': 'Beralih ke mode gelap',
@@ -4530,6 +4580,8 @@ export const translations = {
     'filters.ip.any': 'Semua Peringkat IP',
   },
   ms: {
+    'image.series': 'Foto siri',
+    'image.seriesNote': 'Foto menunjukkan siri, tidak semestinya model ini.',
     'app.title': 'Direktori Robot',
     'lang.label': 'Bahasa',
     'darkMode.dark': 'Tukar ke mod gelap',
@@ -4710,6 +4762,8 @@ export const translations = {
     'filters.ip.any': 'Sebarang Penarafan IP',
   },
   he: {
+    'image.series': 'תמונת הסדרה',
+    'image.seriesNote': 'התמונה מציגה את הסדרה, ולא בהכרח את הדגם הזה בדיוק.',
     'app.title': 'מדריך הרובוטים',
     'lang.label': 'שפה',
     'darkMode.dark': 'עבור למצב כהה',

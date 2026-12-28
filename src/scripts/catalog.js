@@ -6,6 +6,7 @@ import {
   formatPrice,
   getPriceValue,
   loadAllRobots,
+  isSeriesImage,
   resolveImagePath,
 } from '../utils/format.js';
 import {
@@ -660,6 +661,7 @@ function renderCards() {
         <span class="category-badge">${safeCatLabel}</span>
         ${robot.image ? `<img src="${safeImg}" alt="" class="card-image-backdrop" aria-hidden="true" width="400" height="300" loading="${imageLoading}" />` : ''}
         <img src="${safeImg}" alt="${safeModel} by ${safeManufacturer}" class="card-image-main" loading="${imageLoading}"${imagePriority} width="400" height="300" />
+        ${isSeriesImage(robot.image) ? `<span class="series-badge" data-i18n="image.series">${escapeHTML(tFn('image.series', en['image.series']))}</span>` : ''}
       </div>
       <div class="card-info">
         <h3>${safeModel}</h3>
